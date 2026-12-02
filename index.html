@@ -1,53 +1,513 @@
-<!doctype html>
-<html lang="en">
-  <head><base href="./"><style>:root{color-scheme:dark}body{background-color:#151517;--dsh-boot-bg:#151517}</style><script>globalThis["__DSH_CONTACT_CONFIG__"] = {"contactFormUrl":"https://trtgsjkv6r.feishu.cn/share/base/form/shrcnlCoGElW7MQznGy9r3YYXcg?hide_uid=1&hide_device_info=1&hide_harness_version=1","contactSource":""}</script><script>globalThis["__DSH_ACCOUNT_NOTIFICATIONS_CONFIG__"] = {"notificationPollIntervalMs":600000}</script><script>(()=>{
-const pendingQueue=[]
-window.__ModuleLoader__={
-  mode:"queue",
-  pendingQueue,
-  load(registration){pendingQueue.push(registration)},
-  create(options){
-    if(this.mode!=="queue")throw new Error("client-modules: window.__ModuleLoader__.create called after module-system boot")
-    const index=pendingQueue.findIndex(registration=>registration.id==="@deepseek-ai/dsh-client-modules")
-    const registration=pendingQueue[index]
-    if(registration===undefined)throw new Error("client-modules: HTML did not preload @deepseek-ai/dsh-client-modules/client.js")
-    pendingQueue.splice(index,1)
-    const exports=registration.factory(specifier=>{
-      throw new Error('client-modules: @deepseek-ai/dsh-client-modules/client.js requested external "'+specifier+'" before the module system existed')
-    })
-    if(typeof exports!=="object"||exports===null||typeof exports.createClientModuleSystem!=="function"||typeof exports.apply!=="function"){
-      throw new Error("client-modules: @deepseek-ai/dsh-client-modules/client.js did not export the bootstrap module face")
-    }
-    return exports.createClientModuleSystem(this,{id:registration.id,exports},options)
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>数学实验：三个案例的网页重做 | 卢时宽 63026609</title>
+<meta name="description" content="数学实验作业总览：数列的极限、方程的近似解、常微分方程与追击问题，三个可交互单文件网页。">
+<style>
+
+@font-face{font-family:"LabMath";src:url(data:font/woff2;base64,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) format("woff2");font-weight:normal;font-style:normal;font-display:swap}
+  :root{
+    --paper:#f6f1e7;
+    --card:#fffdf8;
+    --ink:#2b2723;
+    --ink-2:#574f46;
+    --ink-3:#8b8175;
+    --line:#e3dac9;
+    --line-2:#d3c8b4;
+    --accent:#b4552d;
+    --accent-soft:#f3e3da;
+    --teal:#1f6f8b;
+    --teal-soft:#e2eef2;
+    --olive:#7d8355;
+    --olive-soft:#eceee0;
+    --ok:#2f7d4f;
+    --radius:14px;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC",Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
   }
-}
-})()</script><link rel="preload" as="script" href="plugins/??@deepseek-ai/dsh-api-gateway/client.js,@deepseek-ai/dsh-client-ui-file-actions/client.js,@deepseek-ai/dsh-client-ui-context-menu/client.js,@deepseek-ai/dsh-client-ui-open-in-app/client.js,@deepseek-ai/dsh-api-job-controller/client.js,@deepseek-ai/dsh-api-terminal-controller/client.js,@deepseek-ai/dsh-api-workspace-files/client.js,@deepseek-ai/dsh-client-ui-settings-account/client.js,@deepseek-ai/dsh-client-ui-account-notifications/client.js,@deepseek-ai/dsh-client-hmr/client.js,@deepseek-ai/dsh-cordis-client-runner/client.js,@deepseek-ai/dsh-client-ui-theme/client.js,@deepseek-ai/dsh-client-locale/client.js,@deepseek-ai/dsh-client-shortcuts/client.js,@deepseek-ai/dsh-client-ui-shortcuts/client.js,@deepseek-ai/dsh-client-ui-layout/client.js,@deepseek-ai/dsh-client-ui-renderer/client.js,@deepseek-ai/dsh-client-ui-session/client.js,@deepseek-ai/dsh-client-resources/client.js,@deepseek-ai/dsh-client-ui-sidebar/client.js,@deepseek-ai/dsh-client-ui-sidebar-right/client.js,@deepseek-ai/dsh-client-ui-sidebar-documentpreview/client.js,@deepseek-ai/dsh-client-ui-sidebar-terminal/client.js,@deepseek-ai/dsh-client-ui-sidebar-files/client.js,@deepseek-ai/dsh-client-ui-settings/client.js,@deepseek-ai/dsh-client-ui-settings-general/client.js,@deepseek-ai/dsh-client-ui-settings-models/client.js,@deepseek-ai/dsh-client-ui-plugin-manager/client.js,@deepseek-ai/dsh-client-ui-settings-plugin-inventory/client.js,@deepseek-ai/dsh-client-ui-conversation/client.js,@deepseek-ai/dsh-client-ui-approval/client.js,@deepseek-ai/dsh-message-quotes/client.js,@deepseek-ai/dsh-client-ui-chat/client.js,@deepseek-ai/dsh-client-ui-brand-official/client.js,@deepseek-ai/dsh-client-ui-attachment/client.js,@deepseek-ai/dsh-client-ui-file-drag/client.js,@deepseek-ai/dsh-client-ui-tool/client.js,@deepseek-ai/dsh-client-ui-cordis/client.js,@deepseek-ai/dsh-client-ui-workspace/client.js,@deepseek-ai/dsh-client-ui-workflow-run/client.js,@deepseek-ai/dsh-client-ui-input-trigger/client.js,@deepseek-ai/dsh-client-ui-commands/client.js,@deepseek-ai/dsh-client-ui-skill/client.js,@deepseek-ai/dsh-client-ui-agent-team/client.js,@deepseek-ai/dsh-client-ui-subagent/client.js,@deepseek-ai/dsh-client-ui-reference/client.js,@deepseek-ai/dsh-client-ui-secret-mask/client.js,@deepseek-ai/dsh-client-ui-jobs/client.js,@deepseek-ai/dsh-client-ui-schedule/client.js,@deepseek-ai/dsh-client-ui-goal/client.js,@deepseek-ai/dsh-client-ui-message-feedback/client.js,@deepseek-ai/dsh-client-ui-model-selection/client.js,@deepseek-ai/dsh-client-ui-permission-presets/client.js,@deepseek-ai/dsh-client-ui-agent-preset/client.js,@deepseek-ai/dsh-client-ui-entry-customization/client.js,@deepseek-ai/dsh-client-ui-settings-session-log/client.js,@deepseek-ai/dsh-client-ui-settings-plugins/client.js&amp;rev=99796eeedbab"><link rel="preload" as="script" href="plugins/??@deepseek-ai/dsh-client-ui-settings-shell/client.js,@deepseek-ai/dsh-client-ui-settings-agent-loop/client.js,@deepseek-ai/dsh-client-ui-settings-subagent/client.js,@deepseek-ai/dsh-client-ui-settings-web-search/client.js,@deepseek-ai/dsh-client-ui-plan/client.js,@deepseek-ai/dsh-client-ui-user-questions/client.js,@deepseek-ai/dsh-client-ui-trajectory/client.js,@deepseek-ai/dsh-api-remote-access/client.js,@deepseek-ai/dsh-session-log-export/client.js,@deepseek-ai/dsh-client-file-upload/client.js,@deepseek-ai/dsh-api-remotes/client.js,@deepseek-ai/dsh-client-ui-deliverables/client.js,@deepseek-ai/dsh-typert-registry/client.js,@deepseek-ai/dsh-client-connection/client.js,@deepseek-ai/dsh-api-workspace-controller/client.js,@deepseek-ai/dsh-api-session-controller/client.js,@deepseek-ai/dsh-client-ui-directory-picker-browse/client.js&amp;rev=a63d1e5c17dd"><script src="plugins/??@deepseek-ai/dsh-client-modules/client.js&amp;rev=7dd6c1bae9c7"></script><script>globalThis["__DSH_BOOT__"] = {"rev":"458620b8c267","release":{"version":"0.2.2-rc.5","commit":"3f85d88"},"entries":[{"id":"@deepseek-ai/dsh-api-gateway","url":"plugins/??@deepseek-ai/dsh-api-gateway/client.js&rev=d5c7c25b536c","rev":"d5c7c25b536c","inject":["@deepseek-ai/dsh-typert-registry","@deepseek-ai/dsh-client-connection"],"immediately":true},{"id":"@deepseek-ai/dsh-client-ui-file-actions","url":"plugins/??@deepseek-ai/dsh-client-ui-file-actions/client.js&rev=f4ada7238447","rev":"f4ada7238447","inject":["@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-context-menu","@deepseek-ai/dsh-api-workspace-files","@deepseek-ai/dsh-api-session-controller"]},{"id":"@deepseek-ai/dsh-client-ui-context-menu","url":"plugins/??@deepseek-ai/dsh-client-ui-context-menu/client.js&rev=ea1ceefef0f7","rev":"ea1ceefef0f7","inject":["@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-layout","@deepseek-ai/dsh-client-shortcuts"]},{"id":"@deepseek-ai/dsh-client-ui-open-in-app","url":"plugins/??@deepseek-ai/dsh-client-ui-open-in-app/client.js&rev=e0b75efb45eb","rev":"e0b75efb45eb","inject":["@deepseek-ai/dsh-api-gateway","@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-api-session-controller","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-shortcuts","@deepseek-ai/dsh-client-ui-conversation","@deepseek-ai/dsh-client-ui-layout","@deepseek-ai/dsh-client-ui-renderer","@deepseek-ai/dsh-client-ui-session","@deepseek-ai/dsh-client-ui-sidebar-documentpreview","@deepseek-ai/dsh-client-ui-context-menu","@deepseek-ai/dsh-client-ui-sidebar-right","@deepseek-ai/dsh-api-workspace-files","@deepseek-ai/dsh-client-ui-workspace"]},{"id":"@deepseek-ai/dsh-api-job-controller","url":"plugins/??@deepseek-ai/dsh-api-job-controller/client.js&rev=6c880bf67ee1","rev":"6c880bf67ee1","inject":["@deepseek-ai/dsh-api-gateway","@deepseek-ai/dsh-client-connection"],"external":["@deepseek-ai/dsh-api-gateway/client"]},{"id":"@deepseek-ai/dsh-api-terminal-controller","url":"plugins/??@deepseek-ai/dsh-api-terminal-controller/client.js&rev=008feb7b2d3b","rev":"008feb7b2d3b","inject":["@deepseek-ai/dsh-api-gateway"],"external":["@deepseek-ai/dsh-api-gateway/client"]},{"id":"@deepseek-ai/dsh-api-workspace-files","url":"plugins/??@deepseek-ai/dsh-api-workspace-files/client.js&rev=2fd7bcd9a832","rev":"2fd7bcd9a832","inject":["@deepseek-ai/dsh-api-gateway","@deepseek-ai/dsh-client-resources"]},{"id":"@deepseek-ai/dsh-client-ui-settings-account","url":"plugins/??@deepseek-ai/dsh-client-ui-settings-account/client.js&rev=8889383243c8","rev":"8889383243c8","inject":["@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-chat","@deepseek-ai/dsh-client-ui-layout","@deepseek-ai/dsh-client-ui-settings","@deepseek-ai/dsh-client-ui-theme"]},{"id":"@deepseek-ai/dsh-client-ui-account-notifications","url":"plugins/??@deepseek-ai/dsh-client-ui-account-notifications/client.js&rev=d7aa7960f671","rev":"d7aa7960f671","inject":["@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-settings-account"]},{"id":"@deepseek-ai/dsh-client-hmr","url":"plugins/??@deepseek-ai/dsh-client-hmr/client.js&rev=347b369bb932","rev":"347b369bb932","inject":["@deepseek-ai/dsh-client-modules"],"immediately":true},{"id":"@deepseek-ai/dsh-client-modules","url":"plugins/??@deepseek-ai/dsh-client-modules/client.js&rev=56915da5eacb","rev":"56915da5eacb","inject":[],"immediately":true},{"id":"@deepseek-ai/dsh-cordis-client-runner","url":"plugins/??@deepseek-ai/dsh-cordis-client-runner/client.js&rev=78783e53c88b","rev":"78783e53c88b","inject":["@deepseek-ai/dsh-client-ui-renderer","@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-client-modules","@deepseek-ai/dsh-client-ui-theme"]},{"id":"@deepseek-ai/dsh-client-ui-theme","url":"plugins/??@deepseek-ai/dsh-client-ui-theme/client.js&rev=622a67106187","rev":"622a67106187","inject":["@deepseek-ai/dsh-client-connection","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-shortcuts","@deepseek-ai/dsh-client-ui-renderer","@deepseek-ai/dsh-client-ui-settings","@deepseek-ai/dsh-api-remotes"],"immediately":true},{"id":"@deepseek-ai/dsh-client-locale","url":"plugins/??@deepseek-ai/dsh-client-locale/client.js&rev=07e1dc35d785","rev":"07e1dc35d785","inject":["@deepseek-ai/dsh-client-connection","@deepseek-ai/dsh-client-ui-renderer","@deepseek-ai/dsh-client-ui-settings","@deepseek-ai/dsh-api-remotes"],"immediately":true},{"id":"@deepseek-ai/dsh-client-shortcuts","url":"plugins/??@deepseek-ai/dsh-client-shortcuts/client.js&rev=af66c114d619","rev":"af66c114d619","inject":["@deepseek-ai/dsh-client-locale"]},{"id":"@deepseek-ai/dsh-client-ui-shortcuts","url":"plugins/??@deepseek-ai/dsh-client-ui-shortcuts/client.js&rev=2c3d28d3044b","rev":"2c3d28d3044b","inject":["@deepseek-ai/dsh-client-shortcuts","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-layout","@deepseek-ai/dsh-client-ui-settings"]},{"id":"@deepseek-ai/dsh-client-ui-layout","url":"plugins/??@deepseek-ai/dsh-client-ui-layout/client.js&rev=bb50bdb07add","rev":"bb50bdb07add","inject":["@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-renderer","@deepseek-ai/dsh-client-ui-session","@deepseek-ai/dsh-client-ui-theme","@deepseek-ai/dsh-client-shortcuts"]},{"id":"@deepseek-ai/dsh-client-ui-renderer","url":"plugins/??@deepseek-ai/dsh-client-ui-renderer/client.js&rev=00b7051401ba","rev":"00b7051401ba","immediately":true},{"id":"@deepseek-ai/dsh-client-ui-session","url":"plugins/??@deepseek-ai/dsh-client-ui-session/client.js&rev=5e5e33028eb7","rev":"5e5e33028eb7","inject":["@deepseek-ai/dsh-api-remote-access","@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-api-session-controller","@deepseek-ai/dsh-client-ui-renderer"]},{"id":"@deepseek-ai/dsh-client-resources","url":"plugins/??@deepseek-ai/dsh-client-resources/client.js&rev=d0c54fd6b672","rev":"d0c54fd6b672","inject":["@deepseek-ai/dsh-client-ui-renderer"]},{"id":"@deepseek-ai/dsh-client-ui-sidebar","url":"plugins/??@deepseek-ai/dsh-client-ui-sidebar/client.js&rev=1a53578d2ea1","rev":"1a53578d2ea1","inject":["@deepseek-ai/dsh-api-workspace-controller","@deepseek-ai/dsh-client-ui-renderer","@deepseek-ai/dsh-client-ui-layout","@deepseek-ai/dsh-client-ui-session","@deepseek-ai/dsh-client-ui-workspace","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-shortcuts"]},{"id":"@deepseek-ai/dsh-client-ui-sidebar-right","url":"plugins/??@deepseek-ai/dsh-client-ui-sidebar-right/client.js&rev=7e6bb3317a99","rev":"7e6bb3317a99","inject":["@deepseek-ai/dsh-api-session-controller","@deepseek-ai/dsh-client-resources","@deepseek-ai/dsh-client-ui-conversation","@deepseek-ai/dsh-client-ui-layout","@deepseek-ai/dsh-client-ui-session","@deepseek-ai/dsh-client-shortcuts","@deepseek-ai/dsh-client-ui-context-menu"]},{"id":"@deepseek-ai/dsh-client-ui-sidebar-documentpreview","url":"plugins/??@deepseek-ai/dsh-client-ui-sidebar-documentpreview/client.js&rev=7d786f508abc","rev":"7d786f508abc","inject":["@deepseek-ai/dsh-api-gateway","@deepseek-ai/dsh-api-workspace-files","@deepseek-ai/dsh-client-resources","@deepseek-ai/dsh-client-ui-sidebar-right","@deepseek-ai/dsh-client-ui-session","@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-settings","@deepseek-ai/dsh-client-ui-file-drag","@deepseek-ai/dsh-client-ui-context-menu"]},{"id":"@deepseek-ai/dsh-client-ui-sidebar-terminal","url":"plugins/??@deepseek-ai/dsh-client-ui-sidebar-terminal/client.js&rev=0a923b65131a","rev":"0a923b65131a","inject":["@deepseek-ai/dsh-api-terminal-controller","@deepseek-ai/dsh-client-ui-sidebar-right","@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-client-ui-theme","@deepseek-ai/dsh-client-shortcuts"]},{"id":"@deepseek-ai/dsh-client-ui-sidebar-files","url":"plugins/??@deepseek-ai/dsh-client-ui-sidebar-files/client.js&rev=5f1adb7c4622","rev":"5f1adb7c4622","inject":["@deepseek-ai/dsh-api-workspace-files","@deepseek-ai/dsh-client-ui-sidebar-right","@deepseek-ai/dsh-client-ui-session","@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-client-shortcuts","@deepseek-ai/dsh-client-ui-context-menu"]},{"id":"@deepseek-ai/dsh-client-ui-settings","url":"plugins/??@deepseek-ai/dsh-client-ui-settings/client.js&rev=d6f5e24444cd","rev":"d6f5e24444cd","inject":["@deepseek-ai/dsh-api-remotes"]},{"id":"@deepseek-ai/dsh-client-ui-settings-general","url":"plugins/??@deepseek-ai/dsh-client-ui-settings-general/client.js&rev=24d1430c2d0b","rev":"24d1430c2d0b","inject":["@deepseek-ai/dsh-client-ui-settings","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-connection","@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-client-ui-sidebar","@deepseek-ai/dsh-client-shortcuts","@deepseek-ai/dsh-client-modules","@deepseek-ai/dsh-client-ui-layout"]},{"id":"@deepseek-ai/dsh-client-ui-settings-models","url":"plugins/??@deepseek-ai/dsh-client-ui-settings-models/client.js&rev=2e594f8aaa1a","rev":"2e594f8aaa1a","inject":["@deepseek-ai/dsh-client-ui-settings","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-api-remotes"]},{"id":"@deepseek-ai/dsh-client-ui-plugin-manager","url":"plugins/??@deepseek-ai/dsh-client-ui-plugin-manager/client.js&rev=eb085eebc11d","rev":"eb085eebc11d","inject":["@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-layout","@deepseek-ai/dsh-client-ui-sidebar"]},{"id":"@deepseek-ai/dsh-client-ui-settings-plugin-inventory","url":"plugins/??@deepseek-ai/dsh-client-ui-settings-plugin-inventory/client.js&rev=c1a5830cd8b3","rev":"c1a5830cd8b3","inject":["@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-client-ui-settings","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-agent-preset","@deepseek-ai/dsh-client-modules"]},{"id":"@deepseek-ai/dsh-client-ui-conversation","url":"plugins/??@deepseek-ai/dsh-client-ui-conversation/client.js&rev=ce566e79a7c1","rev":"ce566e79a7c1","inject":["@deepseek-ai/dsh-api-session-controller","@deepseek-ai/dsh-client-file-upload","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-layout","@deepseek-ai/dsh-client-ui-renderer","@deepseek-ai/dsh-client-ui-session","@deepseek-ai/dsh-client-ui-settings","@deepseek-ai/dsh-client-ui-workspace","@deepseek-ai/dsh-client-ui-context-menu"]},{"id":"@deepseek-ai/dsh-client-ui-approval","url":"plugins/??@deepseek-ai/dsh-client-ui-approval/client.js&rev=8527d460c466","rev":"8527d460c466","inject":["@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-api-session-controller","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-conversation","@deepseek-ai/dsh-client-ui-renderer","@deepseek-ai/dsh-client-ui-session"]},{"id":"@deepseek-ai/dsh-message-quotes","url":"plugins/??@deepseek-ai/dsh-message-quotes/client.js&rev=d0187217623d","rev":"d0187217623d","inject":["@deepseek-ai/dsh-api-session-controller","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-chat","@deepseek-ai/dsh-client-ui-conversation","@deepseek-ai/dsh-client-ui-renderer"]},{"id":"@deepseek-ai/dsh-client-ui-chat","url":"plugins/??@deepseek-ai/dsh-client-ui-chat/client.js&rev=917360e515b4","rev":"917360e515b4","inject":["@deepseek-ai/dsh-api-session-controller","@deepseek-ai/dsh-api-workspace-controller","@deepseek-ai/dsh-client-connection","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-conversation","@deepseek-ai/dsh-client-ui-input-trigger","@deepseek-ai/dsh-client-ui-layout","@deepseek-ai/dsh-client-ui-renderer","@deepseek-ai/dsh-client-ui-session","@deepseek-ai/dsh-client-ui-settings","@deepseek-ai/dsh-client-ui-sidebar-right","@deepseek-ai/dsh-client-ui-workspace","@deepseek-ai/dsh-client-ui-file-drag","@deepseek-ai/dsh-client-ui-context-menu"]},{"id":"@deepseek-ai/dsh-client-ui-brand-official","url":"plugins/??@deepseek-ai/dsh-client-ui-brand-official/client.js&rev=bd427cc81187","rev":"bd427cc81187","inject":["@deepseek-ai/dsh-client-ui-renderer","@deepseek-ai/dsh-client-ui-sidebar","@deepseek-ai/dsh-client-ui-conversation"]},{"id":"@deepseek-ai/dsh-client-ui-attachment","url":"plugins/??@deepseek-ai/dsh-client-ui-attachment/client.js&rev=b30bbdc14953","rev":"b30bbdc14953","inject":["@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-chat","@deepseek-ai/dsh-client-ui-conversation","@deepseek-ai/dsh-client-ui-renderer","@deepseek-ai/dsh-client-ui-trajectory","@deepseek-ai/dsh-client-ui-tool","@deepseek-ai/dsh-client-ui-file-drag","@deepseek-ai/dsh-client-ui-context-menu"]},{"id":"@deepseek-ai/dsh-client-ui-file-drag","url":"plugins/??@deepseek-ai/dsh-client-ui-file-drag/client.js&rev=fbd503cbba7d","rev":"fbd503cbba7d","inject":["@deepseek-ai/dsh-client-ui-layout"]},{"id":"@deepseek-ai/dsh-client-ui-tool","url":"plugins/??@deepseek-ai/dsh-client-ui-tool/client.js&rev=fffefb6449cd","rev":"fffefb6449cd","inject":["@deepseek-ai/dsh-api-workspace-controller","@deepseek-ai/dsh-client-connection","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-conversation","@deepseek-ai/dsh-api-session-controller"]},{"id":"@deepseek-ai/dsh-client-ui-cordis","url":"plugins/??@deepseek-ai/dsh-client-ui-cordis/client.js&rev=8b4dd2871ce1","rev":"8b4dd2871ce1","inject":["@deepseek-ai/dsh-client-connection","@deepseek-ai/dsh-cordis-client-runner","@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-renderer","@deepseek-ai/dsh-client-ui-session","@deepseek-ai/dsh-client-ui-tool","@deepseek-ai/dsh-client-ui-sidebar"]},{"id":"@deepseek-ai/dsh-client-ui-workspace","url":"plugins/??@deepseek-ai/dsh-client-ui-workspace/client.js&rev=b4b06d757c77","rev":"b4b06d757c77","inject":["@deepseek-ai/dsh-api-remote-access","@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-api-session-controller","@deepseek-ai/dsh-api-workspace-controller","@deepseek-ai/dsh-client-connection","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-shortcuts","@deepseek-ai/dsh-client-ui-conversation","@deepseek-ai/dsh-client-ui-layout","@deepseek-ai/dsh-client-ui-renderer","@deepseek-ai/dsh-client-ui-session","@deepseek-ai/dsh-client-ui-sidebar","@deepseek-ai/dsh-client-ui-context-menu"]},{"id":"@deepseek-ai/dsh-client-ui-workflow-run","url":"plugins/??@deepseek-ai/dsh-client-ui-workflow-run/client.js&rev=5fdc478c2fbb","rev":"5fdc478c2fbb","inject":["@deepseek-ai/dsh-api-session-controller","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-chat","@deepseek-ai/dsh-client-ui-conversation","@deepseek-ai/dsh-client-ui-renderer","@deepseek-ai/dsh-client-ui-session","@deepseek-ai/dsh-client-ui-workspace"]},{"id":"@deepseek-ai/dsh-client-ui-input-trigger","url":"plugins/??@deepseek-ai/dsh-client-ui-input-trigger/client.js&rev=704ba8b295ee","rev":"704ba8b295ee","inject":["@deepseek-ai/dsh-api-session-controller","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-conversation","@deepseek-ai/dsh-client-ui-renderer"]},{"id":"@deepseek-ai/dsh-client-ui-commands","url":"plugins/??@deepseek-ai/dsh-client-ui-commands/client.js&rev=59444a6630a9","rev":"59444a6630a9","inject":["@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-input-trigger","@deepseek-ai/dsh-client-ui-conversation"]},{"id":"@deepseek-ai/dsh-client-ui-skill","url":"plugins/??@deepseek-ai/dsh-client-ui-skill/client.js&rev=cac58d2711c3","rev":"cac58d2711c3","inject":["@deepseek-ai/dsh-api-session-controller","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-conversation","@deepseek-ai/dsh-client-ui-renderer","@deepseek-ai/dsh-client-ui-tool","@deepseek-ai/dsh-client-ui-input-trigger","@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-client-ui-sidebar-right"]},{"id":"@deepseek-ai/dsh-client-ui-agent-team","url":"plugins/??@deepseek-ai/dsh-client-ui-agent-team/client.js&rev=5348ff6e2b83","rev":"5348ff6e2b83","inject":["@deepseek-ai/dsh-api-session-controller","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-conversation","@deepseek-ai/dsh-client-ui-chat","@deepseek-ai/dsh-client-ui-layout","@deepseek-ai/dsh-client-ui-primitives"]},{"id":"@deepseek-ai/dsh-client-ui-subagent","url":"plugins/??@deepseek-ai/dsh-client-ui-subagent/client.js&rev=ee52808df7e4","rev":"ee52808df7e4","inject":["@deepseek-ai/dsh-api-session-controller","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-resources","@deepseek-ai/dsh-client-ui-chat","@deepseek-ai/dsh-client-ui-conversation","@deepseek-ai/dsh-client-ui-primitives","@deepseek-ai/dsh-client-ui-sidebar-right","@deepseek-ai/dsh-client-ui-input-trigger","@deepseek-ai/dsh-client-ui-workspace"]},{"id":"@deepseek-ai/dsh-client-ui-reference","url":"plugins/??@deepseek-ai/dsh-client-ui-reference/client.js&rev=fc68ecdeefd4","rev":"fc68ecdeefd4","inject":["@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-api-session-controller","@deepseek-ai/dsh-client-connection","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-conversation","@deepseek-ai/dsh-client-ui-renderer","@deepseek-ai/dsh-client-ui-input-trigger","@deepseek-ai/dsh-client-ui-sidebar-right","@deepseek-ai/dsh-client-ui-context-menu"]},{"id":"@deepseek-ai/dsh-client-ui-secret-mask","url":"plugins/??@deepseek-ai/dsh-client-ui-secret-mask/client.js&rev=97538217ecad","rev":"97538217ecad","inject":["@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-conversation","@deepseek-ai/dsh-client-ui-renderer"]},{"id":"@deepseek-ai/dsh-client-ui-jobs","url":"plugins/??@deepseek-ai/dsh-client-ui-jobs/client.js&rev=408dc335a7b7","rev":"408dc335a7b7","inject":["@deepseek-ai/dsh-api-job-controller","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-conversation","@deepseek-ai/dsh-client-ui-primitives"]},{"id":"@deepseek-ai/dsh-client-ui-schedule","url":"plugins/??@deepseek-ai/dsh-client-ui-schedule/client.js&rev=ac9adde9d9bc","rev":"ac9adde9d9bc","inject":["@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-api-session-controller","@deepseek-ai/dsh-api-workspace-controller","@deepseek-ai/dsh-client-connection","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-conversation","@deepseek-ai/dsh-client-ui-layout","@deepseek-ai/dsh-client-ui-sidebar","@deepseek-ai/dsh-client-ui-sidebar-right","@deepseek-ai/dsh-client-ui-tool","@deepseek-ai/dsh-client-ui-workspace","@deepseek-ai/dsh-client-ui-primitives"]},{"id":"@deepseek-ai/dsh-client-ui-goal","url":"plugins/??@deepseek-ai/dsh-client-ui-goal/client.js&rev=3890dbb536cd","rev":"3890dbb536cd","inject":["@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-api-session-controller","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-chat","@deepseek-ai/dsh-client-ui-conversation","@deepseek-ai/dsh-client-ui-renderer","@deepseek-ai/dsh-client-ui-session"]},{"id":"@deepseek-ai/dsh-client-ui-message-feedback","url":"plugins/??@deepseek-ai/dsh-client-ui-message-feedback/client.js&rev=346032ecaf94","rev":"346032ecaf94","inject":["@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-conversation","@deepseek-ai/dsh-client-ui-renderer","@deepseek-ai/dsh-client-ui-commands"]},{"id":"@deepseek-ai/dsh-client-ui-model-selection","url":"plugins/??@deepseek-ai/dsh-client-ui-model-selection/client.js&rev=fd6fb104819d","rev":"fd6fb104819d","inject":["@deepseek-ai/dsh-api-session-controller","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-commands","@deepseek-ai/dsh-api-remotes"]},{"id":"@deepseek-ai/dsh-client-ui-permission-presets","url":"plugins/??@deepseek-ai/dsh-client-ui-permission-presets/client.js&rev=bcc8b4c89122","rev":"bcc8b4c89122","inject":["@deepseek-ai/dsh-api-session-controller","@deepseek-ai/dsh-client-connection","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-commands","@deepseek-ai/dsh-client-ui-conversation","@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-client-ui-settings"]},{"id":"@deepseek-ai/dsh-client-ui-agent-preset","url":"plugins/??@deepseek-ai/dsh-client-ui-agent-preset/client.js&rev=46686c3bd698","rev":"46686c3bd698","inject":["@deepseek-ai/dsh-api-session-controller","@deepseek-ai/dsh-client-connection","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-conversation","@deepseek-ai/dsh-client-ui-session","@deepseek-ai/dsh-client-ui-settings","@deepseek-ai/dsh-client-ui-workspace","@deepseek-ai/dsh-api-remotes"]},{"id":"@deepseek-ai/dsh-client-ui-entry-customization","url":"plugins/??@deepseek-ai/dsh-client-ui-entry-customization/client.js&rev=394f7cb81dd0","rev":"394f7cb81dd0","inject":["@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-plugin-manager","@deepseek-ai/dsh-client-ui-workspace"]},{"id":"@deepseek-ai/dsh-client-ui-settings-session-log","url":"plugins/??@deepseek-ai/dsh-client-ui-settings-session-log/client.js&rev=866cd92114a0","rev":"866cd92114a0","inject":["@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-settings","@deepseek-ai/dsh-client-ui-layout"]},{"id":"@deepseek-ai/dsh-client-ui-settings-plugins","url":"plugins/??@deepseek-ai/dsh-client-ui-settings-plugins/client.js&rev=060d138657bc","rev":"060d138657bc","inject":["@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-settings"]},{"id":"@deepseek-ai/dsh-client-ui-settings-shell","url":"plugins/??@deepseek-ai/dsh-client-ui-settings-shell/client.js&rev=b762e33f9034","rev":"b762e33f9034","inject":["@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-settings","@deepseek-ai/dsh-client-ui-plugin-manager"]},{"id":"@deepseek-ai/dsh-client-ui-settings-agent-loop","url":"plugins/??@deepseek-ai/dsh-client-ui-settings-agent-loop/client.js&rev=053900e925f4","rev":"053900e925f4","inject":["@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-settings","@deepseek-ai/dsh-client-ui-plugin-manager"]},{"id":"@deepseek-ai/dsh-client-ui-settings-subagent","url":"plugins/??@deepseek-ai/dsh-client-ui-settings-subagent/client.js&rev=d3e253cc0d98","rev":"d3e253cc0d98","inject":["@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-settings","@deepseek-ai/dsh-client-ui-plugin-manager","@deepseek-ai/dsh-api-remotes"]},{"id":"@deepseek-ai/dsh-client-ui-settings-web-search","url":"plugins/??@deepseek-ai/dsh-client-ui-settings-web-search/client.js&rev=b96a56f4a7c3","rev":"b96a56f4a7c3","inject":["@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-settings","@deepseek-ai/dsh-client-ui-plugin-manager","@deepseek-ai/dsh-api-remotes"]},{"id":"@deepseek-ai/dsh-client-ui-plan","url":"plugins/??@deepseek-ai/dsh-client-ui-plan/client.js&rev=c6e6cceab845","rev":"c6e6cceab845","inject":["@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-conversation","@deepseek-ai/dsh-client-ui-sidebar-right","@deepseek-ai/dsh-client-ui-chat","@deepseek-ai/dsh-client-ui-user-questions","@deepseek-ai/dsh-client-resources","@deepseek-ai/dsh-api-session-controller"]},{"id":"@deepseek-ai/dsh-client-ui-user-questions","url":"plugins/??@deepseek-ai/dsh-client-ui-user-questions/client.js&rev=ca0e9a0f1236","rev":"ca0e9a0f1236","inject":["@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-api-session-controller","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-conversation","@deepseek-ai/dsh-client-ui-renderer","@deepseek-ai/dsh-client-ui-session","@deepseek-ai/dsh-client-ui-chat"]},{"id":"@deepseek-ai/dsh-client-ui-trajectory","url":"plugins/??@deepseek-ai/dsh-client-ui-trajectory/client.js&rev=86636319710b","rev":"86636319710b","inject":["@deepseek-ai/dsh-api-session-controller","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-conversation","@deepseek-ai/dsh-client-ui-renderer","@deepseek-ai/dsh-client-ui-session"]},{"id":"@deepseek-ai/dsh-api-remote-access","url":"plugins/??@deepseek-ai/dsh-api-remote-access/client.js&rev=845976a90e54","rev":"845976a90e54","inject":["@deepseek-ai/dsh-api-gateway","@deepseek-ai/dsh-client-ui-renderer"],"external":["@deepseek-ai/dsh-api-gateway/client"]},{"id":"@deepseek-ai/dsh-session-log-export","url":"plugins/??@deepseek-ai/dsh-session-log-export/client.js&rev=f9e73b1a8101","rev":"f9e73b1a8101","inject":["@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-commands","@deepseek-ai/dsh-client-ui-context-menu","@deepseek-ai/dsh-client-ui-conversation","@deepseek-ai/dsh-client-ui-layout","@deepseek-ai/dsh-client-ui-renderer"]},{"id":"@deepseek-ai/dsh-client-file-upload","url":"plugins/??@deepseek-ai/dsh-client-file-upload/client.js&rev=207ae4e6808a","rev":"207ae4e6808a","inject":["@deepseek-ai/dsh-api-remotes"],"immediately":true},{"id":"@deepseek-ai/dsh-api-remotes","url":"plugins/??@deepseek-ai/dsh-api-remotes/client.js&rev=7be08a3c16fb","rev":"7be08a3c16fb","inject":["@deepseek-ai/dsh-api-gateway"],"immediately":true},{"id":"@deepseek-ai/dsh-client-ui-deliverables","url":"plugins/??@deepseek-ai/dsh-client-ui-deliverables/client.js&rev=c840e47cd7f9","rev":"c840e47cd7f9","inject":["@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-client-connection","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-ui-chat","@deepseek-ai/dsh-client-ui-conversation","@deepseek-ai/dsh-client-ui-renderer","@deepseek-ai/dsh-client-ui-sidebar-right","@deepseek-ai/dsh-client-ui-tool","@deepseek-ai/dsh-client-ui-settings","@deepseek-ai/dsh-client-ui-context-menu"]},{"id":"@deepseek-ai/dsh-typert-registry","url":"plugins/??@deepseek-ai/dsh-typert-registry/client.js&rev=0c96e8654b21","rev":"0c96e8654b21","inject":[],"immediately":true},{"id":"@deepseek-ai/dsh-client-connection","url":"plugins/??@deepseek-ai/dsh-client-connection/client.js&rev=bb3c0fa5ac2a","rev":"bb3c0fa5ac2a","inject":[],"immediately":true},{"id":"@deepseek-ai/dsh-api-workspace-controller","url":"plugins/??@deepseek-ai/dsh-api-workspace-controller/client.js&rev=f6fbe0815f88","rev":"f6fbe0815f88","inject":["@deepseek-ai/dsh-api-gateway","@deepseek-ai/dsh-client-connection"],"external":["@deepseek-ai/dsh-api-gateway/client"]},{"id":"@deepseek-ai/dsh-api-session-controller","url":"plugins/??@deepseek-ai/dsh-api-session-controller/client.js&rev=5c02853be97d","rev":"5c02853be97d","inject":["@deepseek-ai/dsh-api-gateway","@deepseek-ai/dsh-client-file-upload"],"external":["@deepseek-ai/dsh-api-gateway/client"]},{"id":"@deepseek-ai/dsh-client-ui-directory-picker-browse","url":"plugins/??@deepseek-ai/dsh-client-ui-directory-picker-browse/client.js&rev=6bc96519016b","rev":"6bc96519016b","inject":["@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-client-ui-renderer","@deepseek-ai/dsh-client-ui-workspace","@deepseek-ai/dsh-client-locale"]}],"batches":[{"phase":"bootstrap","url":"plugins/??@deepseek-ai/dsh-client-modules/client.js&rev=7dd6c1bae9c7","rev":"7dd6c1bae9c7","entries":["@deepseek-ai/dsh-client-modules"]},{"phase":"application","url":"plugins/??@deepseek-ai/dsh-api-gateway/client.js,@deepseek-ai/dsh-client-ui-file-actions/client.js,@deepseek-ai/dsh-client-ui-context-menu/client.js,@deepseek-ai/dsh-client-ui-open-in-app/client.js,@deepseek-ai/dsh-api-job-controller/client.js,@deepseek-ai/dsh-api-terminal-controller/client.js,@deepseek-ai/dsh-api-workspace-files/client.js,@deepseek-ai/dsh-client-ui-settings-account/client.js,@deepseek-ai/dsh-client-ui-account-notifications/client.js,@deepseek-ai/dsh-client-hmr/client.js,@deepseek-ai/dsh-cordis-client-runner/client.js,@deepseek-ai/dsh-client-ui-theme/client.js,@deepseek-ai/dsh-client-locale/client.js,@deepseek-ai/dsh-client-shortcuts/client.js,@deepseek-ai/dsh-client-ui-shortcuts/client.js,@deepseek-ai/dsh-client-ui-layout/client.js,@deepseek-ai/dsh-client-ui-renderer/client.js,@deepseek-ai/dsh-client-ui-session/client.js,@deepseek-ai/dsh-client-resources/client.js,@deepseek-ai/dsh-client-ui-sidebar/client.js,@deepseek-ai/dsh-client-ui-sidebar-right/client.js,@deepseek-ai/dsh-client-ui-sidebar-documentpreview/client.js,@deepseek-ai/dsh-client-ui-sidebar-terminal/client.js,@deepseek-ai/dsh-client-ui-sidebar-files/client.js,@deepseek-ai/dsh-client-ui-settings/client.js,@deepseek-ai/dsh-client-ui-settings-general/client.js,@deepseek-ai/dsh-client-ui-settings-models/client.js,@deepseek-ai/dsh-client-ui-plugin-manager/client.js,@deepseek-ai/dsh-client-ui-settings-plugin-inventory/client.js,@deepseek-ai/dsh-client-ui-conversation/client.js,@deepseek-ai/dsh-client-ui-approval/client.js,@deepseek-ai/dsh-message-quotes/client.js,@deepseek-ai/dsh-client-ui-chat/client.js,@deepseek-ai/dsh-client-ui-brand-official/client.js,@deepseek-ai/dsh-client-ui-attachment/client.js,@deepseek-ai/dsh-client-ui-file-drag/client.js,@deepseek-ai/dsh-client-ui-tool/client.js,@deepseek-ai/dsh-client-ui-cordis/client.js,@deepseek-ai/dsh-client-ui-workspace/client.js,@deepseek-ai/dsh-client-ui-workflow-run/client.js,@deepseek-ai/dsh-client-ui-input-trigger/client.js,@deepseek-ai/dsh-client-ui-commands/client.js,@deepseek-ai/dsh-client-ui-skill/client.js,@deepseek-ai/dsh-client-ui-agent-team/client.js,@deepseek-ai/dsh-client-ui-subagent/client.js,@deepseek-ai/dsh-client-ui-reference/client.js,@deepseek-ai/dsh-client-ui-secret-mask/client.js,@deepseek-ai/dsh-client-ui-jobs/client.js,@deepseek-ai/dsh-client-ui-schedule/client.js,@deepseek-ai/dsh-client-ui-goal/client.js,@deepseek-ai/dsh-client-ui-message-feedback/client.js,@deepseek-ai/dsh-client-ui-model-selection/client.js,@deepseek-ai/dsh-client-ui-permission-presets/client.js,@deepseek-ai/dsh-client-ui-agent-preset/client.js,@deepseek-ai/dsh-client-ui-entry-customization/client.js,@deepseek-ai/dsh-client-ui-settings-session-log/client.js,@deepseek-ai/dsh-client-ui-settings-plugins/client.js&rev=99796eeedbab","rev":"99796eeedbab","entries":["@deepseek-ai/dsh-api-gateway","@deepseek-ai/dsh-client-ui-file-actions","@deepseek-ai/dsh-client-ui-context-menu","@deepseek-ai/dsh-client-ui-open-in-app","@deepseek-ai/dsh-api-job-controller","@deepseek-ai/dsh-api-terminal-controller","@deepseek-ai/dsh-api-workspace-files","@deepseek-ai/dsh-client-ui-settings-account","@deepseek-ai/dsh-client-ui-account-notifications","@deepseek-ai/dsh-client-hmr","@deepseek-ai/dsh-cordis-client-runner","@deepseek-ai/dsh-client-ui-theme","@deepseek-ai/dsh-client-locale","@deepseek-ai/dsh-client-shortcuts","@deepseek-ai/dsh-client-ui-shortcuts","@deepseek-ai/dsh-client-ui-layout","@deepseek-ai/dsh-client-ui-renderer","@deepseek-ai/dsh-client-ui-session","@deepseek-ai/dsh-client-resources","@deepseek-ai/dsh-client-ui-sidebar","@deepseek-ai/dsh-client-ui-sidebar-right","@deepseek-ai/dsh-client-ui-sidebar-documentpreview","@deepseek-ai/dsh-client-ui-sidebar-terminal","@deepseek-ai/dsh-client-ui-sidebar-files","@deepseek-ai/dsh-client-ui-settings","@deepseek-ai/dsh-client-ui-settings-general","@deepseek-ai/dsh-client-ui-settings-models","@deepseek-ai/dsh-client-ui-plugin-manager","@deepseek-ai/dsh-client-ui-settings-plugin-inventory","@deepseek-ai/dsh-client-ui-conversation","@deepseek-ai/dsh-client-ui-approval","@deepseek-ai/dsh-message-quotes","@deepseek-ai/dsh-client-ui-chat","@deepseek-ai/dsh-client-ui-brand-official","@deepseek-ai/dsh-client-ui-attachment","@deepseek-ai/dsh-client-ui-file-drag","@deepseek-ai/dsh-client-ui-tool","@deepseek-ai/dsh-client-ui-cordis","@deepseek-ai/dsh-client-ui-workspace","@deepseek-ai/dsh-client-ui-workflow-run","@deepseek-ai/dsh-client-ui-input-trigger","@deepseek-ai/dsh-client-ui-commands","@deepseek-ai/dsh-client-ui-skill","@deepseek-ai/dsh-client-ui-agent-team","@deepseek-ai/dsh-client-ui-subagent","@deepseek-ai/dsh-client-ui-reference","@deepseek-ai/dsh-client-ui-secret-mask","@deepseek-ai/dsh-client-ui-jobs","@deepseek-ai/dsh-client-ui-schedule","@deepseek-ai/dsh-client-ui-goal","@deepseek-ai/dsh-client-ui-message-feedback","@deepseek-ai/dsh-client-ui-model-selection","@deepseek-ai/dsh-client-ui-permission-presets","@deepseek-ai/dsh-client-ui-agent-preset","@deepseek-ai/dsh-client-ui-entry-customization","@deepseek-ai/dsh-client-ui-settings-session-log","@deepseek-ai/dsh-client-ui-settings-plugins"]},{"phase":"application","url":"plugins/??@deepseek-ai/dsh-client-ui-settings-shell/client.js,@deepseek-ai/dsh-client-ui-settings-agent-loop/client.js,@deepseek-ai/dsh-client-ui-settings-subagent/client.js,@deepseek-ai/dsh-client-ui-settings-web-search/client.js,@deepseek-ai/dsh-client-ui-plan/client.js,@deepseek-ai/dsh-client-ui-user-questions/client.js,@deepseek-ai/dsh-client-ui-trajectory/client.js,@deepseek-ai/dsh-api-remote-access/client.js,@deepseek-ai/dsh-session-log-export/client.js,@deepseek-ai/dsh-client-file-upload/client.js,@deepseek-ai/dsh-api-remotes/client.js,@deepseek-ai/dsh-client-ui-deliverables/client.js,@deepseek-ai/dsh-typert-registry/client.js,@deepseek-ai/dsh-client-connection/client.js,@deepseek-ai/dsh-api-workspace-controller/client.js,@deepseek-ai/dsh-api-session-controller/client.js,@deepseek-ai/dsh-client-ui-directory-picker-browse/client.js&rev=a63d1e5c17dd","rev":"a63d1e5c17dd","entries":["@deepseek-ai/dsh-client-ui-settings-shell","@deepseek-ai/dsh-client-ui-settings-agent-loop","@deepseek-ai/dsh-client-ui-settings-subagent","@deepseek-ai/dsh-client-ui-settings-web-search","@deepseek-ai/dsh-client-ui-plan","@deepseek-ai/dsh-client-ui-user-questions","@deepseek-ai/dsh-client-ui-trajectory","@deepseek-ai/dsh-api-remote-access","@deepseek-ai/dsh-session-log-export","@deepseek-ai/dsh-client-file-upload","@deepseek-ai/dsh-api-remotes","@deepseek-ai/dsh-client-ui-deliverables","@deepseek-ai/dsh-typert-registry","@deepseek-ai/dsh-client-connection","@deepseek-ai/dsh-api-workspace-controller","@deepseek-ai/dsh-api-session-controller","@deepseek-ai/dsh-client-ui-directory-picker-browse"]}]}</script><script>globalThis["__DSH_SHORTCUTS_CONFIG__"] = {"stopSequenceMs":500}</script><script>globalThis["__DSH_DOCUMENT_PREVIEW_CONFIG__"] = {"office":{"maxCachedEntries":8,"maxCachedBytes":67108864,"maxPending":8,"maxReaders":32},"excel":{"maxBytes":16777216,"maxCells":250000,"timeoutMs":15000}}</script><script>globalThis["__DSH_MODELS_ONBOARDING__"] = {"credentialOnboarding":true}</script><script>globalThis["__DSH_REMOTE_ACCESS__"] = {"type":"baseline","owner":true}</script><script>globalThis["__DSH_CONNECTION_RECOVERY__"] = {"backoffBaseMs":500,"backoffFactor":2,"backoffMaxMs":10000,"generationReadyWarnMs":3000,"generationReadyTimeoutMs":15000}</script>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="manifest" href="./manifest.webmanifest" />
-    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
-    <meta name="mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-title" content="DSH" />
-    <link rel="icon" type="image/svg+xml" href="./favicon-dark.svg" media="(prefers-color-scheme: dark)" />
-    <link rel="icon" type="image/svg+xml" href="./favicon.svg" media="(prefers-color-scheme: light)" />
-    <title>DeepSeek Harness</title>
-    <script type="module" crossorigin src="./assets/index-Ciz7DZxv.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/vendor-BUMdD3V7.js">
-    <link rel="stylesheet" crossorigin href="./assets/vendor-DV2921Zo.css">
-    <link rel="stylesheet" crossorigin href="./assets/index-CSAdOBx6.css">
-  </head>
-  <body><script>(() => {
-  const preference = "dark"
-  const systemDark = preference === 'system'
-    && typeof matchMedia !== 'undefined'
-    && matchMedia('(prefers-color-scheme: dark)').matches
-  const dark = preference === 'dark' || systemDark
-  document.documentElement.dataset.dsThemeSource = preference
-  document.body.toggleAttribute('data-ds-dark-theme', dark)
-  document.body.style.setProperty("--dsh-content-font-size", "14px")
-  document.body.style.setProperty("--dsh-code-font-size", "11px")
-  document.body.style.setProperty("--dsh-terminal-font-size", "13px")
-})()</script><script>(globalThis.__DSH_BOOT_READY__ ??= Promise.withResolvers()).resolve()</script>
-    <div id="root"></div>
-  </body>
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--serif);font-size:16px;line-height:1.8;
+    padding:0 18px 64px;
+  }
+  .wrap{max-width:1040px;margin:0 auto}
+
+  /* ---------- 顶部导航 ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:30;
+    margin:0 -18px;padding:0 18px;
+    background:rgba(246,241,231,.93);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .inner{
+    max-width:1040px;margin:0 auto;height:48px;
+    display:flex;align-items:center;gap:4px;
+    font-family:var(--sans);font-size:13px;overflow-x:auto;scrollbar-width:none;
+  }
+  .topbar .inner::-webkit-scrollbar{display:none}
+  .topbar a{
+    color:var(--ink-2);text-decoration:none;white-space:nowrap;
+    padding:6px 10px;border-radius:8px;
+  }
+  .topbar a:hover{background:var(--accent-soft);color:var(--accent)}
+  .topbar .back{font-weight:600;color:var(--ink)}
+  .topbar .sep{color:var(--line-2);padding:0 2px}
+  .topbar .tag{
+    margin-left:auto;white-space:nowrap;font-size:11.5px;letter-spacing:.08em;
+    color:var(--ink-3);padding-left:12px;
+  }
+
+  /* ---------- 页首 ---------- */
+  header.hero{padding:44px 0 22px;border-bottom:2px solid var(--ink)}
+  .kicker{
+    font-family:var(--sans);font-size:12px;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--accent);margin:0 0 10px;
+  }
+  h1{font-size:clamp(28px,5vw,42px);line-height:1.22;margin:0 0 14px;font-weight:600;letter-spacing:-.01em}
+  .lede{font-size:16.5px;color:var(--ink-2);margin:0;max-width:64ch}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .chip{
+    font-family:var(--sans);font-size:12.5px;color:var(--ink-2);
+    background:var(--card);border:1px solid var(--line);border-radius:99px;
+    padding:4px 12px;white-space:nowrap;
+  }
+  .chip b{color:var(--ink);font-weight:600}
+
+  /* ---------- 卡片与标题 ---------- */
+  section.card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 26px 28px;margin-top:22px;scroll-margin-top:62px;
+  }
+  h2{
+    font-family:var(--sans);font-size:16px;letter-spacing:.04em;color:var(--teal);
+    margin:0 0 6px;display:flex;align-items:center;gap:10px;
+  }
+  h2 .num{
+    display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+    width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;
+    font-size:12.5px;font-weight:700;
+  }
+  .subtitle{font-family:var(--sans);font-size:13px;color:var(--ink-3);margin:0 0 18px;padding-left:36px}
+  h3{
+    font-family:var(--sans);font-size:14.5px;color:var(--ink);margin:24px 0 8px;
+    display:flex;align-items:center;gap:8px;
+  }
+  h3::before{content:"";width:14px;height:2px;background:var(--accent);flex:0 0 auto}
+  p{margin:0 0 12px}
+  p:last-child{margin-bottom:0}
+  strong{font-weight:600}
+  em{font-style:normal;color:var(--accent);font-weight:600}
+  .muted{color:var(--ink-3);font-size:14px}
+  .sans{font-family:var(--sans)}
+
+  /* ---------- 公式 ---------- */
+  .mathblock{
+    margin:18px 0;padding:14px 16px;background:var(--paper);
+    border:1px solid var(--line);border-radius:10px;overflow-x:auto;
+  }
+  math,math mi,math mo,math mn,math mtext,math ms,math mspace{
+    font-family:"LabMath","Cambria Math","Latin Modern Math","STIX Two Math","DejaVu Serif",serif;
+  }
+  math msup mo,math msub mo,math msup mrow mspace{margin-left:0;margin-right:0}
+  math{font-size:1.12rem}
+  math[display="block"]{display:block;margin:0;text-align:center}
+  .mathblock .cap{
+    font-family:var(--sans);font-size:11.5px;color:var(--ink-3);text-align:right;margin-top:8px;
+  }
+  .formula-inline{white-space:nowrap}
+
+  /* ---------- 两栏布局 ---------- */
+  .split{display:grid;grid-template-columns:1.12fr .88fr;gap:24px;align-items:start;margin-top:18px}
+  @media (max-width:900px){ .split{grid-template-columns:1fr;gap:18px} }
+
+  /* ---------- 画布 ---------- */
+  .canvas-box{position:relative;background:#fbf8f1;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  canvas{display:block;width:100%;touch-action:pan-y}
+  #plot1{height:300px}
+  #polygon{height:300px}
+  #agm{height:300px}
+  @media (max-width:520px){
+    #plot1,#polygon,#agm{height:240px}
+    .stat .v{font-size:18px}
+    .stat .v.long{font-size:13.5px}
+    .stats{gap:8px}
+    .stat{padding:9px 11px}
+  }
+  .canvas-cap{
+    font-family:var(--sans);font-size:12px;color:var(--ink-3);margin-top:8px;
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  }
+  .tip{
+    position:absolute;pointer-events:none;opacity:0;transition:opacity .12s;
+    background:var(--ink);color:#fdfaf3;font-family:var(--sans);font-size:12px;
+    padding:5px 9px;border-radius:7px;white-space:nowrap;transform:translate(-50%,-130%);
+    box-shadow:0 4px 14px rgba(43,39,35,.22);
+  }
+  .tip.show{opacity:1}
+
+  /* ---------- 控件 ---------- */
+  .controls{margin:16px 0 4px;display:grid;gap:10px}
+  .slider-row{display:grid;grid-template-columns:84px 1fr 78px;align-items:center;gap:12px}
+  .slider-row label,.slider-row output{
+    font-family:var(--sans);font-size:13px;color:var(--ink-2);
+  }
+  .slider-row output{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:24px;background:transparent;margin:0;
+  }
+  input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--line-2);border-radius:2px}
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:18px;height:18px;margin-top:-7.5px;border-radius:50%;
+    background:var(--accent);border:2px solid var(--card);box-shadow:0 0 0 1px var(--accent);
+  }
+  input[type=range]::-moz-range-track{height:3px;background:var(--line-2);border-radius:2px}
+  input[type=range]::-moz-range-thumb{
+    width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid var(--card);
+  }
+  input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:4px;border-radius:4px}
+  .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+  .btn{
+    font-family:var(--sans);font-size:13px;font-weight:600;cursor:pointer;
+    display:inline-flex;align-items:center;gap:7px;
+    padding:8px 15px;border-radius:9px;border:1px solid var(--ink);
+    background:var(--ink);color:#fdfaf3;-webkit-tap-highlight-color:transparent;
+  }
+  .btn:hover{opacity:.9}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn[disabled]{opacity:.45;cursor:not-allowed}
+
+  /* ---------- 数值卡片 ---------- */
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+  .stat{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:11px 13px;min-width:0}
+  .stat .v{font-size:21px;line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .stat .v.long{font-size:15.5px;letter-spacing:-.01em}
+  .stat .v small{font-size:12px;color:var(--ink-3);font-family:var(--sans);margin-left:3px}
+  .stat .k{font-family:var(--sans);font-size:11.5px;color:var(--ink-3);margin-top:3px}
+  .stat.hl{border-color:#e6c4b3;background:#fdf3ee}
+  .stat.hl .v{color:var(--accent)}
+
+  /* ---------- 表格 ---------- */
+  .tablewrap{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:10px}
+  table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:12.8px;min-width:520px}
+  th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{background:var(--paper);color:var(--ink-2);font-weight:600;font-size:12px;letter-spacing:.02em}
+  th:first-child,td:first-child{text-align:left}
+  tr:last-child td{border-bottom:none}
+  td{font-variant-numeric:tabular-nums;color:var(--ink)}
+  td.v-accent{color:var(--accent)}
+  td.v-teal{color:var(--teal)}
+  .tablecap{font-family:var(--sans);font-size:11.5px;color:var(--ink-3);margin-top:8px}
+
+  /* ---------- 结论 / 提示 ---------- */
+  .findings{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+  @media (max-width:860px){ .findings{grid-template-columns:1fr} }
+  .finding{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 16px}
+  .finding h4{font-family:var(--sans);font-size:13.5px;margin:0 0 6px;color:var(--ink)}
+  .finding p{font-size:14px;color:var(--ink-2);margin:0}
+  .finding .big{font-family:var(--sans);font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.04em;margin-bottom:4px}
+
+  .note{
+    background:var(--olive-soft);border:1px solid #d8dcc4;border-radius:10px;
+    padding:13px 15px;margin:16px 0;font-size:14.2px;color:#4b5138;
+  }
+  .note b{color:#3c422d}
+  .note.teal{background:var(--teal-soft);border-color:#c6dbe2;color:#254b59}
+  .note.teal b{color:#1c3b47}
+
+  ul.clean{margin:8px 0 12px;padding-left:20px}
+  ul.clean li{margin:5px 0}
+  ul.clean li::marker{color:var(--accent)}
+
+  code{
+    font-family:var(--mono);font-size:.86em;background:var(--paper);
+    border:1px solid var(--line);border-radius:5px;padding:1px 5px;
+  }
+  .kbd{font-family:var(--sans);font-size:11.5px;border:1px solid var(--line-2);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--card)}
+
+  /* ---------- 页脚 ---------- */
+  footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-family:var(--sans);font-size:12.5px;color:var(--ink-3)}
+  footer p{margin:0 0 6px}
+  footer .sig{color:var(--ink-2);font-weight:600}
+
+  /* ---------- 打印 ---------- */
+  @media print{
+    @page{size:A4;margin:14mm 12mm}
+    .topbar,.controls,.btn-row,.tip{display:none!important}
+    body{background:#fff;padding:0;font-size:10.5pt}
+    section.card{break-inside:avoid;page-break-inside:avoid;border:1px solid #ccc;margin-top:12pt;padding:14pt}
+    header.hero{padding:0 0 12pt}
+    a{color:inherit;text-decoration:none}
+    .stat,.mathblock,.note,.finding{background:#fff}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+  }
+  @media (max-width:520px){
+    .stat .v{font-size:17px}
+    .stat .v.long{font-size:13px}
+    .stat{padding:9px 10px}
+    .stats{gap:8px}
+  }
+
+  /* 总览页新增 */
+  .casegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:18px}
+  .case-card{
+    display:flex;flex-direction:column;gap:8px;background:var(--paper);
+    border:1px solid var(--line);border-radius:12px;padding:16px 16px 18px;
+    text-decoration:none;color:inherit;
+    transition:transform .18s,border-color .18s,box-shadow .18s;
+  }
+  .case-card:hover{transform:translateY(-3px);border-color:#e6c4b3;box-shadow:0 8px 24px rgba(43,39,35,.08)}
+  .thumb{
+    height:112px;background:var(--card);border:1px solid var(--line);border-radius:8px;
+    display:flex;align-items:center;justify-content:center;overflow:hidden;margin-bottom:6px;
+  }
+  .thumb svg{width:100%;height:100%;display:block}
+  .case-num{font-family:var(--sans);font-size:11px;letter-spacing:.18em;color:var(--accent);font-weight:600}
+  .case-card h3{font-family:var(--sans);font-size:17px;margin:2px 0 0;color:var(--ink)}
+  .case-card p{font-size:14.5px;color:var(--ink-2);margin:0;line-height:1.65}
+  .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+  .tags span{
+    font-family:var(--sans);font-size:11.5px;color:var(--ink-3);background:var(--card);
+    border:1px solid var(--line);border-radius:99px;padding:2px 8px;
+  }
+  .go{margin-top:auto;padding-top:10px;font-family:var(--sans);font-size:13.5px;font-weight:600;color:var(--accent)}
+  .statsrow{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:18px}
+  .statsrow .stat .v span{font-size:12px;color:var(--ink-3);font-family:var(--sans)}
+  .guidegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+  .step{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:14px 15px}
+  .step-num{font-family:var(--sans);font-size:11px;letter-spacing:.16em;color:var(--accent);font-weight:700}
+  .step h4{font-family:var(--sans);font-size:14.5px;margin:4px 0 4px}
+  .step p{font-size:14px;color:var(--ink-2);margin:0}
+  .urlbox{display:grid;gap:8px;margin-top:16px}
+  .urlrow{
+    display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;
+    background:var(--paper);border:1px solid var(--line);border-radius:8px;padding:8px 12px;
+  }
+  .urlrow .lbl{font-family:var(--sans);font-size:12px;color:var(--ink-3);min-width:52px}
+  .urlrow code{background:none;border:none;padding:0;font-size:12.5px;color:var(--teal);overflow-wrap:anywhere}
+  @media (max-width:900px){
+    .casegrid{grid-template-columns:1fr}
+    .statsrow{grid-template-columns:repeat(2,1fr)}
+    .guidegrid{grid-template-columns:1fr}
+  }
+  @media print{
+    .casegrid{grid-template-columns:repeat(3,1fr)}
+    .case-card{break-inside:avoid}
+  }
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="页面导航">
+  <div class="inner">
+    <a class="back" href="#top">总览</a>
+    <span class="sep">/</span>
+    <a href="#cases">三个案例</a>
+    <a href="#guide">阅读指引</a>
+    <a href="#submit">提交信息</a>
+    <span class="tag">数学实验作业</span>
+  </div>
+</nav>
+
+<div class="wrap" id="top">
+
+  <header class="hero">
+    <p class="kicker">数学实验 · 网页版作业</p>
+    <h1>三个案例，三种逼近</h1>
+    <p class="lede">教材里的三个数学实验案例，被重做成三个可以动手操作的网页：拖滑块、看曲线、改参数，让"极限""迭代""仿真"这些词变得具体。每个案例都是独立单文件，不依赖网络。</p>
+    <div class="chips">
+      <span class="chip">姓名 <b>卢时宽</b></span>
+      <span class="chip">学号 <b>63026609</b></span>
+      <span class="chip">课程 <b>人工智能导论 · 数学实验</b></span>
+      <span class="chip">形式 <b>三个可交互网页</b></span>
+    </div>
+  </header>
+
+  <section class="card" id="cases">
+    <h2><span class="num">1</span>三个案例</h2>
+    <p class="subtitle">按教材顺序排列；每个页面都可以独立打开，也可以从本页进入。</p>
+
+    <div class="casegrid">
+
+      <a class="case-card" href="./case1.html">
+        <div class="thumb">
+          <svg viewBox="0 0 200 100" role="img" aria-label="数列收敛示意图">
+            <line x1="10" y1="40" x2="190" y2="40" stroke="#7d8355" stroke-width="1.4" stroke-dasharray="5 4"></line>
+            <circle cx="22" cy="74" r="2.6" fill="#b4552d"></circle>
+            <circle cx="42" cy="60" r="2.6" fill="#b4552d"></circle>
+            <circle cx="64" cy="50" r="2.6" fill="#b4552d"></circle>
+            <circle cx="90" cy="44.5" r="2.6" fill="#b4552d"></circle>
+            <circle cx="120" cy="41.8" r="2.6" fill="#b4552d"></circle>
+            <circle cx="152" cy="40.8" r="2.6" fill="#b4552d"></circle>
+            <circle cx="182" cy="40.3" r="2.6" fill="#b4552d"></circle>
+            <text x="150" y="26" font-size="10" fill="#7d8355" font-family="sans-serif">y = 1</text>
+          </svg>
+        </div>
+        <div class="case-num">NO. 01</div>
+        <h3>数列的极限</h3>
+        <p>用散点图看 n·sin(1/n) 逼近 1；用割圆术把 π 一笔一笔"切"出来；再让两个数列互相夹逼到同一个极限。</p>
+        <div class="tags"><span>4 个画布</span><span>3 张表</span><span>双对数误差</span></div>
+        <div class="go">进入案例一 <span aria-hidden="true">→</span></div>
+      </a>
+
+      <a class="case-card" href="./case3.html">
+        <div class="thumb">
+          <svg viewBox="0 0 200 100" role="img" aria-label="二分法区间收缩示意图">
+            <line x1="10" y1="80" x2="190" y2="80" stroke="#c0b39d" stroke-width="1.2"></line>
+            <path d="M12 88 C 70 84, 120 50, 188 8" fill="none" stroke="#b4552d" stroke-width="2"></path>
+            <rect x="74" y="14" width="62" height="66" fill="rgba(31,111,139,.10)"></rect>
+            <line x1="74" y1="14" x2="74" y2="80" stroke="#1f6f8b" stroke-width="1.3" stroke-dasharray="4 3"></line>
+            <line x1="136" y1="14" x2="136" y2="80" stroke="#1f6f8b" stroke-width="1.3" stroke-dasharray="4 3"></line>
+            <circle cx="105" cy="80" r="2.8" fill="#b4552d"></circle>
+          </svg>
+        </div>
+        <div class="case-num">NO. 03</div>
+        <h3>方程的近似解</h3>
+        <p>同一个根，三种找法：图解法把区间缩小，二分法每次切一半，Newton 法沿切线一步跳过去。</p>
+        <div class="tags"><span>4 个画布</span><span>3 张迭代表</span><span>收敛对比</span></div>
+        <div class="go">进入案例三 <span aria-hidden="true">→</span></div>
+      </a>
+
+      <a class="case-card" href="./case6.html">
+        <div class="thumb">
+          <svg viewBox="0 0 200 100" role="img" aria-label="追击曲线示意图">
+            <line x1="170" y1="10" x2="170" y2="92" stroke="#b4552d" stroke-width="1.3" stroke-dasharray="5 4"></line>
+            <path d="M10 92 C 70 90, 140 62, 170 36" fill="none" stroke="#1f6f8b" stroke-width="2.2"></path>
+            <path d="M10 92 C 70 90, 140 62, 170 36" fill="none" stroke="#7d8355" stroke-width="1.2" stroke-dasharray="5 4"></path>
+            <circle cx="170" cy="36" r="3" fill="#b4552d"></circle>
+            <text x="104" y="22" font-size="10" fill="#b4552d" font-family="sans-serif">x = 1</text>
+          </svg>
+        </div>
+        <div class="case-num">NO. 06</div>
+        <h3>常微分方程与追击问题</h3>
+        <p>从可分离方程的通解族，到 RK4 数值解，再到缉私艇追击走私船：速度比一改，轨迹立刻变。</p>
+        <div class="tags"><span>3 个画布</span><span>步长收敛表</span><span>解析解叠图</span></div>
+        <div class="go">进入案例六 <span aria-hidden="true">→</span></div>
+      </a>
+
+    </div>
+
+    <div class="statsrow">
+      <div class="stat"><div class="v">3</div><div class="k">个实验案例</div></div>
+      <div class="stat"><div class="v">11</div><div class="k">个可交互图形</div></div>
+      <div class="stat"><div class="v">0</div><div class="k">外部依赖 / 网络请求</div></div>
+      <div class="stat"><div class="v">≈180<span>KB</span></div><div class="k">三个页面的总大小</div></div>
+    </div>
+  </section>
+
+  <section class="card" id="guide">
+    <h2><span class="num">2</span>阅读指引</h2>
+    <p class="subtitle">每个案例页的结构一致：先讲问题，再上公式，然后是可以动手的实验，最后是结论。</p>
+
+    <div class="guidegrid">
+      <div class="step">
+        <div class="step-num">01</div>
+        <h4>先看结论</h4>
+        <p>每个案例末尾都有一节"结论"，三分钟能看完全部核心结论。</p>
+      </div>
+      <div class="step">
+        <div class="step-num">02</div>
+        <h4>再动手</h4>
+        <p>拖动滑块、点播放、改初值。所有图形都是实时计算，不是预录的动画。</p>
+      </div>
+      <div class="step">
+        <div class="step-num">03</div>
+        <h4>核对数据</h4>
+        <p>页面里的表格与教材数值一致；最后一节写明了技术实现与复现方式。</p>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>为什么三个案例都做成网页？</b> 数学实验的核心是"看变化"：误差怎么衰减、区间怎么收缩、轨迹怎么逼近。静态报告只能贴一张结果图，网页可以让读者自己改参数，亲眼看到变化。
+    </div>
+  </section>
+
+  <section class="card" id="submit">
+    <h2><span class="num">3</span>提交信息</h2>
+    <p class="subtitle">三个案例页与总览页地址如下，均可直接访问。</p>
+
+    <div class="urlbox">
+      <div class="urlrow"><span class="lbl">总览</span><code>https://aiapolis-philebosia.github.io/math-lab/</code></div>
+      <div class="urlrow"><span class="lbl">案例一</span><code>https://aiapolis-philebosia.github.io/math-lab/case1.html</code></div>
+      <div class="urlrow"><span class="lbl">案例三</span><code>https://aiapolis-philebosia.github.io/math-lab/case3.html</code></div>
+      <div class="urlrow"><span class="lbl">案例六</span><code>https://aiapolis-philebosia.github.io/math-lab/case6.html</code></div>
+    </div>
+
+    <div class="btn-row">
+      <button class="btn ghost" id="copyUrls">复制全部网址</button>
+    </div>
+    <p class="muted" id="copyOut" style="margin-top:10px"></p>
+
+    <div class="split" style="margin-top:22px">
+      <div>
+        <h3>技术说明</h3>
+        <ul class="clean">
+          <li>纯静态 HTML + CSS + JS，<strong>单文件</strong>，无后端、无数据库；</li>
+          <li>公式用 MathML 与手工排版，内嵌数学字体子集，不加载 CDN；</li>
+          <li>图形全部用 Canvas 2D 实时绘制，按设备像素比适配高分屏；</li>
+          <li>三个页面均无任何外部网络请求，断网可运行。</li>
+        </ul>
+      </div>
+      <div>
+        <h3>案例来源</h3>
+        <ul class="clean">
+          <li>教材配套数字资源（高等教育出版社·新形态教材网）；</li>
+          <li>二维码对应"数学实验一 / 三 / 六"电子教案；</li>
+          <li>页面在教材内容基础上改用交互方式重新呈现，数值结论与教材一致。</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p class="sig">卢时宽 · 63026609 · 人工智能导论 数学实验作业</p>
+    <p>总览页 · 三个案例均为单文件网页 · 无外部依赖</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+  var urls = [
+    "https://aiapolis-philebosia.github.io/math-lab/",
+    "https://aiapolis-philebosia.github.io/math-lab/case1.html",
+    "https://aiapolis-philebosia.github.io/math-lab/case3.html",
+    "https://aiapolis-philebosia.github.io/math-lab/case6.html"
+  ].join("\n");
+
+  var out = document.getElementById("copyOut");
+  document.getElementById("copyUrls").addEventListener("click", function () {
+    function done(ok) {
+      out.textContent = ok ? "已复制四个网址。" : "复制失败，请手动选择地址。\n" + urls;
+    }
+    function legacy() {
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = urls;
+        ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select();
+        var ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        return ok;
+      } catch (e) { return false; }
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(urls).then(function () { done(true); }, function () { done(legacy()); });
+    } else {
+      done(legacy());
+    }
+  });
+})();
+</script>
+
+</body>
 </html>
