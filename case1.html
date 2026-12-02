@@ -1,0 +1,1185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>数学实验一 · 数列的极限 | 卢时宽 63026609</title>
+<meta name="description" content="数学实验案例一：数列的极限。用可交互网页重做 n·sin(1/n) 收敛、刘徽割圆术与双序列 AGM 三个实验。">
+<style>
+@font-face{font-family:"LabMath";src:url(data:font/woff2;base64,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) format("woff2");font-weight:normal;font-style:normal;font-display:swap}
+  :root{
+    --paper:#f6f1e7;
+    --card:#fffdf8;
+    --ink:#2b2723;
+    --ink-2:#574f46;
+    --ink-3:#8b8175;
+    --line:#e3dac9;
+    --line-2:#d3c8b4;
+    --accent:#b4552d;
+    --accent-soft:#f3e3da;
+    --teal:#1f6f8b;
+    --teal-soft:#e2eef2;
+    --olive:#7d8355;
+    --olive-soft:#eceee0;
+    --ok:#2f7d4f;
+    --radius:14px;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC",Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--serif);font-size:16px;line-height:1.8;
+    padding:0 18px 64px;
+  }
+  .wrap{max-width:1040px;margin:0 auto}
+
+  /* ---------- 顶部导航 ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:30;
+    margin:0 -18px;padding:0 18px;
+    background:rgba(246,241,231,.93);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .inner{
+    max-width:1040px;margin:0 auto;height:48px;
+    display:flex;align-items:center;gap:4px;
+    font-family:var(--sans);font-size:13px;overflow-x:auto;scrollbar-width:none;
+  }
+  .topbar .inner::-webkit-scrollbar{display:none}
+  .topbar a{
+    color:var(--ink-2);text-decoration:none;white-space:nowrap;
+    padding:6px 10px;border-radius:8px;
+  }
+  .topbar a:hover{background:var(--accent-soft);color:var(--accent)}
+  .topbar .back{font-weight:600;color:var(--ink)}
+  .topbar .sep{color:var(--line-2);padding:0 2px}
+  .topbar .tag{
+    margin-left:auto;white-space:nowrap;font-size:11.5px;letter-spacing:.08em;
+    color:var(--ink-3);padding-left:12px;
+  }
+
+  /* ---------- 页首 ---------- */
+  header.hero{padding:44px 0 22px;border-bottom:2px solid var(--ink)}
+  .kicker{
+    font-family:var(--sans);font-size:12px;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--accent);margin:0 0 10px;
+  }
+  h1{font-size:clamp(28px,5vw,42px);line-height:1.22;margin:0 0 14px;font-weight:600;letter-spacing:-.01em}
+  .lede{font-size:16.5px;color:var(--ink-2);margin:0;max-width:64ch}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .chip{
+    font-family:var(--sans);font-size:12.5px;color:var(--ink-2);
+    background:var(--card);border:1px solid var(--line);border-radius:99px;
+    padding:4px 12px;white-space:nowrap;
+  }
+  .chip b{color:var(--ink);font-weight:600}
+
+  /* ---------- 卡片与标题 ---------- */
+  section.card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 26px 28px;margin-top:22px;scroll-margin-top:62px;
+  }
+  h2{
+    font-family:var(--sans);font-size:16px;letter-spacing:.04em;color:var(--teal);
+    margin:0 0 6px;display:flex;align-items:center;gap:10px;
+  }
+  h2 .num{
+    display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+    width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;
+    font-size:12.5px;font-weight:700;
+  }
+  .subtitle{font-family:var(--sans);font-size:13px;color:var(--ink-3);margin:0 0 18px;padding-left:36px}
+  h3{
+    font-family:var(--sans);font-size:14.5px;color:var(--ink);margin:24px 0 8px;
+    display:flex;align-items:center;gap:8px;
+  }
+  h3::before{content:"";width:14px;height:2px;background:var(--accent);flex:0 0 auto}
+  p{margin:0 0 12px}
+  p:last-child{margin-bottom:0}
+  strong{font-weight:600}
+  em{font-style:normal;color:var(--accent);font-weight:600}
+  .muted{color:var(--ink-3);font-size:14px}
+  .sans{font-family:var(--sans)}
+
+  /* ---------- 公式 ---------- */
+  .mathblock{
+    margin:18px 0;padding:14px 16px;background:var(--paper);
+    border:1px solid var(--line);border-radius:10px;overflow-x:auto;
+  }
+  math,math mi,math mo,math mn,math mtext,math ms,math mspace{
+    font-family:"LabMath","Cambria Math","Latin Modern Math","STIX Two Math","DejaVu Serif",serif;
+  }
+  math msup mo,math msub mo,math msup mrow mspace{margin-left:0;margin-right:0}
+  math{font-size:1.12rem}
+  math[display="block"]{display:block;margin:0;text-align:center}
+  .mathblock .cap{
+    font-family:var(--sans);font-size:11.5px;color:var(--ink-3);text-align:right;margin-top:8px;
+  }
+  .formula-inline{white-space:nowrap}
+
+  /* ---------- 两栏布局 ---------- */
+  .split{display:grid;grid-template-columns:1.12fr .88fr;gap:24px;align-items:start;margin-top:18px}
+  @media (max-width:900px){ .split{grid-template-columns:1fr;gap:18px} }
+
+  /* ---------- 画布 ---------- */
+  .canvas-box{position:relative;background:#fbf8f1;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  canvas{display:block;width:100%;touch-action:pan-y}
+  #plot1{height:300px}
+  #polygon{height:300px}
+  #agm{height:300px}
+  @media (max-width:520px){
+    #plot1,#polygon,#agm{height:240px}
+    .stat .v{font-size:18px}
+    .stat .v.long{font-size:13.5px}
+    .stats{gap:8px}
+    .stat{padding:9px 11px}
+  }
+  .canvas-cap{
+    font-family:var(--sans);font-size:12px;color:var(--ink-3);margin-top:8px;
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  }
+  .tip{
+    position:absolute;pointer-events:none;opacity:0;transition:opacity .12s;
+    background:var(--ink);color:#fdfaf3;font-family:var(--sans);font-size:12px;
+    padding:5px 9px;border-radius:7px;white-space:nowrap;transform:translate(-50%,-130%);
+    box-shadow:0 4px 14px rgba(43,39,35,.22);
+  }
+  .tip.show{opacity:1}
+
+  /* ---------- 控件 ---------- */
+  .controls{margin:16px 0 4px;display:grid;gap:10px}
+  .slider-row{display:grid;grid-template-columns:84px 1fr 78px;align-items:center;gap:12px}
+  .slider-row label,.slider-row output{
+    font-family:var(--sans);font-size:13px;color:var(--ink-2);
+  }
+  .slider-row output{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:24px;background:transparent;margin:0;
+  }
+  input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--line-2);border-radius:2px}
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:18px;height:18px;margin-top:-7.5px;border-radius:50%;
+    background:var(--accent);border:2px solid var(--card);box-shadow:0 0 0 1px var(--accent);
+  }
+  input[type=range]::-moz-range-track{height:3px;background:var(--line-2);border-radius:2px}
+  input[type=range]::-moz-range-thumb{
+    width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid var(--card);
+  }
+  input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:4px;border-radius:4px}
+  .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+  .btn{
+    font-family:var(--sans);font-size:13px;font-weight:600;cursor:pointer;
+    display:inline-flex;align-items:center;gap:7px;
+    padding:8px 15px;border-radius:9px;border:1px solid var(--ink);
+    background:var(--ink);color:#fdfaf3;-webkit-tap-highlight-color:transparent;
+  }
+  .btn:hover{opacity:.9}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn[disabled]{opacity:.45;cursor:not-allowed}
+
+  /* ---------- 数值卡片 ---------- */
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+  .stat{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:11px 13px;min-width:0}
+  .stat .v{font-size:21px;line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .stat .v.long{font-size:15.5px;letter-spacing:-.01em}
+  .stat .v small{font-size:12px;color:var(--ink-3);font-family:var(--sans);margin-left:3px}
+  .stat .k{font-family:var(--sans);font-size:11.5px;color:var(--ink-3);margin-top:3px}
+  .stat.hl{border-color:#e6c4b3;background:#fdf3ee}
+  .stat.hl .v{color:var(--accent)}
+
+  /* ---------- 表格 ---------- */
+  .tablewrap{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:10px}
+  table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:12.8px;min-width:520px}
+  th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{background:var(--paper);color:var(--ink-2);font-weight:600;font-size:12px;letter-spacing:.02em}
+  th:first-child,td:first-child{text-align:left}
+  tr:last-child td{border-bottom:none}
+  td{font-variant-numeric:tabular-nums;color:var(--ink)}
+  td.v-accent{color:var(--accent)}
+  td.v-teal{color:var(--teal)}
+  .tablecap{font-family:var(--sans);font-size:11.5px;color:var(--ink-3);margin-top:8px}
+
+  /* ---------- 结论 / 提示 ---------- */
+  .findings{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+  @media (max-width:860px){ .findings{grid-template-columns:1fr} }
+  .finding{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 16px}
+  .finding h4{font-family:var(--sans);font-size:13.5px;margin:0 0 6px;color:var(--ink)}
+  .finding p{font-size:14px;color:var(--ink-2);margin:0}
+  .finding .big{font-family:var(--sans);font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.04em;margin-bottom:4px}
+
+  .note{
+    background:var(--olive-soft);border:1px solid #d8dcc4;border-radius:10px;
+    padding:13px 15px;margin:16px 0;font-size:14.2px;color:#4b5138;
+  }
+  .note b{color:#3c422d}
+  .note.teal{background:var(--teal-soft);border-color:#c6dbe2;color:#254b59}
+  .note.teal b{color:#1c3b47}
+
+  ul.clean{margin:8px 0 12px;padding-left:20px}
+  ul.clean li{margin:5px 0}
+  ul.clean li::marker{color:var(--accent)}
+
+  code{
+    font-family:var(--mono);font-size:.86em;background:var(--paper);
+    border:1px solid var(--line);border-radius:5px;padding:1px 5px;
+  }
+  .kbd{font-family:var(--sans);font-size:11.5px;border:1px solid var(--line-2);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--card)}
+
+  /* ---------- 页脚 ---------- */
+  footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-family:var(--sans);font-size:12.5px;color:var(--ink-3)}
+  footer p{margin:0 0 6px}
+  footer .sig{color:var(--ink-2);font-weight:600}
+
+  /* ---------- 打印 ---------- */
+  @media print{
+    @page{size:A4;margin:14mm 12mm}
+    .topbar,.controls,.btn-row,.tip{display:none!important}
+    body{background:#fff;padding:0;font-size:10.5pt}
+    section.card{break-inside:avoid;page-break-inside:avoid;border:1px solid #ccc;margin-top:12pt;padding:14pt}
+    header.hero{padding:0 0 12pt}
+    a{color:inherit;text-decoration:none}
+    .stat,.mathblock,.note,.finding{background:#fff}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+  }
+  @media (max-width:520px){
+    .stat .v{font-size:17px}
+    .stat .v.long{font-size:13px}
+    .stat{padding:9px 10px}
+    .stats{gap:8px}
+  }
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="页面导航">
+  <div class="inner">
+    <a class="back" href="./index.html">← 返回总览</a>
+    <span class="sep">/</span>
+    <a href="#s1">问题</a>
+    <a href="#s2">例 1 收敛</a>
+    <a href="#s3">割圆术</a>
+    <a href="#s4">双序列</a>
+    <a href="#s5">结论</a>
+    <a href="#s6">复现说明</a>
+    <span class="tag">案例一 / 三</span>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <p class="kicker">数学实验案例 · 一</p>
+    <h1>数列的极限</h1>
+    <p class="lede">用可交互图形重做三个极限实验：数列 <span class="formula-inline"><math><mrow><mi>n</mi><mo>·</mo><mi>sin</mi><mo>(</mo><mn>1</mn><mo>/</mo><mi>n</mi><mo>)</mo></mrow></math></span> 的收敛、刘徽割圆术对圆周率的逼近，以及一对互相夹逼的数列。拖一拖滑块，看极限怎样被"逼近"而不是"到达"。</p>
+    <div class="chips">
+      <span class="chip">姓名 <b>卢时宽</b></span>
+      <span class="chip">学号 <b>63026609</b></span>
+      <span class="chip">课程 <b>人工智能导论 · 数学实验</b></span>
+      <span class="chip">形式 <b>可交互网页</b></span>
+    </div>
+  </header>
+
+  <section class="card" id="s1">
+    <h2><span class="num">1</span>问题：什么叫"数列趋于某个数"</h2>
+    <p class="subtitle">先把教材里的定义与三个例题摆清楚，后面的交互都围绕它们展开。</p>
+
+    <p>极限是高等数学最基本的概念之一。通俗地说：当 <span class="formula-inline"><math><mi>n</mi></math></span> 无限增大时，如果 <span class="formula-inline"><math><msub><mi>a</mi><mi>n</mi></msub></math></span> 充分接近于某个常数 <span class="formula-inline"><math><mi>A</mi></math></span>，就称 <span class="formula-inline"><math><munder><mo>lim</mo><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mi>A</mi></math></span>。</p>
+
+    <div class="mathblock">
+      <math display="block" displaystyle="true">
+        <mrow>
+          <munder><mo>lim</mo><mrow><mi>n</mi><mo>→</mo><mi>∞</mi></mrow></munder>
+          <msub><mi>a</mi><mi>n</mi></msub>
+          <mo>=</mo>
+          <mi>A</mi>
+          <mspace width="1em"></mspace>
+          <mo>⇔</mo>
+          <mspace width="0.4em"></mspace>
+          <mo>∀</mo><mtext>ε</mtext><mo>&gt;</mo><mn>0</mn><mo>,</mo><mspace width="0.3em"></mspace>
+          <mo>∃</mo><mi>N</mi><mo>,</mo><mspace width="0.3em"></mspace>
+          <mi>n</mi><mo>&gt;</mo><mi>N</mi><mo>⇒</mo>
+          <mrow><mo>|</mo><msub><mi>a</mi><mi>n</mi></msub><mo>−</mo><mi>A</mi><mo>|</mo></mrow>
+          <mo>&lt;</mo><mtext>ε</mtext>
+        </mrow>
+      </math>
+      <div class="cap">ε–N 定义：任意给定精度 ε，总能找到一个下标 N，之后的项全部落在 A 的 ε 邻域内</div>
+    </div>
+
+    <p>教材安排了三个由浅入深的例子，本页把它们都做成了可拖动的实验：</p>
+    <ul class="clean">
+      <li><strong>例 1（收敛的直观）</strong>：数列 <span class="formula-inline"><math><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mi>n</mi><mo>·</mo><mi>sin</mi><mo>(</mo><mn>1</mn><mo>/</mo><mi>n</mi><mo>)</mo></mrow></math></span>，观察 <span class="formula-inline"><math><mrow><msub><mi>a</mi><mi>n</mi></msub><mo>→</mo><mn>1</mn></mrow></math></span> 的过程与误差衰减速度。</li>
+      <li><strong>例 2（割圆术）</strong>：刘徽用圆内接正多边形逼近圆，从正六边形出发不断把边数加倍（<span class="formula-inline">6·2<sup><i>n</i>−1</sup></span> 边形），面积趋于 <span class="formula-inline"><math><mtext>π</mtext></math></span>。</li>
+      <li><strong>例 3（双序列夹逼）</strong>：由 <span class="formula-inline"><math><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow></math></span>、<span class="formula-inline"><math><mrow><msub><mi>y</mi><mn>1</mn></msub><mo>=</mo><mn>2</mn></mrow></math></span> 出发，两个数列最终收敛到同一个极限。</li>
+    </ul>
+
+    <div class="note">
+      <b>为什么值得做成网页？</b> 教材里这些结论是"画出来给你看"的静态图。网页可以让读者自己改参数、自己看误差——"无限逼近"这个说法，只有亲手拖过滑块才变得具体。
+    </div>
+  </section>
+
+  <section class="card" id="s2">
+    <h2><span class="num">2</span>例 1：<math><mrow><mi>n</mi><mo>·</mo><mi>sin</mi><mo>(</mo><mn>1</mn><mo>/</mo><mi>n</mi><mo>)</mo></mrow></math> 的收敛</h2>
+    <p class="subtitle">拖动滑块改变观察项数，点会不断靠近直线 y = 1。</p>
+
+    <div class="split">
+      <div>
+        <div class="canvas-box" id="plot1Box">
+          <canvas id="plot1" aria-label="数列 n·sin(1/n) 的散点图，随 n 增大逼近 1"></canvas>
+          <div class="tip" id="tip1"></div>
+        </div>
+        <div class="canvas-cap">
+          <span>横轴：项数 n，纵轴：a<sub>n</sub></span>
+          <span>虚线：极限值 y = 1</span>
+        </div>
+
+        <div class="controls">
+          <div class="slider-row">
+            <label for="nSlider">观察项数 N</label>
+            <input id="nSlider" type="range" min="3" max="120" step="1" value="12">
+            <output id="nOut">12</output>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn ghost" data-n="10">N = 10</button>
+          <button class="btn ghost" data-n="50">N = 50</button>
+          <button class="btn ghost" data-n="120">N = 120</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="stats">
+          <div class="stat hl"><div class="v" id="kAn">—</div><div class="k">当前项 a<sub>N</sub></div></div>
+          <div class="stat"><div class="v" id="kErr">—</div><div class="k">误差 1 − a<sub>N</sub></div></div>
+          <div class="stat"><div class="v" id="kErrN2">—</div><div class="k">(1 − a<sub>N</sub>)·N²</div></div>
+          <div class="stat"><div class="v" id="kRatio">—</div><div class="k">N 翻倍时误差比</div></div>
+        </div>
+
+        <div class="note teal" style="margin-top:14px">
+          <b>读数方法</b>：误差乘上 N² 之后稳定在 <b>1/6 ≈ 0.1667</b> 附近，说明误差按 <b>1/N²</b> 衰减；N 翻一倍，误差降到约四分之一。
+        </div>
+      </div>
+    </div>
+
+    <h3>数据表：从 10 到 1000 项</h3>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>n</th><th>a<sub>n</sub></th><th>1 − a<sub>n</sub></th><th>(1 − a<sub>n</sub>)·n²</th></tr>
+        </thead>
+        <tbody id="table1"></tbody>
+      </table>
+    </div>
+    <p class="tablecap">最后一行 n = 1000 时误差约 1.67×10⁻⁷，与 1/(6n²) 的预测一致。</p>
+
+    <h3>误差视角：双对数坐标下的斜率</h3>
+    <p class="muted">把 <span class="formula-inline">1 − a<sub>n</sub></span> 与 n 同时取对数，如果误差确实按 n<sup>−2</sup> 衰减，点应落在一条斜率为 −2 的直线上。</p>
+    <div class="canvas-box">
+      <canvas id="loglog" aria-label="误差随 n 衰减的双对数图，斜率约负二" style="height:260px"></canvas>
+    </div>
+    <div class="canvas-cap">
+      <span>橙色：实测误差 1 − a<sub>n</sub></span>
+      <span id="slopeOut">拟合斜率：—</span>
+    </div>
+
+    <div class="mathblock">
+      <math display="block">
+        <mrow>
+          <msub><mi>a</mi><mi>n</mi></msub><mo>=</mo><mi>n</mi><mi>sin</mi><mfrac><mn>1</mn><mi>n</mi></mfrac>
+          <mo>=</mo><mn>1</mn><mo>−</mo>
+          <mfrac><mn>1</mn><mrow><mn>6</mn><msup><mi>n</mi><mn>2</mn></msup></mrow></mfrac>
+          <mo>+</mo><mi>O</mi><mrow><mo>(</mo><msup><mi>n</mi><mrow><mo>−</mo><mn>4</mn></mrow></msup><mo>)</mo></mrow>
+        </mrow>
+      </math>
+      <div class="cap">用 sin x 的展开 x − x³/6 + … 代入 x = 1/n 即得</div>
+    </div>
+  </section>
+
+  <section class="card" id="s3">
+    <h2><span class="num">3</span>例 2：刘徽割圆术</h2>
+    <p class="subtitle">圆内接正多边形的边数不断加倍，面积是否是单调递增地逼近圆面积 π？</p>
+
+    <div class="split">
+      <div>
+        <div class="canvas-box">
+          <canvas id="polygon" aria-label="单位圆内接正多边形，边数可调，面积随边数增加逼近圆周率"></canvas>
+        </div>
+        <div class="canvas-cap">
+          <span>单位圆内接正 n 边形</span>
+          <span>面积 S<sub>n</sub> = (n/2)·sin(2π/n)</span>
+        </div>
+
+        <div class="controls">
+          <div class="slider-row">
+            <label for="polySlider">边数 n</label>
+            <input id="polySlider" type="range" min="0" max="7" step="1" value="1">
+            <output id="polyOut">24</output>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="play">播放加倍过程</button>
+          <button class="btn ghost" data-poly="0">n = 6</button>
+          <button class="btn ghost" data-poly="7">n = 768</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="stats">
+          <div class="stat hl"><div class="v" id="kSn">—</div><div class="k">多边形面积 S<sub>n</sub></div></div>
+          <div class="stat"><div class="v" id="kPiErr">—</div><div class="k">与 π 的误差</div></div>
+          <div class="stat"><div class="v" id="kPiRel">—</div><div class="k">相对误差</div></div>
+          <div class="stat"><div class="v" id="kPiRatio">—</div><div class="k">边数加倍时误差比</div></div>
+        </div>
+        <div class="note teal" style="margin-top:14px">
+          <b>关键观察</b>：边数每翻一倍，误差降到约 <b>1/4</b>。这与例 1 的 <b>1/N²</b> 是同一类衰减——割圆术本质上是在用二次收敛逼近 π。
+        </div>
+      </div>
+    </div>
+
+    <h3>数据表：正 6 边形到正 768 边形</h3>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>边数 n</th><th>面积 S<sub>n</sub></th><th>π − S<sub>n</sub></th><th>与上一行误差之比</th></tr>
+        </thead>
+        <tbody id="table2"></tbody>
+      </table>
+    </div>
+    <p class="tablecap">教材中继续加倍到正 786432 边形时，误差已降到 3.34×10⁻¹¹。</p>
+
+    <div class="mathblock">
+      <math display="block">
+        <mrow>
+          <msub><mi>S</mi><mi>n</mi></msub>
+          <mo>=</mo>
+          <mfrac><mi>n</mi><mn>2</mn></mfrac>
+          <mi>sin</mi>
+          <mfrac><mrow><mn>2</mn><mtext>π</mtext></mrow><mi>n</mi></mfrac>
+          <mo>=</mo>
+          <mtext>π</mtext>
+          <mo>−</mo>
+          <mfrac><mrow><mn>2</mn><msup><mtext>π</mtext><mn>3</mn></msup></mrow><mrow><mn>3</mn><msup><mi>n</mi><mn>2</mn></msup></mrow></mfrac>
+          <mo>+</mo><mi>O</mi><mrow><mo>(</mo><msup><mi>n</mi><mrow><mo>−</mo><mn>4</mn></mrow></msup><mo>)</mo></mrow>
+        </mrow>
+      </math>
+      <div class="cap">把 sin(2π/n) 展开即可看出：误差的主项与 1/n² 成正比</div>
+    </div>
+
+    <div class="note">
+      <b>历史注记</b>：魏晋时期刘徽在《九章算术注》中提出"割之弥细，所失弥少"，用圆内接正多边形的面积逼近圆面积。这一思想比欧洲的同类工作早了一千多年。
+    </div>
+  </section>
+
+  <section class="card" id="s4">
+    <h2><span class="num">4</span>例 3：一对互相夹逼的数列</h2>
+    <p class="subtitle">算术平均与几何平均交替迭代，两个数列被"夹"向同一个数。</p>
+
+    <p>给定 <span class="formula-inline"><math><mrow><msub><mi>x</mi><mn>1</mn></msub><mo>=</mo><mn>1</mn></mrow></math></span>、<span class="formula-inline"><math><mrow><msub><mi>y</mi><mn>1</mn></msub><mo>=</mo><mn>2</mn></mrow></math></span>，按下式迭代：</p>
+
+    <div class="mathblock">
+      <math display="block">
+        <mrow>
+          <msub><mi>x</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub>
+          <mo>=</mo>
+          <msqrt><mrow><msub><mi>x</mi><mi>n</mi></msub><msub><mi>y</mi><mi>n</mi></msub></mrow></msqrt>
+          <mo>,</mo>
+          <mspace width="2em"></mspace>
+          <msub><mi>y</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub>
+          <mo>=</mo>
+          <mfrac>
+            <mrow><msub><mi>x</mi><mi>n</mi></msub><mo>+</mo><msub><mi>y</mi><mi>n</mi></msub></mrow>
+            <mn>2</mn>
+          </mfrac>
+        </mrow>
+      </math>
+      <div class="cap">几何平均与算术平均交替取，两个数列单调地互相靠近</div>
+    </div>
+
+    <div class="split">
+      <div>
+        <div class="canvas-box">
+          <canvas id="agm" aria-label="两个数列 x_n 与 y_n 收敛到同一极限的折线图"></canvas>
+        </div>
+        <div class="canvas-cap">
+          <span>上方序列：y<sub>n</sub>（递减）</span>
+          <span>下方序列：x<sub>n</sub>（递增）</span>
+        </div>
+
+        <div class="controls">
+          <div class="slider-row">
+            <label for="kSlider">迭代次数 k</label>
+            <input id="kSlider" type="range" min="1" max="8" step="1" value="4">
+            <output id="kOut">4</output>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="stats">
+          <div class="stat"><div class="v long" id="kX">—</div><div class="k">x<sub>k</sub></div></div>
+          <div class="stat"><div class="v long" id="kY">—</div><div class="k">y<sub>k</sub></div></div>
+          <div class="stat hl"><div class="v" id="kGap">—</div><div class="k">|y<sub>k</sub> − x<sub>k</sub>|</div></div>
+          <div class="stat"><div class="v" id="kSq">—</div><div class="k">差距平方比</div></div>
+        </div>
+        <div class="note teal" style="margin-top:14px">
+          <b>读法</b>：差距平方比 ≈ 0.0858，说明 <b>g<sub>k+1</sub> ≈ 0.0858·g<sub>k</sub>²</b>。每迭代一次，有效数字大约翻倍——这是比 1/N² 更快的收敛方式。迭代到第 5 次时差距已小于双精度浮点能表示的范围，读数显示为 0。
+        </div>
+      </div>
+    </div>
+
+    <h3>数据表：前 6 次迭代</h3>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>k</th><th>x<sub>k</sub></th><th>y<sub>k</sub></th><th>|y<sub>k</sub> − x<sub>k</sub>|</th><th>平方比</th></tr>
+        </thead>
+        <tbody id="table3"></tbody>
+      </table>
+    </div>
+    <p class="tablecap">两个数列有相同的极限（算术–几何平均，AGM），其值约为 1.4567910310。</p>
+  </section>
+
+  <section class="card" id="s5">
+    <h2><span class="num">5</span>结论：三种"逼近"的共同点</h2>
+    <p class="subtitle">三个实验形式不同，但对"极限"的刻画是一致的。</p>
+
+    <div class="findings">
+      <div class="finding">
+        <div class="big">误差 ∝ 1/n²</div>
+        <h4>例 1 与例 2</h4>
+        <p>a<sub>n</sub> 与割圆术的误差都按 n 的平方反比衰减：n 翻倍，误差降到约 1/4。误差常数可以精确给出（1/6 与 2π³/3）。</p>
+      </div>
+      <div class="finding">
+        <div class="big">差距平方级缩小</div>
+        <h4>例 3 的双序列</h4>
+        <p>AGM 的每一步把差距平方后乘一个常数，因此每迭代一次有效数字翻倍，收敛速度远超简单的多项式衰减。</p>
+      </div>
+      <div class="finding">
+        <div class="big">逼近 ≠ 到达</div>
+        <h4>极限的含义</h4>
+        <p>任何有限 n 处都有误差；极限说的是"对任意给定精度，总存在一个下标之后全部满足"。网页上的滑块让这句话可以亲手验证。</p>
+      </div>
+    </div>
+
+    <div class="mathblock">
+      <math display="block">
+        <mrow>
+          <mn>1</mn><mo>−</mo><msub><mi>a</mi><mi>n</mi></msub>
+          <mo>≈</mo>
+          <mfrac><mn>1</mn><mrow><mn>6</mn><msup><mi>n</mi><mn>2</mn></msup></mrow></mfrac>
+          <mo>,</mo>
+          <mspace width="2em"></mspace>
+          <mtext>π</mtext><mo>−</mo><msub><mi>S</mi><mi>n</mi></msub>
+          <mo>≈</mo>
+          <mfrac><mrow><mn>2</mn><msup><mtext>π</mtext><mn>3</mn></msup></mrow><mrow><mn>3</mn><msup><mi>n</mi><mn>2</mn></msup></mrow></mfrac>
+        </mrow>
+      </math>
+      <div class="cap">两个看似无关的例子，主项都是 1/n²</div>
+    </div>
+  </section>
+
+  <section class="card" id="s6">
+    <h2><span class="num">6</span>复现说明</h2>
+    <p class="subtitle">本页是单文件网页，不依赖网络，断网也能完整运行。</p>
+
+    <div class="split">
+      <div>
+        <h3>技术实现</h3>
+        <ul class="clean">
+          <li><strong>公式</strong>：MathML 原生渲染，不需要 MathJax 或 KaTeX，也不加载任何 CDN。</li>
+          <li><strong>图形</strong>：Canvas 2D 手写绘图，按设备像素比缩放，高分屏不模糊。</li>
+          <li><strong>交互</strong>：原生 <code>&lt;input type="range"&gt;</code>，支持键盘方向键微调；移动端可触摸拖动。</li>
+          <li><strong>单文件</strong>：HTML + CSS + JS 全部内联，约 57 KB（含内嵌数学字体），双击即可打开。</li>
+        </ul>
+      </div>
+      <div>
+        <h3>页面核对清单</h3>
+        <ul class="clean">
+          <li>例 1 的 N 滑块能改变点图与误差读数；</li>
+          <li>割圆术滑块能改变多边形边数，面积随之增大；</li>
+          <li>「播放加倍过程」能自动从 6 边形走到 768 边形；</li>
+          <li>双序列的迭代次数滑块能改变两条折线的长度；</li>
+          <li>三张数据表在窄屏上可横向滚动。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>案例来源</b>：教材配套数字资源（高等教育出版社·新形态教材网），二维码指向"数学实验一：数列的极限"电子教案；本页在其基础上改用交互方式重新呈现，数值结论与教材一致。
+    </div>
+  </section>
+
+  <footer>
+    <p class="sig">卢时宽 · 63026609 · 人工智能导论 数学实验作业</p>
+    <p>案例一 / 三 · 单文件网页 · 无外部依赖 · 断网可运行</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var TAU = Math.PI * 2;
+  var ACCENT = "#b4552d", TEAL = "#1f6f8b", OLIVE = "#7d8355";
+  var GRID = "#ece3d3", AXIS = "#c0b39d", LABEL = "#8b8175", INK = "#2b2723";
+
+  /* ---------- 通用工具 ---------- */
+  function setup(canvas) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    var rect = canvas.getBoundingClientRect();
+    var w = Math.max(1, Math.round(rect.width));
+    var h = Math.max(1, Math.round(rect.height));
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    var ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, w: w, h: h, dpr: dpr };
+  }
+  function niceStep(span, target) {
+    var raw = span / target;
+    var pow = Math.pow(10, Math.floor(Math.log10(raw)));
+    var f = raw / pow;
+    var m = f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10;
+    return m * pow;
+  }
+  function fmt(x, d) {
+    if (!isFinite(x)) return "—";
+    return x.toFixed(d);
+  }
+  function sci(x) {
+    if (x === 0) return "0";
+    if (!isFinite(x)) return "—";
+    var e = Math.floor(Math.log10(Math.abs(x)));
+    if (e >= -3 && e <= 3) return x.toFixed(4);
+    var m = x / Math.pow(10, e);
+    return m.toFixed(2) + "×10" + sup(e);
+  }
+  function sup(n) {
+    var map = { "-": "⁻", "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
+    return String(n).split("").map(function (c) { return map[c] || c; }).join("");
+  }
+
+  function drawFrame(ctx, box, xmin, xmax, ymin, ymax, opts) {
+    opts = opts || {};
+    var x = function (v) { return box.l + (v - xmin) / (xmax - xmin) * (box.r - box.l); };
+    var y = function (v) { return box.b - (v - ymin) / (ymax - ymin) * (box.b - box.t); };
+
+    ctx.clearRect(0, 0, box.w, box.h);
+
+    /* 网格 */
+    var xs = niceStep(xmax - xmin, 6);
+    var ys = opts.yStep || niceStep(ymax - ymin, 5);
+    ctx.strokeStyle = GRID; ctx.lineWidth = 1;
+    for (var gx = Math.ceil(xmin / xs) * xs; gx <= xmax + 1e-9; gx += xs) {
+      ctx.beginPath(); ctx.moveTo(x(gx), box.t); ctx.lineTo(x(gx), box.b); ctx.stroke();
+    }
+    for (var gy = Math.ceil(ymin / ys) * ys; gy <= ymax + 1e-9; gy += ys) {
+      ctx.beginPath(); ctx.moveTo(box.l, y(gy)); ctx.lineTo(box.r, y(gy)); ctx.stroke();
+    }
+
+    /* 坐标轴 */
+    ctx.strokeStyle = AXIS; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(box.l, box.b); ctx.lineTo(box.r, box.b); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(box.l, box.t); ctx.lineTo(box.l, box.b); ctx.stroke();
+
+    /* 刻度 */
+    ctx.fillStyle = LABEL;
+    ctx.font = "11px -apple-system,PingFang SC,Microsoft YaHei,sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "top";
+    for (var tx = Math.ceil(xmin / xs) * xs; tx <= xmax + 1e-9; tx += xs) {
+      if (Math.abs(tx) < 1e-9) continue;
+      ctx.fillText(opts.xFmt ? opts.xFmt(tx) : String(Math.round(tx * 100) / 100), x(tx), box.b + 6);
+    }
+    ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    for (var ty = Math.ceil(ymin / ys) * ys; ty <= ymax + 1e-9; ty += ys) {
+      ctx.fillText(opts.yFmt ? opts.yFmt(ty) : String(Math.round(ty * 100) / 100), box.l - 7, y(ty));
+    }
+    return { x: x, y: y };
+  }
+
+  /* =========================================================
+     例 1：a_n = n sin(1/n)
+     ========================================================= */
+  var plot1 = document.getElementById("plot1");
+  var tip1 = document.getElementById("tip1");
+  var nSlider = document.getElementById("nSlider");
+  var nOut = document.getElementById("nOut");
+  var kAn = document.getElementById("kAn");
+  var kErr = document.getElementById("kErr");
+  var kErrN2 = document.getElementById("kErrN2");
+  var kRatio = document.getElementById("kRatio");
+  var lastBox1 = null, lastN1 = 12;
+
+  function a(n) { return n * Math.sin(1 / n); }
+
+  function drawPlot1() {
+    var N = parseInt(nSlider.value, 10);
+    nOut.textContent = String(N);
+    lastN1 = N;
+
+    var s = setup(plot1);
+    var box = { l: 54, r: s.w - 16, t: 18, b: s.h - 34, w: s.w, h: s.h };
+    lastBox1 = box;
+
+    var ymin = 0.8, ymax = 1.05;
+    var g = drawFrame(s.ctx, box, 0, N + 0.6, ymin, ymax, {
+      yStep: 0.05,
+      xFmt: function (v) { return String(Math.round(v)); },
+      yFmt: function (v) { return v.toFixed(2); }
+    });
+
+    /* 极限线 y = 1 */
+    s.ctx.save();
+    s.ctx.setLineDash([5, 5]);
+    s.ctx.strokeStyle = OLIVE;
+    s.ctx.lineWidth = 1.4;
+    s.ctx.beginPath();
+    s.ctx.moveTo(box.l, g.y(1));
+    s.ctx.lineTo(box.r, g.y(1));
+    s.ctx.stroke();
+    s.ctx.restore();
+    s.ctx.fillStyle = OLIVE;
+    s.ctx.font = "12px -apple-system,PingFang SC,sans-serif";
+    s.ctx.textAlign = "left"; s.ctx.textBaseline = "bottom";
+    s.ctx.fillText("y = 1", box.l + 6, g.y(1) - 4);
+
+    /* 点 */
+    for (var n = 1; n <= N; n++) {
+      var px = g.x(n), py = g.y(a(n));
+      var isLast = n === N;
+      s.ctx.beginPath();
+      s.ctx.arc(px, py, isLast ? 4.4 : 2.9, 0, TAU);
+      s.ctx.fillStyle = isLast ? ACCENT : "rgba(180,85,45,.72)";
+      s.ctx.fill();
+      if (isLast) {
+        s.ctx.beginPath();
+        s.ctx.arc(px, py, 8, 0, TAU);
+        s.ctx.strokeStyle = "rgba(180,85,45,.35)";
+        s.ctx.lineWidth = 1.4;
+        s.ctx.stroke();
+      }
+    }
+
+    /* 读数 */
+    var an = a(N);
+    var err = 1 - an;
+    kAn.textContent = fmt(an, 7);
+    kErr.textContent = sci(err);
+    kErrN2.textContent = fmt(err * N * N, 6);
+    kRatio.textContent = N >= 4 ? fmt(err / (1 - a(Math.max(1, Math.round(N / 2)))), 2) : "—";
+  }
+
+  nSlider.addEventListener("input", drawPlot1);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-n]"), function (b) {
+    b.addEventListener("click", function () {
+      nSlider.value = b.getAttribute("data-n");
+      drawPlot1();
+    });
+  });
+
+  /* 悬停提示 */
+  function tipMove(ev) {
+    if (!lastBox1) return;
+    var rect = plot1.getBoundingClientRect();
+    var cx = (ev.clientX || (ev.touches && ev.touches[0].clientX)) - rect.left;
+    var cy = (ev.clientY || (ev.touches && ev.touches[0].clientY)) - rect.top;
+    if (cx < lastBox1.l || cx > lastBox1.r || cy < lastBox1.t || cy > lastBox1.b) {
+      tip1.classList.remove("show");
+      return;
+    }
+    var N = lastN1;
+    var xmin = 0, xmax = N + 0.6;
+    var nApprox = xmin + (cx - lastBox1.l) / (lastBox1.r - lastBox1.l) * (xmax - xmin);
+    var n = Math.max(1, Math.min(N, Math.round(nApprox)));
+    var val = a(n);
+    tip1.textContent = "n = " + n + "，aₙ = " + val.toFixed(9);
+    tip1.style.left = (lastBox1.l + (n - xmin) / (xmax - xmin) * (lastBox1.r - lastBox1.l)) + "px";
+    tip1.style.top = (lastBox1.b - (val - 0.8) / (1.05 - 0.8) * (lastBox1.b - lastBox1.t)) + "px";
+    tip1.classList.add("show");
+  }
+  plot1.addEventListener("mousemove", tipMove);
+  plot1.addEventListener("mouseleave", function () { tip1.classList.remove("show"); });
+
+  /* =========================================================
+     例 2：割圆术
+     ========================================================= */
+  var polyCanvas = document.getElementById("polygon");
+  var polySlider = document.getElementById("polySlider");
+  var polyOut = document.getElementById("polyOut");
+  var kSn = document.getElementById("kSn");
+  var kPiErr = document.getElementById("kPiErr");
+  var kPiRel = document.getElementById("kPiRel");
+  var kPiRatio = document.getElementById("kPiRatio");
+  var playBtn = document.getElementById("play");
+  var polyTimer = null;
+
+  function polyN(idx) { return 6 * Math.pow(2, idx); }
+  function polyArea(n) { return n / 2 * Math.sin(TAU / n); }
+
+  function drawPolygon() {
+    var idx = parseInt(polySlider.value, 10);
+    var n = polyN(idx);
+    polyOut.textContent = String(n);
+
+    var s = setup(polyCanvas);
+    var ctx = s.ctx;
+    ctx.clearRect(0, 0, s.w, s.h);
+    var cx = s.w / 2, cy = s.h / 2;
+    var R = Math.min(s.w, s.h) * 0.38;
+
+    /* 填充多边形 */
+    ctx.beginPath();
+    for (var i = 0; i < n; i++) {
+      var t = -Math.PI / 2 + i * TAU / n;
+      var px = cx + R * Math.cos(t), py = cy + R * Math.sin(t);
+      if (i === 0) ctx.moveTo(px, py); else ctx.lineTo(px, py);
+    }
+    ctx.closePath();
+    ctx.fillStyle = "rgba(31,111,139,.10)";
+    ctx.fill();
+    ctx.strokeStyle = TEAL;
+    ctx.lineWidth = 1.6;
+    ctx.stroke();
+
+    /* 圆 */
+    ctx.beginPath();
+    ctx.arc(cx, cy, R, 0, TAU);
+    ctx.strokeStyle = "rgba(180,85,45,.55)";
+    ctx.lineWidth = 1.4;
+    ctx.stroke();
+
+    /* 顶点 */
+    if (n <= 96) {
+      for (var j = 0; j < n; j++) {
+        var tt = -Math.PI / 2 + j * TAU / n;
+        ctx.beginPath();
+        ctx.arc(cx + R * Math.cos(tt), cy + R * Math.sin(tt), n > 48 ? 1.6 : 2.2, 0, TAU);
+        ctx.fillStyle = TEAL;
+        ctx.fill();
+      }
+    }
+
+    /* 圆心与半径 */
+    ctx.beginPath();
+    ctx.arc(cx, cy, 2, 0, TAU);
+    ctx.fillStyle = "rgba(43,39,35,.35)";
+    ctx.fill();
+
+    /* 画布上的文字 */
+    ctx.fillStyle = INK;
+    ctx.font = "600 13px -apple-system,PingFang SC,sans-serif";
+    ctx.textAlign = "left"; ctx.textBaseline = "top";
+    ctx.fillText("正 " + n + " 边形", 12, 12);
+    ctx.fillStyle = LABEL;
+    ctx.font = "12px -apple-system,PingFang SC,sans-serif";
+    ctx.fillText("S = " + polyArea(n).toFixed(6), 12, 32);
+
+    /* 读数 */
+    var S = polyArea(n);
+    var err = Math.PI - S;
+    kSn.textContent = S.toFixed(9);
+    kPiErr.textContent = sci(err);
+    kPiRel.textContent = sci(err / Math.PI);
+    if (idx > 0) {
+      kPiRatio.textContent = fmt((Math.PI - polyArea(polyN(idx - 1))) / err, 2);
+    } else {
+      kPiRatio.textContent = "—";
+    }
+  }
+
+  polySlider.addEventListener("input", drawPolygon);
+  Array.prototype.forEach.call(document.querySelectorAll("[data-poly]"), function (b) {
+    b.addEventListener("click", function () {
+      polySlider.value = b.getAttribute("data-poly");
+      drawPolygon();
+    });
+  });
+
+  function stopPlay() {
+    if (polyTimer) { clearInterval(polyTimer); polyTimer = null; }
+    playBtn.textContent = "播放加倍过程";
+  }
+  playBtn.addEventListener("click", function () {
+    if (polyTimer) { stopPlay(); return; }
+    polySlider.value = "0";
+    drawPolygon();
+    playBtn.textContent = "停止";
+    polyTimer = setInterval(function () {
+      var v = parseInt(polySlider.value, 10) + 1;
+      if (v > 7) { stopPlay(); return; }
+      polySlider.value = String(v);
+      drawPolygon();
+    }, 900);
+  });
+
+  /* =========================================================
+     例 3：AGM 双序列
+     ========================================================= */
+  var agmCanvas = document.getElementById("agm");
+  var kSlider = document.getElementById("kSlider");
+  var kOut = document.getElementById("kOut");
+  var kX = document.getElementById("kX");
+  var kY = document.getElementById("kY");
+  var kGap = document.getElementById("kGap");
+  var kSq = document.getElementById("kSq");
+
+  function agmSeq(k) {
+    var xs = [1], ys = [2];
+    for (var i = 1; i < k; i++) {
+      var x = xs[i - 1], y = ys[i - 1];
+      xs.push(Math.sqrt(x * y));
+      ys.push((x + y) / 2);
+    }
+    return { xs: xs, ys: ys };
+  }
+  function agmLimit() {
+    var x = 1, y = 2;
+    for (var i = 0; i < 40; i++) {
+      var nx = Math.sqrt(x * y), ny = (x + y) / 2;
+      x = nx; y = ny;
+    }
+    return (x + y) / 2;
+  }
+  var AGM_LIMIT = agmLimit();
+
+  function drawAGM() {
+    var k = parseInt(kSlider.value, 10);
+    kOut.textContent = String(k);
+    var seq = agmSeq(k);
+    var xs = seq.xs, ys = seq.ys;
+
+    var s = setup(agmCanvas);
+    var box = { l: 54, r: s.w - 16, t: 18, b: s.h - 34, w: s.w, h: s.h };
+    var ymin = 0.95, ymax = 2.05;
+
+    var g = drawFrame(s.ctx, box, 0.4, k + 0.6, ymin, ymax, {
+      yStep: 0.2,
+      xFmt: function (v) { return String(Math.round(v)); },
+      yFmt: function (v) { return v.toFixed(1); }
+    });
+
+    /* 极限线 */
+    s.ctx.save();
+    s.ctx.setLineDash([5, 5]);
+    s.ctx.strokeStyle = OLIVE;
+    s.ctx.lineWidth = 1.3;
+    s.ctx.beginPath();
+    s.ctx.moveTo(box.l, g.y(AGM_LIMIT));
+    s.ctx.lineTo(box.r, g.y(AGM_LIMIT));
+    s.ctx.stroke();
+    s.ctx.restore();
+    s.ctx.fillStyle = OLIVE;
+    s.ctx.font = "12px -apple-system,PingFang SC,sans-serif";
+    s.ctx.textAlign = "left"; s.ctx.textBaseline = "bottom";
+    s.ctx.fillText("共同极限 ≈ " + AGM_LIMIT.toFixed(6), box.l + 6, g.y(AGM_LIMIT) - 4);
+
+    function line(arr, color, width) {
+      s.ctx.beginPath();
+      for (var i = 0; i < arr.length; i++) {
+        var px = g.x(i + 1), py = g.y(arr[i]);
+        if (i === 0) s.ctx.moveTo(px, py); else s.ctx.lineTo(px, py);
+      }
+      s.ctx.strokeStyle = color;
+      s.ctx.lineWidth = width;
+      s.ctx.lineJoin = "round";
+      s.ctx.stroke();
+      for (var j = 0; j < arr.length; j++) {
+        s.ctx.beginPath();
+        s.ctx.arc(g.x(j + 1), g.y(arr[j]), 3.4, 0, TAU);
+        s.ctx.fillStyle = color;
+        s.ctx.fill();
+      }
+    }
+    line(ys, TEAL, 1.8);
+    line(xs, ACCENT, 2.2);
+
+    /* 末端标注 */
+    var lastX = xs[xs.length - 1], lastY = ys[ys.length - 1];
+    s.ctx.font = "11px -apple-system,PingFang SC,sans-serif";
+    s.ctx.textAlign = "right"; s.ctx.textBaseline = "bottom";
+    s.ctx.fillStyle = ACCENT;
+    s.ctx.fillText("x" + k, g.x(k) - 6, g.y(lastX) + 16);
+    s.ctx.fillStyle = TEAL;
+    s.ctx.fillText("y" + k, g.x(k) - 6, g.y(lastY) - 8);
+
+    /* 读数 */
+    var gap = Math.abs(lastY - lastX);
+    kX.textContent = lastX.toFixed(10);
+    kY.textContent = lastY.toFixed(10);
+    if (gap === 0) {
+      kGap.textContent = "0（双精度）";
+      kSq.textContent = "—";
+    } else {
+      kGap.textContent = sci(gap);
+      if (k >= 2) {
+        var gPrev = Math.abs(ys[ys.length - 2] - xs[xs.length - 2]);
+        kSq.textContent = gPrev > 0 ? fmt(gap / (gPrev * gPrev), 4) : "—";
+      } else {
+        kSq.textContent = "—";
+      }
+    }
+  }
+
+  kSlider.addEventListener("input", drawAGM);
+
+  /* =========================================================
+     例 1 补充：误差的双对数图
+     ========================================================= */
+  var logCanvas = document.getElementById("loglog");
+  var slopeOut = document.getElementById("slopeOut");
+
+  function drawLogLog() {
+    var s = setup(logCanvas);
+    var box = { l: 58, r: s.w - 18, t: 18, b: s.h - 38, w: s.w, h: s.h };
+    var pts = [];
+    for (var n = 2; n <= 300; n++) {
+      var e = 1 - a(n);
+      if (e > 0) pts.push({ n: n, x: Math.log10(n), y: Math.log10(e) });
+    }
+    var xmin = Math.log10(2), xmax = Math.log10(300);
+    var ymin = -7.2, ymax = -0.7;
+    var X = function (v) { return box.l + (v - xmin) / (xmax - xmin) * (box.r - box.l); };
+    var Y = function (v) { return box.b - (v - ymin) / (ymax - ymin) * (box.b - box.t); };
+
+    s.ctx.clearRect(0, 0, s.w, s.h);
+
+    /* 网格：n = 2,5,10,20,50,100,200；误差 = 10^0 … 10^-7 */
+    s.ctx.strokeStyle = GRID;
+    s.ctx.lineWidth = 1;
+    [2, 5, 10, 20, 50, 100, 200].forEach(function (v) {
+      s.ctx.beginPath();
+      s.ctx.moveTo(X(Math.log10(v)), box.t);
+      s.ctx.lineTo(X(Math.log10(v)), box.b);
+      s.ctx.stroke();
+    });
+    for (var p = 0; p >= -7; p--) {
+      s.ctx.beginPath();
+      s.ctx.moveTo(box.l, Y(p));
+      s.ctx.lineTo(box.r, Y(p));
+      s.ctx.stroke();
+    }
+
+    /* 坐标轴 */
+    s.ctx.strokeStyle = AXIS;
+    s.ctx.lineWidth = 1.2;
+    s.ctx.beginPath(); s.ctx.moveTo(box.l, box.b); s.ctx.lineTo(box.r, box.b); s.ctx.stroke();
+    s.ctx.beginPath(); s.ctx.moveTo(box.l, box.t); s.ctx.lineTo(box.l, box.b); s.ctx.stroke();
+
+    /* 刻度 */
+    s.ctx.fillStyle = LABEL;
+    s.ctx.font = "11px -apple-system,PingFang SC,Microsoft YaHei,sans-serif";
+    s.ctx.textAlign = "center"; s.ctx.textBaseline = "top";
+    [[2, "2"], [5, "5"], [10, "10"], [20, "20"], [50, "50"], [100, "100"], [200, "200"]].forEach(function (t) {
+      s.ctx.fillText(t[1], X(Math.log10(t[0])), box.b + 6);
+    });
+    s.ctx.textAlign = "right"; s.ctx.textBaseline = "middle";
+    for (var q = 0; q >= -7; q--) {
+      s.ctx.fillText("10" + sup(q), box.l - 7, Y(q));
+    }
+
+    /* 参考线：log10(1/(6n²)) = -log10(6) - 2 log10 n */
+    s.ctx.save();
+    s.ctx.setLineDash([6, 5]);
+    s.ctx.strokeStyle = TEAL;
+    s.ctx.lineWidth = 1.5;
+    s.ctx.beginPath();
+    s.ctx.moveTo(X(xmin), Y(-Math.log10(6) - 2 * xmin));
+    s.ctx.lineTo(X(xmax), Y(-Math.log10(6) - 2 * xmax));
+    s.ctx.stroke();
+    s.ctx.restore();
+    s.ctx.fillStyle = TEAL;
+    s.ctx.font = "12px -apple-system,PingFang SC,sans-serif";
+    s.ctx.textAlign = "left"; s.ctx.textBaseline = "bottom";
+    s.ctx.fillText("斜率 −2 的参考线", box.l + 8, Y(-Math.log10(6) - 2 * xmin) - 8);
+
+    /* 实测点 */
+    pts.forEach(function (pt) {
+      s.ctx.beginPath();
+      s.ctx.arc(X(pt.x), Y(pt.y), 2.2, 0, TAU);
+      s.ctx.fillStyle = "rgba(180,85,45,.75)";
+      s.ctx.fill();
+    });
+
+    /* 最小二乘拟合斜率（n ≥ 10） */
+    var fit = pts.filter(function (pt) { return pt.n >= 10; });
+    var sx = 0, sy = 0, sxx = 0, sxy = 0;
+    fit.forEach(function (pt) { sx += pt.x; sy += pt.y; sxx += pt.x * pt.x; sxy += pt.x * pt.y; });
+    var k = (fit.length * sxy - sx * sy) / (fit.length * sxx - sx * sx);
+    slopeOut.textContent = "拟合斜率：" + k.toFixed(2) + "（n ≥ 10）";
+  }
+
+  /* =========================================================
+     数据表
+     ========================================================= */
+  function buildTables() {
+    var rows1 = [1, 2, 3, 5, 10, 20, 50, 100, 1000];
+    var t1 = document.getElementById("table1");
+    var html1 = "";
+    rows1.forEach(function (n) {
+      var v = a(n), e = 1 - v;
+      html1 += "<tr><td>" + n + "</td><td>" + v.toFixed(12) + "</td><td class=\"v-accent\">" +
+               sci(e) + "</td><td>" + (e * n * n).toFixed(6) + "</td></tr>";
+    });
+    t1.innerHTML = html1;
+
+    var polys = [6, 12, 24, 48, 96, 192, 384, 768];
+    var t2 = document.getElementById("table2");
+    var html2 = "";
+    var prevErr = null;
+    polys.forEach(function (n) {
+      var S = polyArea(n), err = Math.PI - S;
+      var ratio = prevErr === null ? "—" : fmt(prevErr / err, 2);
+      html2 += "<tr><td>" + n + "</td><td>" + S.toFixed(12) + "</td><td class=\"v-accent\">" +
+               sci(err) + "</td><td>" + ratio + "</td></tr>";
+      prevErr = err;
+    });
+    t2.innerHTML = html2;
+
+    var seq = agmSeq(6);
+    var t3 = document.getElementById("table3");
+    var html3 = "";
+    for (var i = 0; i < 6; i++) {
+      var gap = Math.abs(seq.ys[i] - seq.xs[i]);
+      var sq = i === 0 ? "—" : fmt(gap / Math.pow(Math.abs(seq.ys[i - 1] - seq.xs[i - 1]), 2), 4);
+      html3 += "<tr><td>" + (i + 1) + "</td><td>" + seq.xs[i].toFixed(12) + "</td><td>" +
+               seq.ys[i].toFixed(12) + "</td><td class=\"v-accent\">" + sci(gap) +
+               "</td><td>" + sq + "</td></tr>";
+    }
+    t3.innerHTML = html3;
+  }
+
+  /* =========================================================
+     初始化与重绘
+     ========================================================= */
+  function drawAll() {
+    drawPlot1();
+    drawPolygon();
+    drawAGM();
+    drawLogLog();
+  }
+
+  var rt = null;
+  window.addEventListener("resize", function () {
+    clearTimeout(rt);
+    rt = setTimeout(drawAll, 120);
+  });
+
+  buildTables();
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(drawAll);
+  } else {
+    drawAll();
+  }
+})();
+</script>
+
+</body>
+</html>
