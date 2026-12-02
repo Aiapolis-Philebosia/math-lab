@@ -1,0 +1,1212 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>数学实验三 · 方程的近似解 | 卢时宽 63026609</title>
+<meta name="description" content="数学实验案例三：方程的近似解。用可交互网页重做图解法、二分法与 Newton 迭代，并对比两种收敛速度。">
+<style>
+
+@font-face{font-family:"LabMath";src:url(data:font/woff2;base64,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) format("woff2");font-weight:normal;font-style:normal;font-display:swap}
+  :root{
+    --paper:#f6f1e7;
+    --card:#fffdf8;
+    --ink:#2b2723;
+    --ink-2:#574f46;
+    --ink-3:#8b8175;
+    --line:#e3dac9;
+    --line-2:#d3c8b4;
+    --accent:#b4552d;
+    --accent-soft:#f3e3da;
+    --teal:#1f6f8b;
+    --teal-soft:#e2eef2;
+    --olive:#7d8355;
+    --olive-soft:#eceee0;
+    --ok:#2f7d4f;
+    --radius:14px;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC",Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--serif);font-size:16px;line-height:1.8;
+    padding:0 18px 64px;
+  }
+  .wrap{max-width:1040px;margin:0 auto}
+
+  /* ---------- 顶部导航 ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:30;
+    margin:0 -18px;padding:0 18px;
+    background:rgba(246,241,231,.93);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .inner{
+    max-width:1040px;margin:0 auto;height:48px;
+    display:flex;align-items:center;gap:4px;
+    font-family:var(--sans);font-size:13px;overflow-x:auto;scrollbar-width:none;
+  }
+  .topbar .inner::-webkit-scrollbar{display:none}
+  .topbar a{
+    color:var(--ink-2);text-decoration:none;white-space:nowrap;
+    padding:6px 10px;border-radius:8px;
+  }
+  .topbar a:hover{background:var(--accent-soft);color:var(--accent)}
+  .topbar .back{font-weight:600;color:var(--ink)}
+  .topbar .sep{color:var(--line-2);padding:0 2px}
+  .topbar .tag{
+    margin-left:auto;white-space:nowrap;font-size:11.5px;letter-spacing:.08em;
+    color:var(--ink-3);padding-left:12px;
+  }
+
+  /* ---------- 页首 ---------- */
+  header.hero{padding:44px 0 22px;border-bottom:2px solid var(--ink)}
+  .kicker{
+    font-family:var(--sans);font-size:12px;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--accent);margin:0 0 10px;
+  }
+  h1{font-size:clamp(28px,5vw,42px);line-height:1.22;margin:0 0 14px;font-weight:600;letter-spacing:-.01em}
+  .lede{font-size:16.5px;color:var(--ink-2);margin:0;max-width:64ch}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .chip{
+    font-family:var(--sans);font-size:12.5px;color:var(--ink-2);
+    background:var(--card);border:1px solid var(--line);border-radius:99px;
+    padding:4px 12px;white-space:nowrap;
+  }
+  .chip b{color:var(--ink);font-weight:600}
+
+  /* ---------- 卡片与标题 ---------- */
+  section.card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 26px 28px;margin-top:22px;scroll-margin-top:62px;
+  }
+  h2{
+    font-family:var(--sans);font-size:16px;letter-spacing:.04em;color:var(--teal);
+    margin:0 0 6px;display:flex;align-items:center;gap:10px;
+  }
+  h2 .num{
+    display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+    width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;
+    font-size:12.5px;font-weight:700;
+  }
+  .subtitle{font-family:var(--sans);font-size:13px;color:var(--ink-3);margin:0 0 18px;padding-left:36px}
+  h3{
+    font-family:var(--sans);font-size:14.5px;color:var(--ink);margin:24px 0 8px;
+    display:flex;align-items:center;gap:8px;
+  }
+  h3::before{content:"";width:14px;height:2px;background:var(--accent);flex:0 0 auto}
+  p{margin:0 0 12px}
+  p:last-child{margin-bottom:0}
+  strong{font-weight:600}
+  em{font-style:normal;color:var(--accent);font-weight:600}
+  .muted{color:var(--ink-3);font-size:14px}
+  .sans{font-family:var(--sans)}
+
+  /* ---------- 公式 ---------- */
+  .mathblock{
+    margin:18px 0;padding:14px 16px;background:var(--paper);
+    border:1px solid var(--line);border-radius:10px;overflow-x:auto;
+  }
+  math,math mi,math mo,math mn,math mtext,math ms,math mspace{
+    font-family:"LabMath","Cambria Math","Latin Modern Math","STIX Two Math","DejaVu Serif",serif;
+  }
+  math msup mo,math msub mo,math msup mrow mspace{margin-left:0;margin-right:0}
+  math{font-size:1.12rem}
+  math[display="block"]{display:block;margin:0;text-align:center}
+  .mathblock .cap{
+    font-family:var(--sans);font-size:11.5px;color:var(--ink-3);text-align:right;margin-top:8px;
+  }
+  .formula-inline{white-space:nowrap}
+
+  /* ---------- 两栏布局 ---------- */
+  .split{display:grid;grid-template-columns:1.12fr .88fr;gap:24px;align-items:start;margin-top:18px}
+  @media (max-width:900px){ .split{grid-template-columns:1fr;gap:18px} }
+
+  /* ---------- 画布 ---------- */
+  .canvas-box{position:relative;background:#fbf8f1;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  canvas{display:block;width:100%;touch-action:pan-y}
+  #plot1{height:300px}
+  #polygon{height:300px}
+  #agm{height:300px}
+  @media (max-width:520px){
+    #plot1,#polygon,#agm{height:240px}
+    .stat .v{font-size:18px}
+    .stat .v.long{font-size:13.5px}
+    .stats{gap:8px}
+    .stat{padding:9px 11px}
+  }
+  .canvas-cap{
+    font-family:var(--sans);font-size:12px;color:var(--ink-3);margin-top:8px;
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  }
+  .tip{
+    position:absolute;pointer-events:none;opacity:0;transition:opacity .12s;
+    background:var(--ink);color:#fdfaf3;font-family:var(--sans);font-size:12px;
+    padding:5px 9px;border-radius:7px;white-space:nowrap;transform:translate(-50%,-130%);
+    box-shadow:0 4px 14px rgba(43,39,35,.22);
+  }
+  .tip.show{opacity:1}
+
+  /* ---------- 控件 ---------- */
+  .controls{margin:16px 0 4px;display:grid;gap:10px}
+  .slider-row{display:grid;grid-template-columns:84px 1fr 78px;align-items:center;gap:12px}
+  .slider-row label,.slider-row output{
+    font-family:var(--sans);font-size:13px;color:var(--ink-2);
+  }
+  .slider-row output{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:24px;background:transparent;margin:0;
+  }
+  input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--line-2);border-radius:2px}
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:18px;height:18px;margin-top:-7.5px;border-radius:50%;
+    background:var(--accent);border:2px solid var(--card);box-shadow:0 0 0 1px var(--accent);
+  }
+  input[type=range]::-moz-range-track{height:3px;background:var(--line-2);border-radius:2px}
+  input[type=range]::-moz-range-thumb{
+    width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid var(--card);
+  }
+  input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:4px;border-radius:4px}
+  .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+  .btn{
+    font-family:var(--sans);font-size:13px;font-weight:600;cursor:pointer;
+    display:inline-flex;align-items:center;gap:7px;
+    padding:8px 15px;border-radius:9px;border:1px solid var(--ink);
+    background:var(--ink);color:#fdfaf3;-webkit-tap-highlight-color:transparent;
+  }
+  .btn:hover{opacity:.9}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn[disabled]{opacity:.45;cursor:not-allowed}
+
+  /* ---------- 数值卡片 ---------- */
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+  .stat{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:11px 13px;min-width:0}
+  .stat .v{font-size:21px;line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .stat .v.long{font-size:15.5px;letter-spacing:-.01em}
+  .stat .v small{font-size:12px;color:var(--ink-3);font-family:var(--sans);margin-left:3px}
+  .stat .k{font-family:var(--sans);font-size:11.5px;color:var(--ink-3);margin-top:3px}
+  .stat.hl{border-color:#e6c4b3;background:#fdf3ee}
+  .stat.hl .v{color:var(--accent)}
+
+  /* ---------- 表格 ---------- */
+  .tablewrap{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:10px}
+  table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:12.8px;min-width:520px}
+  th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{background:var(--paper);color:var(--ink-2);font-weight:600;font-size:12px;letter-spacing:.02em}
+  th:first-child,td:first-child{text-align:left}
+  tr:last-child td{border-bottom:none}
+  td{font-variant-numeric:tabular-nums;color:var(--ink)}
+  td.v-accent{color:var(--accent)}
+  td.v-teal{color:var(--teal)}
+  .tablecap{font-family:var(--sans);font-size:11.5px;color:var(--ink-3);margin-top:8px}
+
+  /* ---------- 结论 / 提示 ---------- */
+  .findings{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+  @media (max-width:860px){ .findings{grid-template-columns:1fr} }
+  .finding{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 16px}
+  .finding h4{font-family:var(--sans);font-size:13.5px;margin:0 0 6px;color:var(--ink)}
+  .finding p{font-size:14px;color:var(--ink-2);margin:0}
+  .finding .big{font-family:var(--sans);font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.04em;margin-bottom:4px}
+
+  .note{
+    background:var(--olive-soft);border:1px solid #d8dcc4;border-radius:10px;
+    padding:13px 15px;margin:16px 0;font-size:14.2px;color:#4b5138;
+  }
+  .note b{color:#3c422d}
+  .note.teal{background:var(--teal-soft);border-color:#c6dbe2;color:#254b59}
+  .note.teal b{color:#1c3b47}
+
+  ul.clean{margin:8px 0 12px;padding-left:20px}
+  ul.clean li{margin:5px 0}
+  ul.clean li::marker{color:var(--accent)}
+
+  code{
+    font-family:var(--mono);font-size:.86em;background:var(--paper);
+    border:1px solid var(--line);border-radius:5px;padding:1px 5px;
+  }
+  .kbd{font-family:var(--sans);font-size:11.5px;border:1px solid var(--line-2);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--card)}
+
+  /* ---------- 页脚 ---------- */
+  footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-family:var(--sans);font-size:12.5px;color:var(--ink-3)}
+  footer p{margin:0 0 6px}
+  footer .sig{color:var(--ink-2);font-weight:600}
+
+  /* ---------- 打印 ---------- */
+  @media print{
+    @page{size:A4;margin:14mm 12mm}
+    .topbar,.controls,.btn-row,.tip{display:none!important}
+    body{background:#fff;padding:0;font-size:10.5pt}
+    section.card{break-inside:avoid;page-break-inside:avoid;border:1px solid #ccc;margin-top:12pt;padding:14pt}
+    header.hero{padding:0 0 12pt}
+    a{color:inherit;text-decoration:none}
+    .stat,.mathblock,.note,.finding{background:#fff}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+  }
+  @media (max-width:520px){
+    .stat .v{font-size:17px}
+    .stat .v.long{font-size:13px}
+    .stat{padding:9px 10px}
+    .stats{gap:8px}
+  }
+
+  /* 案例三新增：网格子项可收缩，避免表格把画布撑宽 */
+  .split>div{min-width:0}
+  canvas{max-width:100%}
+  /* 案例三新增画布高度 */
+  #bracket,#bisect,#newton,#compare{height:300px}
+  @media (max-width:520px){
+    #bracket,#bisect,#newton,#compare{height:240px}
+  }
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="页面导航">
+  <div class="inner">
+    <a class="back" href="./index.html">← 返回总览</a>
+    <span class="sep">/</span>
+    <a href="#s1">问题</a>
+    <a href="#s2">图解法</a>
+    <a href="#s3">二分法</a>
+    <a href="#s4">Newton 法</a>
+    <a href="#s5">对比</a>
+    <a href="#s6">复现说明</a>
+    <span class="tag">案例三 / 三</span>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <p class="kicker">数学实验案例 · 三</p>
+    <h1>方程的近似解</h1>
+    <p class="lede">同一个根，三种找法：用手工缩小区间的图解法看它"在哪里"，用二分法把区间一刀刀切小，用 Newton 法沿切线直接跳过去。三种方法的差距，在误差随迭代下降的曲线上一目了然。</p>
+    <div class="chips">
+      <span class="chip">姓名 <b>卢时宽</b></span>
+      <span class="chip">学号 <b>63026609</b></span>
+      <span class="chip">课程 <b>人工智能导论 · 数学实验</b></span>
+      <span class="chip">形式 <b>可交互网页</b></span>
+    </div>
+  </header>
+
+  <section class="card" id="s1">
+    <h2><span class="num">1</span>问题：为什么需要近似解</h2>
+    <p class="subtitle">先把"根存在"与"根在哪"说清楚，再谈怎么把它算出来。</p>
+
+    <p>高次代数方程和超越方程往往没有求根公式，即使有，表达式也复杂到无法直接使用。工程上真正需要的不是"精确表达式"，而是<strong>满足精度要求的近似值</strong>。这就把问题拆成两半：先证明根存在、定位在哪个小区间里；再设计迭代格式把它逼近到任意精度。</p>
+
+    <div class="mathblock">
+      <math display="block" displaystyle="true">
+        <mrow>
+          <mi>f</mi><mo>∈</mo><mi>C</mi><mo>[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>]</mo><mo>,</mo>
+          <mspace width="0.5em"></mspace>
+          <mi>f</mi><mo>(</mo><mi>a</mi><mo>)</mo><mo>·</mo><mi>f</mi><mo>(</mo><mi>b</mi><mo>)</mo><mo>&lt;</mo><mn>0</mn>
+          <mspace width="0.6em"></mspace>
+          <mo>⇒</mo>
+          <mspace width="0.6em"></mspace>
+          <mo>∃</mo><mtext>ξ</mtext><mo>∈</mo><mo>(</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>)</mo><mo>,</mo>
+          <mspace width="0.3em"></mspace>
+          <mi>f</mi><mo>(</mo><mtext>ξ</mtext><mo>)</mo><mo>=</mo><mn>0</mn>
+        </mrow>
+      </math>
+      <div class="cap">零点定理：连续函数在两端异号的区间内必有零点</div>
+    </div>
+
+    <p>本页统一使用教材中的方程：</p>
+    <div class="mathblock">
+      <math display="block" displaystyle="true">
+        <mrow>
+          <mi>f</mi><mo>(</mo><mi>x</mi><mo>)</mo><mo>=</mo>
+          <mn>4</mn><msup><mi>x</mi><mn>3</mn></msup><mo>−</mo>
+          <mn>6</mn><msup><mi>x</mi><mn>2</mn></msup><mo>+</mo>
+          <mn>3</mn><mi>x</mi><mo>−</mo><mn>2</mn><mo>=</mo><mn>0</mn>
+        </mrow>
+      </math>
+      <div class="cap">f(1) = −1，f(2) = 12，符号相反，所以 (1, 2) 内至少有一个根</div>
+    </div>
+
+    <p>接下来的三个实验，都用它来对比：</p>
+    <ul class="clean">
+      <li><strong>图解法</strong>：在图上不断缩小区间，用眼睛把根"夹"出来——它给出下一步迭代所需的隔断区间与初值；</li>
+      <li><strong>二分法</strong>：每次把区间对半分，只保留有根的那一半，稳定但慢；</li>
+      <li><strong>Newton 法</strong>：用切线代替曲线，一步跳到切线与 x 轴的交点，快但挑初值。</li>
+    </ul>
+
+    <div class="note">
+      <b>为什么值得做成网页？</b> 教材里的二分法和 Newton 法是"算出来的表格"。网页里可以直接看到区间一格一格缩小、切线一条一条转过去，误差曲线的斜率也就有了直观含义。
+    </div>
+  </section>
+
+  <section class="card" id="s2">
+    <h2><span class="num">2</span>实验一：图解法——把根夹出来</h2>
+    <p class="subtitle">拖动两个端点，观察区间两端函数值的符号变化。</p>
+
+    <div class="split">
+      <div>
+        <div class="canvas-box">
+          <canvas id="bracket" aria-label="函数曲线与可调隔断区间，端点异号时区间内有根"></canvas>
+        </div>
+        <div class="canvas-cap">
+          <span>曲线：f(x) = 4x³ − 6x² + 3x − 2</span>
+          <span>阴影：当前隔断区间</span>
+        </div>
+
+        <div class="controls">
+          <div class="slider-row">
+            <label for="ra">左端点 a</label>
+            <input id="ra" type="range" min="0.9" max="1.4" step="0.01" value="1">
+            <output id="raOut">1.00</output>
+          </div>
+          <div class="slider-row">
+            <label for="rb">右端点 b</label>
+            <input id="rb" type="range" min="1.1" max="2.2" step="0.01" value="2">
+            <output id="rbOut">2.00</output>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="shrink">缩小区间一次</button>
+          <button class="btn ghost" id="resetBracket">重置为 [1, 2]</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="stats">
+          <div class="stat"><div class="v" id="kfa">—</div><div class="k">f(a)</div></div>
+          <div class="stat"><div class="v" id="kfb">—</div><div class="k">f(b)</div></div>
+          <div class="stat hl"><div class="v" id="ksign">—</div><div class="k">两端是否异号</div></div>
+          <div class="stat"><div class="v" id="klen">—</div><div class="k">区间长度 b − a</div></div>
+        </div>
+        <div class="note teal" style="margin-top:14px">
+          <b>判据</b>：只有 f(a)·f(b) &lt; 0 时才能保证区间内有根。符号相同的区间不能二分——这是二分法的前提，也是图解法要提供的信息。
+        </div>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>手工图解的过程</b>：先在 [1, 2] 上作图，看到交点偏左，改为 [1.2, 1.4]；再在 [1.2, 1.4] 上作图，交点又落在 [1.2, 1.3] 内……每作一次图，区间长度大约缩小到原来的十分之一。这与二分法的"对半切"是两种不同的缩短策略。
+    </div>
+  </section>
+
+  <section class="card" id="s3">
+    <h2><span class="num">3</span>实验二：二分法</h2>
+    <p class="subtitle">每一步只保留有根的那一半，区间长度按 1/2 递减。</p>
+
+    <p>设 <span class="formula-inline"><math><mrow><mi>f</mi><mo>∈</mo><mi>C</mi><mo>[</mo><mi>a</mi><mo>,</mo><mi>b</mi><mo>]</mo></mrow></math></span> 且两端异号。取中点 m 后，比较 f(a)·f(m) 的符号：异号则根在左半段，否则在右半段。每步区间减半，n 步后取中点作为近似解，误差有严格上界：</p>
+
+    <div class="mathblock">
+      <math display="block" displaystyle="true">
+        <mrow>
+          <mo>|</mo><mtext>ξ</mtext><mo>−</mo><msub><mi>m</mi><mi>n</mi></msub><mo>|</mo>
+          <mo>≤</mo>
+          <mfrac>
+            <mrow><mi>b</mi><mo>−</mo><mi>a</mi></mrow>
+            <msup><mn>2</mn><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msup>
+          </mfrac>
+        </mrow>
+      </math>
+      <div class="cap">区间长度第 n 步为 (b−a)/2ⁿ，取其中点，误差再减半</div>
+    </div>
+
+    <div class="split">
+      <div>
+        <div class="canvas-box">
+          <canvas id="bisect" aria-label="二分法的区间收缩过程"></canvas>
+        </div>
+        <div class="canvas-cap">
+          <span>阴影：当前区间 [a<sub>n</sub>, b<sub>n</sub>]</span>
+          <span>竖线：中点 m<sub>n</sub></span>
+        </div>
+
+        <div class="controls">
+          <div class="slider-row">
+            <label for="stepSlider">迭代步数 n</label>
+            <input id="stepSlider" type="range" min="0" max="21" step="1" value="0">
+            <output id="stepOut">0</output>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="playBis">播放全过程</button>
+          <button class="btn ghost" id="stepOne">单步</button>
+          <button class="btn ghost" id="resetBis">回到 n = 0</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="stats">
+          <div class="stat"><div class="v" id="kbA">—</div><div class="k">a<sub>n</sub></div></div>
+          <div class="stat"><div class="v" id="kbB">—</div><div class="k">b<sub>n</sub></div></div>
+          <div class="stat hl"><div class="v" id="kbM">—</div><div class="k">中点 m<sub>n</sub></div></div>
+          <div class="stat"><div class="v" id="kbFm">—</div><div class="k">f(m<sub>n</sub>)</div></div>
+          <div class="stat"><div class="v" id="kbLen">—</div><div class="k">区间长度</div></div>
+          <div class="stat"><div class="v" id="kbBound">—</div><div class="k">误差上界</div></div>
+        </div>
+        <div class="note teal" style="margin-top:14px">
+          <b>注意</b>：区间长度每一步稳定减半，与函数形状无关——这是二分法最大的优点，也是它最大的缺点：不管曲线多陡，永远只能"减半"。
+        </div>
+      </div>
+    </div>
+
+    <h3>迭代表（部分）</h3>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>n</th><th>a<sub>n</sub></th><th>b<sub>n</sub></th><th>中点 m<sub>n</sub></th><th>f(m<sub>n</sub>)</th><th>区间长度</th></tr>
+        </thead>
+        <tbody id="tblBis"></tbody>
+      </table>
+    </div>
+    <p class="tablecap">表中列出 n = 0 到 10 以及 n = 21：n = 21 时误差约 1.0×10⁻⁷；实际上 n = 19 时误差已小于 10⁻⁶，这是二分法"每步减半"的典型速度。</p>
+  </section>
+
+  <section class="card" id="s4">
+    <h2><span class="num">4</span>实验三：Newton 法（切线迭代）</h2>
+    <p class="subtitle">在曲线上取一点，沿切线滑到 x 轴，落点就是下一站的起点。</p>
+
+    <p>若 f 在根附近可导且 <span class="formula-inline"><math><mrow><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><msub><mi>x</mi><mi>k</mi></msub><mo>)</mo><mo>≠</mo><mn>0</mn></mrow></math></span>，过点 <span class="formula-inline">(x<sub>k</sub>, f(x<sub>k</sub>))</span> 作切线，它与 x 轴的交点满足：</p>
+
+    <div class="mathblock">
+      <math display="block" displaystyle="true">
+        <mrow>
+          <msub><mi>x</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub><mo>=</mo>
+          <msub><mi>x</mi><mi>k</mi></msub><mo>−</mo>
+          <mfrac>
+            <mrow><mi>f</mi><mo>(</mo><msub><mi>x</mi><mi>k</mi></msub><mo>)</mo></mrow>
+            <mrow><msup><mi>f</mi><mo>′</mo></msup><mo>(</mo><msub><mi>x</mi><mi>k</mi></msub><mo>)</mo></mrow>
+          </mfrac>
+        </mrow>
+      </math>
+      <div class="cap">切线方程 y = f(x<sub>k</sub>) + f′(x<sub>k</sub>)(x − x<sub>k</sub>)，令 y = 0 解出 x<sub>k+1</sub></div>
+    </div>
+
+    <div class="split">
+      <div>
+        <div class="canvas-box">
+          <canvas id="newton" aria-label="Newton 迭代的切线几何过程"></canvas>
+        </div>
+        <div class="canvas-cap">
+          <span>橙色切线与 x 轴的交点即 x<sub>k+1</sub></span>
+          <span>虚线：从 x<sub>k</sub> 到曲线</span>
+        </div>
+
+        <div class="controls">
+          <div class="slider-row">
+            <label for="kSlider">迭代次数 k</label>
+            <input id="kSlider" type="range" min="0" max="5" step="1" value="0">
+            <output id="kOut">0</output>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="playNew">播放切线过程</button>
+          <button class="btn ghost" id="resetNew">回到 x₀ = 2</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="stats">
+          <div class="stat"><div class="v long" id="knX">—</div><div class="k">x<sub>k</sub></div></div>
+          <div class="stat"><div class="v" id="knFx">—</div><div class="k">f(x<sub>k</sub>)</div></div>
+          <div class="stat hl"><div class="v long" id="knNext">—</div><div class="k">x<sub>k+1</sub></div></div>
+          <div class="stat"><div class="v" id="knErr">—</div><div class="k">|x<sub>k</sub> − 根|</div></div>
+        </div>
+        <div class="note teal" style="margin-top:14px">
+          <b>观察</b>：误差依次约为 7.8×10⁻¹、3.3×10⁻¹、9.5×10⁻²、1.1×10⁻²、1.5×10⁻⁴、3.2×10⁻⁸——每步误差大约"平方"一次，有效数字成倍增加。
+        </div>
+      </div>
+    </div>
+
+    <h3>迭代表：从 x₀ = 2 出发</h3>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>k</th><th>x<sub>k</sub></th><th>f(x<sub>k</sub>)</th><th>|x<sub>k</sub> − 根|</th><th>误差平方比</th></tr>
+        </thead>
+        <tbody id="tblNew"></tbody>
+      </table>
+    </div>
+    <p class="tablecap">误差平方比趋于常数，说明 e<sub>k+1</sub> ≈ C·e<sub>k</sub>²，这就是"二次收敛"的含义。</p>
+
+    <div class="note">
+      <b>适用条件</b>：f 在根附近二阶可导、f′ 不为零，且初值不能离根太远。若初值选在 f′ 接近零处（本例 x = 0.5），切线几乎水平，迭代可能跳出区间甚至发散——二分法没有这个风险。
+    </div>
+  </section>
+
+  <section class="card" id="s5">
+    <h2><span class="num">5</span>对比：两种收敛速度</h2>
+    <p class="subtitle">同一张半对数图上，二分法是一条直线，Newton 法是一条陡降的折线。</p>
+
+    <div class="split">
+      <div>
+        <div class="canvas-box">
+          <canvas id="compare" aria-label="二分法与 Newton 法的误差随迭代次数下降的对比"></canvas>
+        </div>
+        <div class="canvas-cap">
+          <span>纵轴：误差（对数刻度）</span>
+          <span id="cmpOut">—</span>
+        </div>
+      </div>
+
+      <div>
+        <h3 style="margin-top:0">达到给定精度所需步数</h3>
+        <div class="tablewrap">
+          <table>
+            <thead>
+              <tr><th>精度</th><th>二分法</th><th>Newton 法</th><th>步数比</th></tr>
+            </thead>
+            <tbody id="tblCmp"></tbody>
+          </table>
+        </div>
+        <div class="note teal" style="margin-top:14px">
+          <b>读法</b>：要求 10⁻⁶ 时，二分法约需 19 步，Newton 法 5 步；要求 10⁻⁹ 时，二分法约 29 步，Newton 法 6 步。精度越高，Newton 法的优势越明显。
+        </div>
+      </div>
+    </div>
+
+    <div class="findings">
+      <div class="finding">
+        <div class="big">线性收敛</div>
+        <h4>二分法</h4>
+        <p>误差每步乘 1/2，与函数无关。稳健、只需连续性与端点异号，但想多一位十进制精度就要多算约 3.3 步。</p>
+      </div>
+      <div class="finding">
+        <div class="big">二次收敛</div>
+        <h4>Newton 法</h4>
+        <p>误差每步大约平方，有效数字翻倍。但需要导数、怕初值太远、怕 f′ 接近零——快是有条件的。</p>
+      </div>
+      <div class="finding">
+        <div class="big">先定位，再加速</div>
+        <h4>实际用法</h4>
+        <p>工程上常用二分法或图解法先缩小到根附近，再切到 Newton 法收尾：既不怕发散，又能拿到二次收敛的速度。</p>
+      </div>
+    </div>
+
+    <div class="mathblock">
+      <math display="block" displaystyle="true">
+        <mrow>
+          <msub><mi>e</mi><mrow><mi>k</mi><mo>+</mo><mn>1</mn></mrow></msub>
+          <mo>≈</mo>
+          <mi>C</mi><msubsup><mi>e</mi><mi>k</mi><mn>2</mn></msubsup>
+          <mspace width="2em"></mspace>
+          <mtext>对比</mtext>
+          <mspace width="1em"></mspace>
+          <msub><mi>e</mi><mrow><mi>n</mi><mo>+</mo><mn>1</mn></mrow></msub>
+          <mo>=</mo>
+          <mfrac><mn>1</mn><mn>2</mn></mfrac><msub><mi>e</mi><mi>n</mi></msub>
+        </mrow>
+      </math>
+      <div class="cap">Newton 的误差平方，二分的误差减半——这就是两条误差曲线形状不同的原因</div>
+    </div>
+  </section>
+
+  <section class="card" id="s6">
+    <h2><span class="num">6</span>复现说明</h2>
+    <p class="subtitle">单文件网页，不依赖网络，断网也能完整运行。</p>
+
+    <div class="split">
+      <div>
+        <h3>技术实现</h3>
+        <ul class="clean">
+          <li><strong>公式</strong>：MathML 原生渲染，内嵌数学字体子集，不加载任何 CDN；</li>
+          <li><strong>图形</strong>：Canvas 2D 手写绘图，按设备像素比缩放；</li>
+          <li><strong>数值</strong>：根用二分法算到双精度；二分与 Newton 的迭代表均由脚本实时生成；</li>
+          <li><strong>单文件</strong>：HTML + CSS + JS 全部内联，双击即可打开。</li>
+        </ul>
+      </div>
+      <div>
+        <h3>页面核对清单</h3>
+        <ul class="clean">
+          <li>拖图解法两个滑块，区间端点与符号读数同步变化；</li>
+          <li>「缩小区间一次」把区间减半且保留有根的一半；</li>
+          <li>二分法的单步/播放能走到 n = 21；</li>
+          <li>Newton 法的切线随 k 变化，x<sub>k+1</sub> 落在切线与 x 轴交点；</li>
+          <li>对比图的两条误差曲线与步数表一致。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>案例来源</b>：教材配套数字资源（高等教育出版社·新形态教材网），二维码指向"数学实验三：方程的近似解"电子教案；本页在其基础上改用交互方式重新呈现，数值结论与教材一致。
+    </div>
+  </section>
+
+  <footer>
+    <p class="sig">卢时宽 · 63026609 · 人工智能导论 数学实验作业</p>
+    <p>案例三 / 三 · 单文件网页 · 无外部依赖 · 断网可运行</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var TAU = Math.PI * 2;
+  var ACCENT = "#b4552d", TEAL = "#1f6f8b", OLIVE = "#7d8355";
+  var GRID = "#ece3d3", AXIS = "#c0b39d", LABEL = "#8b8175", INK = "#2b2723";
+
+  /* ---------- 目标函数 ---------- */
+  function f(x) { return 4 * x * x * x - 6 * x * x + 3 * x - 2; }
+  function df(x) { return 12 * x * x - 12 * x + 3; }
+
+  /* ---------- 参考根：二分 200 次 ---------- */
+  var ROOT = (function () {
+    var a = 1, b = 2, m = 0;
+    for (var i = 0; i < 200; i++) {
+      m = (a + b) / 2;
+      if (f(a) * f(m) <= 0) b = m; else a = m;
+    }
+    return (a + b) / 2;
+  })();
+
+  /* ---------- 通用工具 ---------- */
+  function setup(canvas) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    var rect = canvas.getBoundingClientRect();
+    var w = Math.max(1, Math.round(rect.width));
+    var h = Math.max(1, Math.round(rect.height));
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    var ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, w: w, h: h, dpr: dpr };
+  }
+  function niceStep(span, target) {
+    var raw = span / target;
+    var pow = Math.pow(10, Math.floor(Math.log10(raw)));
+    var f2 = raw / pow;
+    var m = f2 < 1.5 ? 1 : f2 < 3 ? 2 : f2 < 7 ? 5 : 10;
+    return m * pow;
+  }
+  function fmt(x, d) {
+    if (!isFinite(x)) return "—";
+    return x.toFixed(d);
+  }
+  function sup(n) {
+    var map = { "-": "⁻", "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
+    return String(n).split("").map(function (c) { return map[c] || c; }).join("");
+  }
+  function sci(x) {
+    if (x === 0) return "0";
+    if (!isFinite(x)) return "—";
+    var e = Math.floor(Math.log10(Math.abs(x)));
+    if (e >= -3 && e <= 3) return x.toFixed(4);
+    return (x / Math.pow(10, e)).toFixed(2) + "×10" + sup(e);
+  }
+  function frame(ctx, box, xmin, xmax, ymin, ymax, opts) {
+    opts = opts || {};
+    var X = function (v) { return box.l + (v - xmin) / (xmax - xmin) * (box.r - box.l); };
+    var Y = function (v) { return box.b - (v - ymin) / (ymax - ymin) * (box.b - box.t); };
+    ctx.clearRect(0, 0, box.w, box.h);
+
+    var xs = niceStep(xmax - xmin, 6);
+    var ys = opts.yStep || niceStep(ymax - ymin, 5);
+    ctx.strokeStyle = GRID; ctx.lineWidth = 1;
+    for (var gx = Math.ceil(xmin / xs) * xs; gx <= xmax + 1e-9; gx += xs) {
+      ctx.beginPath(); ctx.moveTo(X(gx), box.t); ctx.lineTo(X(gx), box.b); ctx.stroke();
+    }
+    for (var gy = Math.ceil(ymin / ys) * ys; gy <= ymax + 1e-9; gy += ys) {
+      ctx.beginPath(); ctx.moveTo(box.l, Y(gy)); ctx.lineTo(box.r, Y(gy)); ctx.stroke();
+    }
+
+    ctx.strokeStyle = AXIS; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(box.l, box.b); ctx.lineTo(box.r, box.b); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(box.l, box.t); ctx.lineTo(box.l, box.b); ctx.stroke();
+
+    ctx.fillStyle = LABEL;
+    ctx.font = "11px -apple-system,PingFang SC,Microsoft YaHei,sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "top";
+    for (var tx = Math.ceil(xmin / xs) * xs; tx <= xmax + 1e-9; tx += xs) {
+      ctx.fillText(opts.xFmt ? opts.xFmt(tx) : String(Math.round(tx * 100) / 100), X(tx), box.b + 6);
+    }
+    ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    for (var ty = Math.ceil(ymin / ys) * ys; ty <= ymax + 1e-9; ty += ys) {
+      ctx.fillText(opts.yFmt ? opts.yFmt(ty) : String(Math.round(ty * 100) / 100), box.l - 7, Y(ty));
+    }
+    return { x: X, y: Y };
+  }
+  function drawCurve(g, ctx, xmin, xmax, n) {
+    ctx.beginPath();
+    for (var i = 0; i <= n; i++) {
+      var x = xmin + (xmax - xmin) * i / n;
+      var y = g.y(f(x));
+      if (i === 0) ctx.moveTo(g.x(x), y); else ctx.lineTo(g.x(x), y);
+    }
+    ctx.strokeStyle = ACCENT;
+    ctx.lineWidth = 2.1;
+    ctx.lineJoin = "round";
+    ctx.stroke();
+  }
+  function label(ctx, text, x, y, color, align, baseline, size) {
+    ctx.fillStyle = color || INK;
+    ctx.font = (size || 11) + "px -apple-system,PingFang SC,Microsoft YaHei,sans-serif";
+    ctx.textAlign = align || "left";
+    ctx.textBaseline = baseline || "middle";
+    ctx.fillText(text, x, y);
+  }
+
+  /* =========================================================
+     实验一：图解法（可调区间）
+     ========================================================= */
+  var brCanvas = document.getElementById("bracket");
+  var ra = document.getElementById("ra");
+  var rb = document.getElementById("rb");
+  var raOut = document.getElementById("raOut");
+  var rbOut = document.getElementById("rbOut");
+  var kfa = document.getElementById("kfa");
+  var kfb = document.getElementById("kfb");
+  var ksign = document.getElementById("ksign");
+  var klen = document.getElementById("klen");
+
+  function drawBracket() {
+    var a = parseFloat(ra.value), b = parseFloat(rb.value);
+    if (a > b - 0.02) { ra.value = (b - 0.02).toFixed(2); a = parseFloat(ra.value); }
+    raOut.textContent = a.toFixed(2);
+    rbOut.textContent = b.toFixed(2);
+
+    var s = setup(brCanvas);
+    var box = { l: 52, r: s.w - 16, t: 18, b: s.h - 34, w: s.w, h: s.h };
+    var xmin = 0.85, xmax = 2.25, ymin = -4, ymax = 16;
+    var g = frame(s.ctx, box, xmin, xmax, ymin, ymax, {
+      yStep: 4,
+      xFmt: function (v) { return v.toFixed(1); },
+      yFmt: function (v) { return String(Math.round(v)); }
+    });
+
+    /* 区间阴影 */
+    s.ctx.fillStyle = f(a) * f(b) < 0 ? "rgba(31,111,139,.10)" : "rgba(180,85,45,.10)";
+    s.ctx.fillRect(g.x(a), box.t, g.x(b) - g.x(a), box.b - box.t);
+
+    drawCurve(g, s.ctx, xmin, xmax, 360);
+
+    /* 端点竖线与标签 */
+    [a, b].forEach(function (v, i) {
+      s.ctx.save();
+      s.ctx.setLineDash([4, 4]);
+      s.ctx.strokeStyle = TEAL;
+      s.ctx.lineWidth = 1.3;
+      s.ctx.beginPath(); s.ctx.moveTo(g.x(v), box.t); s.ctx.lineTo(g.x(v), box.b); s.ctx.stroke();
+      s.ctx.restore();
+      label(s.ctx, (i === 0 ? "a" : "b") + " = " + v.toFixed(2), g.x(v), box.t + 10, TEAL, i === 0 ? "left" : "right", "top", 11);
+    });
+
+    /* 根的位置 */
+    s.ctx.beginPath();
+    s.ctx.arc(g.x(ROOT), g.y(0), 3.5, 0, TAU);
+    s.ctx.fillStyle = OLIVE;
+    s.ctx.fill();
+    label(s.ctx, "根 ≈ " + ROOT.toFixed(6), g.x(ROOT) + 8, g.y(0) - 10, OLIVE, "left", "bottom", 11);
+
+    /* 读数 */
+    var fa = f(a), fb = f(b);
+    kfa.textContent = fa.toFixed(4);
+    kfb.textContent = fb.toFixed(4);
+    var diff = fa * fb < 0;
+    ksign.textContent = diff ? "异号 ✓" : "同号 ✗";
+    ksign.style.color = diff ? "#2f7d4f" : ACCENT;
+    klen.textContent = (b - a).toFixed(3);
+  }
+
+  ra.addEventListener("input", drawBracket);
+  rb.addEventListener("input", drawBracket);
+
+  document.getElementById("shrink").addEventListener("click", function () {
+    var a = parseFloat(ra.value), b = parseFloat(rb.value);
+    var m = (a + b) / 2;
+    if (f(a) * f(m) <= 0) b = m; else a = m;
+    ra.value = a.toFixed(2);
+    rb.value = b.toFixed(2);
+    drawBracket();
+  });
+  document.getElementById("resetBracket").addEventListener("click", function () {
+    ra.value = "1"; rb.value = "2"; drawBracket();
+  });
+
+  /* =========================================================
+     实验二：二分法
+     ========================================================= */
+  var BIS_N = 21;
+  var bisSteps = [];
+  (function () {
+    var a = 1, b = 2;
+    for (var n = 0; n <= BIS_N; n++) {
+      var m = (a + b) / 2;
+      bisSteps.push({ n: n, a: a, b: b, m: m, fm: f(m), len: b - a });
+      if (f(a) * f(m) <= 0) b = m; else a = m;
+    }
+  })();
+
+  var bisCanvas = document.getElementById("bisect");
+  var stepSlider = document.getElementById("stepSlider");
+  var stepOut = document.getElementById("stepOut");
+  var kbA = document.getElementById("kbA");
+  var kbB = document.getElementById("kbB");
+  var kbM = document.getElementById("kbM");
+  var kbFm = document.getElementById("kbFm");
+  var kbLen = document.getElementById("kbLen");
+  var kbBound = document.getElementById("kbBound");
+  var playBis = document.getElementById("playBis");
+  var bisTimer = null;
+
+  function drawBisect() {
+    var n = parseInt(stepSlider.value, 10);
+    stepOut.textContent = String(n);
+    var st = bisSteps[n];
+
+    var s = setup(bisCanvas);
+    var box = { l: 52, r: s.w - 16, t: 18, b: s.h - 34, w: s.w, h: s.h };
+    var xmin = 0.95, xmax = 2.05, ymin = -4, ymax = 13;
+    var g = frame(s.ctx, box, xmin, xmax, ymin, ymax, {
+      yStep: 2,
+      xFmt: function (v) { return v.toFixed(1); },
+      yFmt: function (v) { return String(Math.round(v)); }
+    });
+
+    /* 当前区间阴影 */
+    s.ctx.fillStyle = "rgba(31,111,139,.10)";
+    s.ctx.fillRect(g.x(st.a), box.t, g.x(st.b) - g.x(st.a), box.b - box.t);
+
+    drawCurve(g, s.ctx, xmin, xmax, 360);
+
+    /* 区间端点 */
+    [st.a, st.b].forEach(function (v, i) {
+      s.ctx.save();
+      s.ctx.setLineDash([4, 4]);
+      s.ctx.strokeStyle = TEAL;
+      s.ctx.lineWidth = 1.2;
+      s.ctx.beginPath(); s.ctx.moveTo(g.x(v), box.t); s.ctx.lineTo(g.x(v), box.b); s.ctx.stroke();
+      s.ctx.restore();
+      label(s.ctx, (i === 0 ? "a" : "b") + "=" + v.toFixed(4), g.x(v), box.t + 10, TEAL, i === 0 ? "left" : "right", "top", 10);
+    });
+
+    /* 中点 */
+    s.ctx.save();
+    s.ctx.setLineDash([3, 3]);
+    s.ctx.strokeStyle = ACCENT;
+    s.ctx.lineWidth = 1.5;
+    s.ctx.beginPath(); s.ctx.moveTo(g.x(st.m), box.t); s.ctx.lineTo(g.x(st.m), box.b); s.ctx.stroke();
+    s.ctx.restore();
+    s.ctx.beginPath();
+    s.ctx.arc(g.x(st.m), g.y(st.fm), 4, 0, TAU);
+    s.ctx.fillStyle = ACCENT;
+    s.ctx.fill();
+    label(s.ctx, "m=" + st.m.toFixed(6), g.x(st.m), box.b - 8, ACCENT, "center", "bottom", 10);
+
+    /* 读数 */
+    kbA.textContent = st.a.toFixed(6);
+    kbB.textContent = st.b.toFixed(6);
+    kbM.textContent = st.m.toFixed(6);
+    kbFm.textContent = st.fm.toFixed(4);
+    kbLen.textContent = sci(st.len);
+    kbBound.textContent = sci(st.len / 2);
+  }
+
+  stepSlider.addEventListener("input", drawBisect);
+
+  function stopBis() {
+    if (bisTimer) { clearInterval(bisTimer); bisTimer = null; }
+    playBis.textContent = "播放全过程";
+  }
+  playBis.addEventListener("click", function () {
+    if (bisTimer) { stopBis(); return; }
+    if (parseInt(stepSlider.value, 10) >= BIS_N) stepSlider.value = "0";
+    drawBisect();
+    playBis.textContent = "停止";
+    bisTimer = setInterval(function () {
+      var v = parseInt(stepSlider.value, 10) + 1;
+      if (v > BIS_N) { stopBis(); return; }
+      stepSlider.value = String(v);
+      drawBisect();
+    }, 750);
+  });
+  document.getElementById("stepOne").addEventListener("click", function () {
+    stopBis();
+    var v = Math.min(BIS_N, parseInt(stepSlider.value, 10) + 1);
+    stepSlider.value = String(v);
+    drawBisect();
+  });
+  document.getElementById("resetBis").addEventListener("click", function () {
+    stopBis();
+    stepSlider.value = "0";
+    drawBisect();
+  });
+
+  /* =========================================================
+     实验三：Newton 法
+     ========================================================= */
+  var NEW_K = 6;
+  var newtonXs = [2];
+  for (var kk = 0; kk < NEW_K; kk++) {
+    var xc = newtonXs[kk];
+    newtonXs.push(xc - f(xc) / df(xc));
+  }
+
+  var newCanvas = document.getElementById("newton");
+  var kSlider = document.getElementById("kSlider");
+  var kOut = document.getElementById("kOut");
+  var knX = document.getElementById("knX");
+  var knFx = document.getElementById("knFx");
+  var knNext = document.getElementById("knNext");
+  var knErr = document.getElementById("knErr");
+  var playNew = document.getElementById("playNew");
+  var newTimer = null;
+
+  function drawNewton() {
+    var k = parseInt(kSlider.value, 10);
+    kOut.textContent = String(k);
+    var xk = newtonXs[k], xnext = newtonXs[k + 1];
+
+    var s = setup(newCanvas);
+    var box = { l: 52, r: s.w - 16, t: 18, b: s.h - 34, w: s.w, h: s.h };
+    var xmin = 0.95, xmax = 2.15, ymin = -8, ymax = 16;
+    var g = frame(s.ctx, box, xmin, xmax, ymin, ymax, {
+      yStep: 4,
+      xFmt: function (v) { return v.toFixed(1); },
+      yFmt: function (v) { return String(Math.round(v)); }
+    });
+
+    drawCurve(g, s.ctx, xmin, xmax, 360);
+
+    /* 从 x_k 到曲线的虚线 */
+    s.ctx.save();
+    s.ctx.setLineDash([4, 4]);
+    s.ctx.strokeStyle = "rgba(87,79,70,.55)";
+    s.ctx.lineWidth = 1.2;
+    s.ctx.beginPath(); s.ctx.moveTo(g.x(xk), g.y(0)); s.ctx.lineTo(g.x(xk), g.y(f(xk))); s.ctx.stroke();
+    s.ctx.restore();
+
+    /* 切线 */
+    var slope = df(xk);
+    s.ctx.save();
+    s.ctx.beginPath();
+    s.ctx.rect(box.l, box.t, box.r - box.l, box.b - box.t);
+    s.ctx.clip();
+    s.ctx.strokeStyle = ACCENT;
+    s.ctx.lineWidth = 1.6;
+    s.ctx.beginPath();
+    s.ctx.moveTo(g.x(xmin), g.y(f(xk) + slope * (xmin - xk)));
+    s.ctx.lineTo(g.x(xmax), g.y(f(xk) + slope * (xmax - xk)));
+    s.ctx.stroke();
+    s.ctx.restore();
+
+    /* 当前点与下一点 */
+    s.ctx.beginPath();
+    s.ctx.arc(g.x(xk), g.y(f(xk)), 4, 0, TAU);
+    s.ctx.fillStyle = TEAL;
+    s.ctx.fill();
+    s.ctx.beginPath();
+    s.ctx.arc(g.x(xnext), g.y(0), 4, 0, TAU);
+    s.ctx.fillStyle = ACCENT;
+    s.ctx.fill();
+
+    label(s.ctx, "x" + subscript(k) + "=" + xk.toFixed(6), g.x(xk), g.y(f(xk)) - 8, TEAL, "center", "bottom", 10);
+    label(s.ctx, "x" + subscript(k + 1) + "=" + xnext.toFixed(6), g.x(xnext), g.y(0) + 8, ACCENT, "center", "top", 10);
+
+    /* 根 */
+    s.ctx.beginPath();
+    s.ctx.arc(g.x(ROOT), g.y(0), 3, 0, TAU);
+    s.ctx.fillStyle = OLIVE;
+    s.ctx.fill();
+
+    /* 读数 */
+    knX.textContent = xk.toFixed(10);
+    knFx.textContent = f(xk).toFixed(4);
+    knNext.textContent = xnext.toFixed(10);
+    knErr.textContent = sci(Math.abs(xk - ROOT));
+  }
+  function subscript(n) {
+    var map = { "0": "₀", "1": "₁", "2": "₂", "3": "₃", "4": "₄", "5": "₅", "6": "₆", "7": "₇", "8": "₈", "9": "₉" };
+    return String(n).split("").map(function (c) { return map[c] || c; }).join("");
+  }
+
+  kSlider.addEventListener("input", drawNewton);
+
+  function stopNew() {
+    if (newTimer) { clearInterval(newTimer); newTimer = null; }
+    playNew.textContent = "播放切线过程";
+  }
+  playNew.addEventListener("click", function () {
+    if (newTimer) { stopNew(); return; }
+    if (parseInt(kSlider.value, 10) >= NEW_K) kSlider.value = "0";
+    drawNewton();
+    playNew.textContent = "停止";
+    newTimer = setInterval(function () {
+      var v = parseInt(kSlider.value, 10) + 1;
+      if (v > NEW_K) { stopNew(); return; }
+      kSlider.value = String(v);
+      drawNewton();
+    }, 900);
+  });
+  document.getElementById("resetNew").addEventListener("click", function () {
+    stopNew();
+    kSlider.value = "0";
+    drawNewton();
+  });
+
+  /* =========================================================
+     对比：误差随迭代下降（半对数）
+     ========================================================= */
+  var cmpCanvas = document.getElementById("compare");
+  var cmpOut = document.getElementById("cmpOut");
+
+  function bisectStepsFor(eps) {
+    /* 误差上界 2^-(n+1) < eps */
+    return Math.max(0, Math.ceil(Math.log2(1 / eps) - 1));
+  }
+  function newtonStepsFor(eps) {
+    for (var k = 0; k < newtonXs.length; k++) {
+      if (Math.abs(newtonXs[k] - ROOT) < eps) return k;
+    }
+    return newtonXs.length - 1;
+  }
+
+  function drawCompare() {
+    var s = setup(cmpCanvas);
+    var box = { l: 62, r: s.w - 16, t: 20, b: s.h - 36, w: s.w, h: s.h };
+    var xmax = BIS_N, ymin = -16, ymax = 0;
+    var X = function (v) { return box.l + v / xmax * (box.r - box.l); };
+    var Y = function (v) { return box.b - (v - ymin) / (ymax - ymin) * (box.b - box.t); };
+
+    s.ctx.clearRect(0, 0, s.w, s.h);
+
+    /* 网格 */
+    s.ctx.strokeStyle = GRID; s.ctx.lineWidth = 1;
+    for (var gx = 0; gx <= xmax; gx += 3) {
+      s.ctx.beginPath(); s.ctx.moveTo(X(gx), box.t); s.ctx.lineTo(X(gx), box.b); s.ctx.stroke();
+    }
+    for (var gy = 0; gy >= -15; gy -= 3) {
+      s.ctx.beginPath(); s.ctx.moveTo(box.l, Y(gy)); s.ctx.lineTo(box.r, Y(gy)); s.ctx.stroke();
+    }
+
+    /* 轴 */
+    s.ctx.strokeStyle = AXIS; s.ctx.lineWidth = 1.2;
+    s.ctx.beginPath(); s.ctx.moveTo(box.l, box.b); s.ctx.lineTo(box.r, box.b); s.ctx.stroke();
+    s.ctx.beginPath(); s.ctx.moveTo(box.l, box.t); s.ctx.lineTo(box.l, box.b); s.ctx.stroke();
+
+    /* 刻度 */
+    s.ctx.fillStyle = LABEL;
+    s.ctx.font = "11px -apple-system,PingFang SC,Microsoft YaHei,sans-serif";
+    s.ctx.textAlign = "center"; s.ctx.textBaseline = "top";
+    for (var tx = 0; tx <= xmax; tx += 3) {
+      s.ctx.fillText(String(tx), X(tx), box.b + 6);
+    }
+    s.ctx.textAlign = "right"; s.ctx.textBaseline = "middle";
+    for (var ty = 0; ty >= -15; ty -= 3) {
+      s.ctx.fillText("10" + sup(ty), box.l - 7, Y(ty));
+    }
+
+    /* 二分法误差曲线 */
+    s.ctx.beginPath();
+    for (var n = 0; n <= BIS_N; n++) {
+      var eb = Math.log10(Math.pow(2, -(n + 1)));
+      if (n === 0) s.ctx.moveTo(X(n), Y(eb)); else s.ctx.lineTo(X(n), Y(eb));
+    }
+    s.ctx.strokeStyle = TEAL; s.ctx.lineWidth = 2; s.ctx.stroke();
+    for (var n2 = 0; n2 <= BIS_N; n2 += 3) {
+      s.ctx.beginPath();
+      s.ctx.arc(X(n2), Y(Math.log10(Math.pow(2, -(n2 + 1)))), 3, 0, TAU);
+      s.ctx.fillStyle = TEAL; s.ctx.fill();
+    }
+
+    /* Newton 误差曲线 */
+    s.ctx.beginPath();
+    var prev = null;
+    for (var k = 0; k < newtonXs.length; k++) {
+      var e = Math.abs(newtonXs[k] - ROOT);
+      if (e <= 0) e = 1e-16;
+      var y = Math.log10(e);
+      if (prev === null) s.ctx.moveTo(X(k), Y(y)); else s.ctx.lineTo(X(k), Y(y));
+      prev = k;
+    }
+    s.ctx.strokeStyle = ACCENT; s.ctx.lineWidth = 2.2; s.ctx.stroke();
+    for (var k2 = 0; k2 < newtonXs.length; k2++) {
+      var e2 = Math.abs(newtonXs[k2] - ROOT);
+      if (e2 <= 0) e2 = 1e-16;
+      s.ctx.beginPath();
+      s.ctx.arc(X(k2), Y(Math.log10(e2)), 3.4, 0, TAU);
+      s.ctx.fillStyle = ACCENT; s.ctx.fill();
+    }
+
+    /* 图例（右上角空白处） */
+    var lx = box.r - 168;
+    s.ctx.fillStyle = TEAL; s.ctx.fillRect(lx, box.t + 8, 16, 3);
+    label(s.ctx, "二分法（线性）", lx + 22, box.t + 10, TEAL, "left", "middle", 11);
+    s.ctx.fillStyle = ACCENT; s.ctx.fillRect(lx, box.t + 26, 16, 3);
+    label(s.ctx, "Newton 法（二次）", lx + 22, box.t + 28, ACCENT, "left", "middle", 11);
+
+    cmpOut.textContent = "10⁻⁶：二分 " + bisectStepsFor(1e-6) + " 步 vs Newton " + newtonStepsFor(1e-6) + " 步";
+  }
+
+  /* =========================================================
+     数据表
+     ========================================================= */
+  function buildTables() {
+    /* 二分法：0–10 与 21 */
+    var rows = [];
+    for (var i = 0; i <= 10; i++) rows.push(bisSteps[i]);
+    rows.push(bisSteps[BIS_N]);
+    var html = "";
+    rows.forEach(function (st) {
+      var fmTxt = Math.abs(st.fm) < 1e-3 ? sci(st.fm) : st.fm.toFixed(4);
+      html += "<tr><td>" + st.n + "</td><td>" + st.a.toFixed(7) + "</td><td>" + st.b.toFixed(7) +
+              "</td><td class=\"v-teal\">" + st.m.toFixed(7) + "</td><td>" + fmTxt +
+              "</td><td>" + sci(st.len) + "</td></tr>";
+    });
+    document.getElementById("tblBis").innerHTML = html;
+
+    /* Newton */
+    var html2 = "";
+    for (var k = 0; k < Math.min(6, newtonXs.length); k++) {
+      var e = Math.abs(newtonXs[k] - ROOT);
+      var ratio = k === 0 ? "—" : (e / Math.pow(Math.abs(newtonXs[k - 1] - ROOT), 2)).toFixed(3);
+      html2 += "<tr><td>" + k + "</td><td>" + newtonXs[k].toFixed(12) + "</td><td>" +
+               f(newtonXs[k]).toFixed(4) + "</td><td class=\"v-accent\">" + sci(e) +
+               "</td><td>" + ratio + "</td></tr>";
+    }
+    document.getElementById("tblNew").innerHTML = html2;
+
+    /* 精度对比 */
+    var precs = [1e-3, 1e-6, 1e-9, 1e-12];
+    var html3 = "";
+    precs.forEach(function (p) {
+      var nb = bisectStepsFor(p), nn = newtonStepsFor(p);
+      html3 += "<tr><td>10" + sup(Math.log10(p)) + "</td><td>" + nb + " 步</td><td class=\"v-accent\">" +
+               nn + " 步</td><td>" + (nb / nn).toFixed(1) + "×</td></tr>";
+    });
+    document.getElementById("tblCmp").innerHTML = html3;
+  }
+
+  /* =========================================================
+     初始化
+     ========================================================= */
+  function drawAll() {
+    drawBracket();
+    drawBisect();
+    drawNewton();
+    drawCompare();
+  }
+
+  var rt = null;
+  window.addEventListener("resize", function () {
+    clearTimeout(rt);
+    rt = setTimeout(drawAll, 120);
+  });
+
+  buildTables();
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(drawAll);
+  } else {
+    drawAll();
+  }
+})();
+
+</script>
+
+</body>
+</html>
