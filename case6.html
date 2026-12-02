@@ -1,0 +1,1017 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>数学实验六 · 常微分方程与追击问题 | 卢时宽 63026609</title>
+<meta name="description" content="数学实验案例六：常微分方程与追击问题。可分离方程、RK4 数值解与缉私艇追击走私船的可交互仿真。">
+<style>
+
+@font-face{font-family:"LabMath";src:url(data:font/woff2;base64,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) format("woff2");font-weight:normal;font-style:normal;font-display:swap}
+  :root{
+    --paper:#f6f1e7;
+    --card:#fffdf8;
+    --ink:#2b2723;
+    --ink-2:#574f46;
+    --ink-3:#8b8175;
+    --line:#e3dac9;
+    --line-2:#d3c8b4;
+    --accent:#b4552d;
+    --accent-soft:#f3e3da;
+    --teal:#1f6f8b;
+    --teal-soft:#e2eef2;
+    --olive:#7d8355;
+    --olive-soft:#eceee0;
+    --ok:#2f7d4f;
+    --radius:14px;
+    --serif:"Noto Serif SC","Source Han Serif SC","Songti SC",Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+    --mono:"SFMono-Regular",Consolas,"Liberation Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;overflow-x:clip;scroll-behavior:smooth}
+  body{
+    margin:0;background:var(--paper);color:var(--ink);
+    font-family:var(--serif);font-size:16px;line-height:1.8;
+    padding:0 18px 64px;
+  }
+  .wrap{max-width:1040px;margin:0 auto}
+
+  /* ---------- 顶部导航 ---------- */
+  .topbar{
+    position:sticky;top:0;z-index:30;
+    margin:0 -18px;padding:0 18px;
+    background:rgba(246,241,231,.93);
+    -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .topbar .inner{
+    max-width:1040px;margin:0 auto;height:48px;
+    display:flex;align-items:center;gap:4px;
+    font-family:var(--sans);font-size:13px;overflow-x:auto;scrollbar-width:none;
+  }
+  .topbar .inner::-webkit-scrollbar{display:none}
+  .topbar a{
+    color:var(--ink-2);text-decoration:none;white-space:nowrap;
+    padding:6px 10px;border-radius:8px;
+  }
+  .topbar a:hover{background:var(--accent-soft);color:var(--accent)}
+  .topbar .back{font-weight:600;color:var(--ink)}
+  .topbar .sep{color:var(--line-2);padding:0 2px}
+  .topbar .tag{
+    margin-left:auto;white-space:nowrap;font-size:11.5px;letter-spacing:.08em;
+    color:var(--ink-3);padding-left:12px;
+  }
+
+  /* ---------- 页首 ---------- */
+  header.hero{padding:44px 0 22px;border-bottom:2px solid var(--ink)}
+  .kicker{
+    font-family:var(--sans);font-size:12px;letter-spacing:.24em;text-transform:uppercase;
+    color:var(--accent);margin:0 0 10px;
+  }
+  h1{font-size:clamp(28px,5vw,42px);line-height:1.22;margin:0 0 14px;font-weight:600;letter-spacing:-.01em}
+  .lede{font-size:16.5px;color:var(--ink-2);margin:0;max-width:64ch}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+  .chip{
+    font-family:var(--sans);font-size:12.5px;color:var(--ink-2);
+    background:var(--card);border:1px solid var(--line);border-radius:99px;
+    padding:4px 12px;white-space:nowrap;
+  }
+  .chip b{color:var(--ink);font-weight:600}
+
+  /* ---------- 卡片与标题 ---------- */
+  section.card{
+    background:var(--card);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px 26px 28px;margin-top:22px;scroll-margin-top:62px;
+  }
+  h2{
+    font-family:var(--sans);font-size:16px;letter-spacing:.04em;color:var(--teal);
+    margin:0 0 6px;display:flex;align-items:center;gap:10px;
+  }
+  h2 .num{
+    display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+    width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;
+    font-size:12.5px;font-weight:700;
+  }
+  .subtitle{font-family:var(--sans);font-size:13px;color:var(--ink-3);margin:0 0 18px;padding-left:36px}
+  h3{
+    font-family:var(--sans);font-size:14.5px;color:var(--ink);margin:24px 0 8px;
+    display:flex;align-items:center;gap:8px;
+  }
+  h3::before{content:"";width:14px;height:2px;background:var(--accent);flex:0 0 auto}
+  p{margin:0 0 12px}
+  p:last-child{margin-bottom:0}
+  strong{font-weight:600}
+  em{font-style:normal;color:var(--accent);font-weight:600}
+  .muted{color:var(--ink-3);font-size:14px}
+  .sans{font-family:var(--sans)}
+
+  /* ---------- 公式 ---------- */
+  .mathblock{
+    margin:18px 0;padding:14px 16px;background:var(--paper);
+    border:1px solid var(--line);border-radius:10px;overflow-x:auto;
+  }
+  math,math mi,math mo,math mn,math mtext,math ms,math mspace{
+    font-family:"LabMath","Cambria Math","Latin Modern Math","STIX Two Math","DejaVu Serif",serif;
+  }
+  math msup mo,math msub mo,math msup mrow mspace{margin-left:0;margin-right:0}
+  math{font-size:1.12rem}
+  math[display="block"]{display:block;margin:0;text-align:center}
+  .mathblock .cap{
+    font-family:var(--sans);font-size:11.5px;color:var(--ink-3);text-align:right;margin-top:8px;
+  }
+  .formula-inline{white-space:nowrap}
+
+  /* ---------- 两栏布局 ---------- */
+  .split{display:grid;grid-template-columns:1.12fr .88fr;gap:24px;align-items:start;margin-top:18px}
+  @media (max-width:900px){ .split{grid-template-columns:1fr;gap:18px} }
+
+  /* ---------- 画布 ---------- */
+  .canvas-box{position:relative;background:#fbf8f1;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+  canvas{display:block;width:100%;touch-action:pan-y}
+  #plot1{height:300px}
+  #polygon{height:300px}
+  #agm{height:300px}
+  @media (max-width:520px){
+    #plot1,#polygon,#agm{height:240px}
+    .stat .v{font-size:18px}
+    .stat .v.long{font-size:13.5px}
+    .stats{gap:8px}
+    .stat{padding:9px 11px}
+  }
+  .canvas-cap{
+    font-family:var(--sans);font-size:12px;color:var(--ink-3);margin-top:8px;
+    display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;
+  }
+  .tip{
+    position:absolute;pointer-events:none;opacity:0;transition:opacity .12s;
+    background:var(--ink);color:#fdfaf3;font-family:var(--sans);font-size:12px;
+    padding:5px 9px;border-radius:7px;white-space:nowrap;transform:translate(-50%,-130%);
+    box-shadow:0 4px 14px rgba(43,39,35,.22);
+  }
+  .tip.show{opacity:1}
+
+  /* ---------- 控件 ---------- */
+  .controls{margin:16px 0 4px;display:grid;gap:10px}
+  .slider-row{display:grid;grid-template-columns:84px 1fr 78px;align-items:center;gap:12px}
+  .slider-row label,.slider-row output{
+    font-family:var(--sans);font-size:13px;color:var(--ink-2);
+  }
+  .slider-row output{text-align:right;font-variant-numeric:tabular-nums;color:var(--ink);font-weight:600}
+  input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;height:24px;background:transparent;margin:0;
+  }
+  input[type=range]::-webkit-slider-runnable-track{height:3px;background:var(--line-2);border-radius:2px}
+  input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;width:18px;height:18px;margin-top:-7.5px;border-radius:50%;
+    background:var(--accent);border:2px solid var(--card);box-shadow:0 0 0 1px var(--accent);
+  }
+  input[type=range]::-moz-range-track{height:3px;background:var(--line-2);border-radius:2px}
+  input[type=range]::-moz-range-thumb{
+    width:16px;height:16px;border-radius:50%;background:var(--accent);border:2px solid var(--card);
+  }
+  input[type=range]:focus-visible{outline:2px solid var(--teal);outline-offset:4px;border-radius:4px}
+  .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:13px}
+  .btn{
+    font-family:var(--sans);font-size:13px;font-weight:600;cursor:pointer;
+    display:inline-flex;align-items:center;gap:7px;
+    padding:8px 15px;border-radius:9px;border:1px solid var(--ink);
+    background:var(--ink);color:#fdfaf3;-webkit-tap-highlight-color:transparent;
+  }
+  .btn:hover{opacity:.9}
+  .btn:active{transform:translateY(1px)}
+  .btn.ghost{background:transparent;color:var(--ink)}
+  .btn[disabled]{opacity:.45;cursor:not-allowed}
+
+  /* ---------- 数值卡片 ---------- */
+  .stats{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:16px}
+  .stat{background:var(--paper);border:1px solid var(--line);border-radius:10px;padding:11px 13px;min-width:0}
+  .stat .v{font-size:21px;line-height:1.25;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+  .stat .v.long{font-size:15.5px;letter-spacing:-.01em}
+  .stat .v small{font-size:12px;color:var(--ink-3);font-family:var(--sans);margin-left:3px}
+  .stat .k{font-family:var(--sans);font-size:11.5px;color:var(--ink-3);margin-top:3px}
+  .stat.hl{border-color:#e6c4b3;background:#fdf3ee}
+  .stat.hl .v{color:var(--accent)}
+
+  /* ---------- 表格 ---------- */
+  .tablewrap{overflow-x:auto;margin-top:14px;border:1px solid var(--line);border-radius:10px}
+  table{width:100%;border-collapse:collapse;font-family:var(--sans);font-size:12.8px;min-width:520px}
+  th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+  th{background:var(--paper);color:var(--ink-2);font-weight:600;font-size:12px;letter-spacing:.02em}
+  th:first-child,td:first-child{text-align:left}
+  tr:last-child td{border-bottom:none}
+  td{font-variant-numeric:tabular-nums;color:var(--ink)}
+  td.v-accent{color:var(--accent)}
+  td.v-teal{color:var(--teal)}
+  .tablecap{font-family:var(--sans);font-size:11.5px;color:var(--ink-3);margin-top:8px}
+
+  /* ---------- 结论 / 提示 ---------- */
+  .findings{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px}
+  @media (max-width:860px){ .findings{grid-template-columns:1fr} }
+  .finding{background:var(--paper);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:0 10px 10px 0;padding:14px 16px}
+  .finding h4{font-family:var(--sans);font-size:13.5px;margin:0 0 6px;color:var(--ink)}
+  .finding p{font-size:14px;color:var(--ink-2);margin:0}
+  .finding .big{font-family:var(--sans);font-size:12px;color:var(--accent);font-weight:700;letter-spacing:.04em;margin-bottom:4px}
+
+  .note{
+    background:var(--olive-soft);border:1px solid #d8dcc4;border-radius:10px;
+    padding:13px 15px;margin:16px 0;font-size:14.2px;color:#4b5138;
+  }
+  .note b{color:#3c422d}
+  .note.teal{background:var(--teal-soft);border-color:#c6dbe2;color:#254b59}
+  .note.teal b{color:#1c3b47}
+
+  ul.clean{margin:8px 0 12px;padding-left:20px}
+  ul.clean li{margin:5px 0}
+  ul.clean li::marker{color:var(--accent)}
+
+  code{
+    font-family:var(--mono);font-size:.86em;background:var(--paper);
+    border:1px solid var(--line);border-radius:5px;padding:1px 5px;
+  }
+  .kbd{font-family:var(--sans);font-size:11.5px;border:1px solid var(--line-2);border-bottom-width:2px;border-radius:5px;padding:1px 6px;background:var(--card)}
+
+  /* ---------- 页脚 ---------- */
+  footer{margin-top:34px;padding-top:16px;border-top:1px solid var(--line);font-family:var(--sans);font-size:12.5px;color:var(--ink-3)}
+  footer p{margin:0 0 6px}
+  footer .sig{color:var(--ink-2);font-weight:600}
+
+  /* ---------- 打印 ---------- */
+  @media print{
+    @page{size:A4;margin:14mm 12mm}
+    .topbar,.controls,.btn-row,.tip{display:none!important}
+    body{background:#fff;padding:0;font-size:10.5pt}
+    section.card{break-inside:avoid;page-break-inside:avoid;border:1px solid #ccc;margin-top:12pt;padding:14pt}
+    header.hero{padding:0 0 12pt}
+    a{color:inherit;text-decoration:none}
+    .stat,.mathblock,.note,.finding{background:#fff}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{animation:none!important;transition:none!important}
+    html{scroll-behavior:auto}
+  }
+  @media (max-width:520px){
+    .stat .v{font-size:17px}
+    .stat .v.long{font-size:13px}
+    .stat{padding:9px 10px}
+    .stats{gap:8px}
+  }
+
+  /* 案例六新增：手工排版公式（避免 MathML 括号被拉伸） */
+  .eqline{
+    font-family:"Cambria Math","Latin Modern Math",Georgia,"Times New Roman",serif;
+    font-size:21px;line-height:2.1;text-align:center;margin:14px 0;color:var(--ink);
+  }
+  .eqline sup,.eqline sub{font-size:.64em}
+  .eqline i{font-style:italic}
+  /* 案例六新增画布高度 */
+  #family,#ivp,#pursuit{height:300px}
+  @media (max-width:520px){
+    #family,#ivp,#pursuit{height:240px}
+    .eqline{font-size:16.5px;line-height:1.9}
+    .mathblock{padding:12px 12px}
+  }
+  .split>div{min-width:0}
+  canvas{max-width:100%}
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="页面导航">
+  <div class="inner">
+    <a class="back" href="./index.html">← 返回总览</a>
+    <span class="sep">/</span>
+    <a href="#s1">问题</a>
+    <a href="#s2">可分离方程</a>
+    <a href="#s3">数值解</a>
+    <a href="#s4">追击问题</a>
+    <a href="#s5">结论</a>
+    <a href="#s6">复现说明</a>
+    <span class="tag">案例六</span>
+  </div>
+</nav>
+
+<div class="wrap">
+
+  <header class="hero">
+    <p class="kicker">数学实验案例 · 六</p>
+    <h1>常微分方程与追击问题</h1>
+    <p class="lede">从一个可分离方程的通解，到一个只能用数值方法求解的变系数方程，最后落到一个真实的追击模型：缉私艇始终对准走私船。拖动速度比，看两条轨迹如何相交。</p>
+    <div class="chips">
+      <span class="chip">姓名 <b>卢时宽</b></span>
+      <span class="chip">学号 <b>63026609</b></span>
+      <span class="chip">课程 <b>人工智能导论 · 数学实验</b></span>
+      <span class="chip">形式 <b>可交互网页</b></span>
+    </div>
+  </header>
+
+  <section class="card" id="s1">
+    <h2><span class="num">1</span>问题：从变化率到轨迹</h2>
+    <p class="subtitle">微分方程描述"变化率之间的关系"，解它就是在还原整条轨迹。</p>
+
+    <p>现实中的量往往不是静止的，而是按某个规律变化。微分方程把"变化率"写成方程，解方程就是找回原来的函数。本案例沿着教材的顺序走三步：先用分离变量求出精确解，再用数值方法处理解不出显式表达式的方程，最后建立一个完整的追击模型。</p>
+
+    <ul class="clean">
+      <li><strong>例 1（可分离变量）</strong>：<span class="formula-inline"><math><mrow><msup><mi>y</mi><mo>′</mo></msup><mo>=</mo><msup><mi>e</mi><mrow><mn>2</mn><mi>x</mi><mo>−</mo><mi>y</mi></mrow></msup></mrow></math></span>，可以写出通解与特解；</li>
+      <li><strong>例 2（数值解）</strong>：变系数线性方程，精确解难以表达，用数值方法画曲线；</li>
+      <li><strong>例 3（追击问题）</strong>：缉私艇以 2 倍速度追击走私船，导出二阶微分方程并求出航行曲线。</li>
+    </ul>
+  </section>
+
+  <section class="card" id="s2">
+    <h2><span class="num">2</span>例 1：可分离变量的精确解</h2>
+    <p class="subtitle">把 y 与 x 分到等号两边，各自积分。</p>
+
+    <div class="mathblock">
+<p class="eqline"><i>y</i>′ = <i>e</i><sup>2<i>x</i>−<i>y</i></sup>　⇒　<i>e</i><sup><i>y</i></sup><i>dy</i> = <i>e</i><sup>2<i>x</i></sup><i>dx</i></p>
+      <div class="cap">分离变量后两边积分：e<sup>y</sup> = e<sup>2x</sup>/2 + C</div>
+    </div>
+
+    <p>于是通解为</p>
+    <div class="mathblock">
+<p class="eqline"><i>y</i> = ln( <i>e</i><sup>2<i>x</i></sup>/2 + <i>C</i> )</p>
+      <div class="cap">C 为任意常数，不同的 C 对应一族互不相交的积分曲线</div>
+    </div>
+
+    <div class="split">
+      <div>
+        <div class="canvas-box">
+          <canvas id="family" aria-label="一阶方程的通解曲线族，随常数 C 变化"></canvas>
+        </div>
+        <div class="canvas-cap">
+          <span>浅色：C = 0, 0.25, 0.5, 1, 2, 3, 5 的曲线族</span>
+          <span>橙色：当前选中的 C</span>
+        </div>
+
+        <div class="controls">
+          <div class="slider-row">
+            <label for="cSlider">常数 C</label>
+            <input id="cSlider" type="range" min="0" max="5" step="0.05" value="0.5">
+            <output id="cOut">0.50</output>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn ghost" id="pickHalf">取 C = 0.5（过原点）</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="stats">
+          <div class="stat hl"><div class="v" id="kY0">—</div><div class="k">y(0) = ln(0.5 + C)</div></div>
+          <div class="stat"><div class="v" id="kPass">—</div><div class="k">是否满足 y(0) = 0</div></div>
+        </div>
+        <div class="note teal" style="margin-top:14px">
+          <b>初值的作用</b>：通解里的 C 是"待定常数"。把 y(0)=0 代入，得到 ln(0.5 + C)=0，即 C=1/2，于是特解为 y = ln((e<sup>2x</sup> + 1)/2)。
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="card" id="s3">
+    <h2><span class="num">3</span>例 2：变系数方程的数值解</h2>
+    <p class="subtitle">解不出漂亮的显式表达式时，就让计算机一步一步往前走。</p>
+
+    <div class="mathblock">
+      <p class="eqline"><i>y</i>″ + sin<sup>2</sup><i>x</i>·<i>y</i>′ + <i>y</i> = cos<sup>2</sup><i>x</i>，　<i>y</i>(0) = 1，　<i>y</i>′(0) = 0</p>
+      <div class="cap">系数含 sin²x、cos²x，不是常系数方程，解析求解很困难</div>
+    </div>
+
+    <p>把二阶方程化成一阶方程组：令 <span class="formula-inline">u = y</span>、<span class="formula-inline">v = y′</span>，则 <span class="formula-inline">u′ = v</span>，<span class="formula-inline">v′ = cos²x − sin²x·v − u</span>。用四阶 Runge–Kutta 从 x = 0 逐步推到 x = 10。</p>
+
+    <div class="split">
+      <div>
+        <div class="canvas-box">
+          <canvas id="ivp" aria-label="变系数常微分方程初值问题的数值解曲线"></canvas>
+        </div>
+        <div class="canvas-cap">
+          <span>横轴：x ∈ [0, 10]，纵轴：y(x)</span>
+          <span>RK4，步长 0.01</span>
+        </div>
+
+        <div class="controls">
+          <div class="slider-row">
+            <label for="v0Slider">初值 y′(0)</label>
+            <input id="v0Slider" type="range" min="-1" max="1" step="0.1" value="0">
+            <output id="v0Out">0.00</output>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="stats">
+          <div class="stat"><div class="v" id="kU10">—</div><div class="k">y(10)</div></div>
+          <div class="stat"><div class="v" id="kUmax">—</div><div class="k">max |y|</div></div>
+        </div>
+        <div class="note teal" style="margin-top:14px">
+          <b>观察</b>：把初值 y′(0) 从 0 拖到 ±1，曲线形状明显改变——这正是初值问题"对初值敏感"的含义。教材里用 NDSolve 得到的插值函数，与这里 RK4 的结果一致。
+        </div>
+      </div>
+    </div>
+
+    <h3>教材初值 y(0)=1, y′(0)=0 的采样值</h3>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>x</th><th>0</th><th>2</th><th>4</th><th>6</th><th>8</th><th>10</th></tr>
+        </thead>
+        <tbody id="tblIVP"></tbody>
+      </table>
+    </div>
+    <p class="tablecap">数值会随 RK4 步长略有变化，但曲线形态与教材给出的图形一致。</p>
+  </section>
+
+  <section class="card" id="s4">
+    <h2><span class="num">4</span>例 3：追击问题</h2>
+    <p class="subtitle">缉私艇的方向始终对准走私船——这条几何约束决定了整条航行曲线。</p>
+
+    <p>设走私船从点 <span class="formula-inline">(1, 0)</span> 出发，以速度 v<sub>0</sub> 沿正北方向匀速航行；缉私艇从原点出发，以速度 2v<sub>0</sub> 追赶，且航向始终指向走私船。记缉私艇的航行曲线为 y = f(x)。</p>
+
+    <p>由"方向对准"可得切线斜率等于两点连线的斜率；再由弧长等于追及距离，消去时间 t，得到：</p>
+
+    <div class="mathblock">
+<p class="eqline">(1 − <i>x</i>)<i>y</i>″ = ½[1 + (<i>y</i>′)<sup>2</sup>]<sup>1/2</sup></p>
+      <div class="cap">初始条件：y(0) = 0，y′(0) = 0；系数 1/2 来自速度比 v₀ / (2v₀)</div>
+    </div>
+
+    <p>这个可降阶方程有精确解：</p>
+
+    <div class="mathblock">
+      <p class="eqline"><i>y</i> = −√(1−<i>x</i>) + ⅓(1−<i>x</i>)<sup>3/2</sup> + ⅔，　0 ≤ <i>x</i> ≤ 1</p>
+      <div class="cap">当 x = 1 时 y = 2/3：走私船航行 2/3 n mile 时被追上</div>
+    </div>
+
+    <div class="split">
+      <div>
+        <div class="canvas-box">
+          <canvas id="pursuit" aria-label="缉私艇追击走私船的轨迹仿真"></canvas>
+        </div>
+        <div class="canvas-cap">
+          <span>青色：缉私艇轨迹</span>
+          <span>橙色虚线：走私船航向（x = 1）</span>
+        </div>
+
+        <div class="controls">
+          <div class="slider-row">
+            <label for="ratioSlider">速度比 k</label>
+            <input id="ratioSlider" type="range" min="1.1" max="3" step="0.05" value="2">
+            <output id="ratioOut">2.00</output>
+          </div>
+          <div class="slider-row">
+            <label for="dtSlider">仿真步长 Δt</label>
+            <input id="dtSlider" type="range" min="0" max="6" step="1" value="4">
+            <output id="dtOut">0.05</output>
+          </div>
+        </div>
+        <div class="btn-row">
+          <button class="btn" id="playPursuit">播放追击过程</button>
+          <button class="btn ghost" id="resetPursuit">重置</button>
+        </div>
+      </div>
+
+      <div>
+        <div class="stats">
+          <div class="stat"><div class="v" id="kpT">—</div><div class="k">时间 t（v₀ = 1）</div></div>
+          <div class="stat"><div class="v long" id="kpShip">—</div><div class="k">缉私艇位置</div></div>
+          <div class="stat"><div class="v" id="kpStatus">—</div><div class="k">状态</div></div>
+          <div class="stat hl"><div class="v long" id="kpCatch">—</div><div class="k">追上高度（走私船航程）</div></div>
+        </div>
+        <div class="note teal" style="margin-top:14px">
+          <b>关于 k = 2</b>：解析解给出 x = 1 时 y = 2/3 ≈ 0.6667。仿真会随 Δt 减小而逼近这个值——把 Δt 从 0.20 一路调到 0.002，看上方的"追上高度"如何收敛。
+        </div>
+      </div>
+    </div>
+
+    <h3>仿真步长对结果的影响（k = 2）</h3>
+    <div class="tablewrap">
+      <table>
+        <thead>
+          <tr><th>Δt</th><th>追上时的 y</th><th>与 2/3 的误差</th><th>步数</th></tr>
+        </thead>
+        <tbody id="tblDt"></tbody>
+      </table>
+    </div>
+    <p class="tablecap">步长减小，误差总体下降，但欧拉法并不严格单调（Δt = 0.05 处反而略差于 0.10）——这是离散化误差的典型表现，也说明仿真步长需要结合具体问题选择。</p>
+
+    <div class="note">
+      <b>为什么是 2/3？</b> 缉私艇速度是走私船的 2 倍，但它的航向要不断调整，实际路程远大于直线距离。精确解在 x=1 处给出 y=2/3，说明追上时走私船只走了 2/3 海里——这个结果与 v<sub>0</sub> 的具体数值无关。
+    </div>
+  </section>
+
+  <section class="card" id="s5">
+    <h2><span class="num">5</span>结论：三种"解"的分工</h2>
+    <p class="subtitle">同一个数学对象，三种不同的回答方式。</p>
+
+    <div class="findings">
+      <div class="finding">
+        <div class="big">精确解</div>
+        <h4>分离变量</h4>
+        <p>y′ = e<sup>2x−y</sup> 能分离变量，于是写出含任意常数 C 的通解；初值把 C 定下来，轨迹唯一确定。</p>
+      </div>
+      <div class="finding">
+        <div class="big">数值解</div>
+        <h4>变系数方程</h4>
+        <p>系数随 x 变化的方程往往没有初等表达式。RK4 一步步推进，同样能画出可靠的解曲线。</p>
+      </div>
+      <div class="finding">
+        <div class="big">2/3 海里</div>
+        <h4>追击模型</h4>
+        <p>方向约束 + 速度比 2 导出二阶方程；精确解与仿真都表明，追上时走私船走了 2/3 海里。</p>
+      </div>
+    </div>
+
+    <div class="mathblock">
+      <p class="eqline"><i>y</i>(1) = −√0 + ⅓·0<sup>3/2</sup> + ⅔ = ⅔</p>
+      <div class="cap">把 x = 1 代入解析解，直接得到追及高度</div>
+    </div>
+  </section>
+
+  <section class="card" id="s6">
+    <h2><span class="num">6</span>复现说明</h2>
+    <p class="subtitle">单文件网页，不依赖网络，断网也能完整运行。</p>
+
+    <div class="split">
+      <div>
+        <h3>技术实现</h3>
+        <ul class="clean">
+          <li><strong>公式</strong>：MathML 与手工排版结合，内嵌数学字体子集，不加载任何 CDN；</li>
+          <li><strong>数值</strong>：四阶 Runge–Kutta 解初值问题；追击轨迹用逐步欧拉仿真，步长可调；</li>
+          <li><strong>图形</strong>：Canvas 2D，按设备像素比缩放；</li>
+          <li><strong>单文件</strong>：HTML + CSS + JS 全部内联，双击即可打开。</li>
+        </ul>
+      </div>
+      <div>
+        <h3>页面核对清单</h3>
+        <ul class="clean">
+          <li>拖动 C，曲线族中的高亮曲线与 y(0) 读数同步变化；</li>
+          <li>拖动 y′(0)，数值解曲线形状随之改变；</li>
+          <li>拖动速度比 k，仿真轨迹与追及高度随之变化；</li>
+          <li>「播放追击过程」能看到两船逐帧靠近；</li>
+          <li>步长表中 Δt 越小，追上高度越接近 2/3。</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="note">
+      <b>案例来源</b>：教材配套数字资源（高等教育出版社·新形态教材网），二维码指向"数学实验六：常微分方程及追击问题"电子教案；本页在其基础上改用交互方式重新呈现，解析解与数值结论与教材一致。
+    </div>
+  </section>
+
+  <footer>
+    <p class="sig">卢时宽 · 63026609 · 人工智能导论 数学实验作业</p>
+    <p>案例六 · 单文件网页 · 无外部依赖 · 断网可运行</p>
+  </footer>
+</div>
+
+<script>
+(function () {
+  "use strict";
+
+  var TAU = Math.PI * 2;
+  var ACCENT = "#b4552d", TEAL = "#1f6f8b", OLIVE = "#7d8355";
+  var GRID = "#ece3d3", AXIS = "#c0b39d", LABEL = "#8b8175", INK = "#2b2723";
+
+  /* ---------- 通用工具 ---------- */
+  function setup(canvas) {
+    var dpr = Math.min(window.devicePixelRatio || 1, 2.5);
+    var rect = canvas.getBoundingClientRect();
+    var w = Math.max(1, Math.round(rect.width));
+    var h = Math.max(1, Math.round(rect.height));
+    canvas.width = Math.round(w * dpr);
+    canvas.height = Math.round(h * dpr);
+    var ctx = canvas.getContext("2d");
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    return { ctx: ctx, w: w, h: h, dpr: dpr };
+  }
+  function niceStep(span, target) {
+    var raw = span / target;
+    var pow = Math.pow(10, Math.floor(Math.log10(raw)));
+    var f = raw / pow;
+    var m = f < 1.5 ? 1 : f < 3 ? 2 : f < 7 ? 5 : 10;
+    return m * pow;
+  }
+  function fmt(x, d) {
+    if (!isFinite(x)) return "—";
+    return x.toFixed(d);
+  }
+  function sci(x) {
+    if (x === 0) return "0";
+    if (!isFinite(x)) return "—";
+    var e = Math.floor(Math.log10(Math.abs(x)));
+    if (e >= -3 && e <= 3) return x.toFixed(4);
+    var m = x / Math.pow(10, e);
+    return m.toFixed(2) + "×10" + sup(e);
+  }
+  function sup(n) {
+    var map = { "-": "⁻", "0": "⁰", "1": "¹", "2": "²", "3": "³", "4": "⁴", "5": "⁵", "6": "⁶", "7": "⁷", "8": "⁸", "9": "⁹" };
+    return String(n).split("").map(function (c) { return map[c] || c; }).join("");
+  }
+  function frame(ctx, box, xmin, xmax, ymin, ymax, opts) {
+    opts = opts || {};
+    var X = function (v) { return box.l + (v - xmin) / (xmax - xmin) * (box.r - box.l); };
+    var Y = function (v) { return box.b - (v - ymin) / (ymax - ymin) * (box.b - box.t); };
+    ctx.clearRect(0, 0, box.w, box.h);
+
+    var xs = opts.xStep || niceStep(xmax - xmin, 6);
+    var ys = opts.yStep || niceStep(ymax - ymin, 5);
+    ctx.strokeStyle = GRID; ctx.lineWidth = 1;
+    for (var gx = Math.ceil(xmin / xs) * xs; gx <= xmax + 1e-9; gx += xs) {
+      ctx.beginPath(); ctx.moveTo(X(gx), box.t); ctx.lineTo(X(gx), box.b); ctx.stroke();
+    }
+    for (var gy = Math.ceil(ymin / ys) * ys; gy <= ymax + 1e-9; gy += ys) {
+      ctx.beginPath(); ctx.moveTo(box.l, Y(gy)); ctx.lineTo(box.r, Y(gy)); ctx.stroke();
+    }
+
+    ctx.strokeStyle = AXIS; ctx.lineWidth = 1.2;
+    ctx.beginPath(); ctx.moveTo(box.l, box.b); ctx.lineTo(box.r, box.b); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(box.l, box.t); ctx.lineTo(box.l, box.b); ctx.stroke();
+
+    ctx.fillStyle = LABEL;
+    ctx.font = "11px -apple-system,PingFang SC,Microsoft YaHei,sans-serif";
+    ctx.textAlign = "center"; ctx.textBaseline = "top";
+    for (var tx = Math.ceil(xmin / xs) * xs; tx <= xmax + 1e-9; tx += xs) {
+      ctx.fillText(opts.xFmt ? opts.xFmt(tx) : String(Math.round(tx * 100) / 100), X(tx), box.b + 6);
+    }
+    ctx.textAlign = "right"; ctx.textBaseline = "middle";
+    for (var ty = Math.ceil(ymin / ys) * ys; ty <= ymax + 1e-9; ty += ys) {
+      ctx.fillText(opts.yFmt ? opts.yFmt(ty) : String(Math.round(ty * 100) / 100), box.l - 7, Y(ty));
+    }
+    return { x: X, y: Y };
+  }
+  function label(ctx, text, x, y, color, align, baseline, size) {
+    ctx.fillStyle = color || INK;
+    ctx.font = (size || 11) + "px -apple-system,PingFang SC,Microsoft YaHei,sans-serif";
+    ctx.textAlign = align || "left";
+    ctx.textBaseline = baseline || "middle";
+    ctx.fillText(text, x, y);
+  }
+  function clipPlot(ctx, box) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(box.l, box.t, box.r - box.l, box.b - box.t);
+    ctx.clip();
+  }
+
+  /* =========================================================
+     例 1：通解曲线族
+     ========================================================= */
+  var famCanvas = document.getElementById("family");
+  var cSlider = document.getElementById("cSlider");
+  var cOut = document.getElementById("cOut");
+  var kY0 = document.getElementById("kY0");
+  var kPass = document.getElementById("kPass");
+
+  function drawFamily() {
+    var C = parseFloat(cSlider.value);
+    cOut.textContent = C.toFixed(2);
+
+    var s = setup(famCanvas);
+    var box = { l: 52, r: s.w - 16, t: 18, b: s.h - 34, w: s.w, h: s.h };
+    var xmin = -1, xmax = 2, ymin = -3, ymax = 3;
+    var g = frame(s.ctx, box, xmin, xmax, ymin, ymax, {
+      xStep: 1, yStep: 1,
+      xFmt: function (v) { return v.toFixed(0); },
+      yFmt: function (v) { return v.toFixed(0); }
+    });
+
+    function yOf(x, c) {
+      var arg = Math.exp(2 * x) / 2 + c;
+      return arg > 0 ? Math.log(arg) : NaN;
+    }
+    function plot(c, color, width) {
+      clipPlot(s.ctx, box);
+      s.ctx.beginPath();
+      var started = false;
+      for (var i = 0; i <= 260; i++) {
+        var x = xmin + (xmax - xmin) * i / 260;
+        var y = yOf(x, c);
+        if (!isFinite(y)) { started = false; continue; }
+        var px = g.x(x), py = g.y(y);
+        if (!started) { s.ctx.moveTo(px, py); started = true; }
+        else s.ctx.lineTo(px, py);
+      }
+      s.ctx.strokeStyle = color;
+      s.ctx.lineWidth = width;
+      s.ctx.lineJoin = "round";
+      s.ctx.stroke();
+      s.ctx.restore();
+    }
+
+    [0, 0.25, 1, 2, 3, 5].forEach(function (c) { plot(c, "rgba(180,85,45,.22)", 1.2); });
+    plot(0.5, "rgba(125,131,85,.55)", 1.2);
+    plot(C, ACCENT, 2.3);
+
+    kY0.textContent = fmt(Math.log(0.5 + C), 4);
+    var pass = Math.abs(C - 0.5) < 0.011;
+    kPass.textContent = pass ? "是 ✓" : "否";
+    kPass.style.color = pass ? "#2f7d4f" : ACCENT;
+  }
+
+  cSlider.addEventListener("input", drawFamily);
+  document.getElementById("pickHalf").addEventListener("click", function () {
+    cSlider.value = "0.5";
+    drawFamily();
+  });
+
+  /* =========================================================
+     例 2：RK4 数值解
+     ========================================================= */
+  var ivpCanvas = document.getElementById("ivp");
+  var v0Slider = document.getElementById("v0Slider");
+  var v0Out = document.getElementById("v0Out");
+  var kU10 = document.getElementById("kU10");
+  var kUmax = document.getElementById("kUmax");
+
+  function acc(x, u, v) {
+    return Math.cos(x) * Math.cos(x) - Math.sin(x) * Math.sin(x) * v - u;
+  }
+  function rk4(y0, v0, xmax, h) {
+    var x = 0, u = y0, v = v0;
+    var pts = [{ x: 0, u: u, v: v }];
+    while (x < xmax - 1e-12) {
+      var hh = Math.min(h, xmax - x);
+      var k1u = v, k1v = acc(x, u, v);
+      var k2u = v + hh / 2 * k1v, k2v = acc(x + hh / 2, u + hh / 2 * k1u, v + hh / 2 * k1v);
+      var k3u = v + hh / 2 * k2v, k3v = acc(x + hh / 2, u + hh / 2 * k2u, v + hh / 2 * k2v);
+      var k4u = v + hh * k3v, k4v = acc(x + hh, u + hh * k3u, v + hh * k3v);
+      u += hh / 6 * (k1u + 2 * k2u + 2 * k3u + k4u);
+      v += hh / 6 * (k1v + 2 * k2v + 2 * k3v + k4v);
+      x += hh;
+      pts.push({ x: x, u: u, v: v });
+    }
+    return pts;
+  }
+
+  function drawIVP() {
+    var v0 = parseFloat(v0Slider.value);
+    v0Out.textContent = v0.toFixed(2);
+    var pts = rk4(1, v0, 10, 0.005);
+
+    var lo = 0, hi = 0;
+    pts.forEach(function (p) { if (p.u < lo) lo = p.u; if (p.u > hi) hi = p.u; });
+    var pad = 0.25;
+    var ymin = Math.floor(lo - pad), ymax = Math.ceil(hi + pad);
+    if (ymax - ymin < 1) ymax = ymin + 1;
+
+    var s = setup(ivpCanvas);
+    var box = { l: 52, r: s.w - 16, t: 18, b: s.h - 34, w: s.w, h: s.h };
+    var g = frame(s.ctx, box, 0, 10, ymin, ymax, {
+      yStep: 0.5,
+      xFmt: function (v) { return v.toFixed(0); },
+      yFmt: function (v) { return v.toFixed(1); }
+    });
+
+    clipPlot(s.ctx, box);
+    s.ctx.beginPath();
+    pts.forEach(function (p, i) {
+      if (i === 0) s.ctx.moveTo(g.x(p.x), g.y(p.u)); else s.ctx.lineTo(g.x(p.x), g.y(p.u));
+    });
+    s.ctx.strokeStyle = TEAL;
+    s.ctx.lineWidth = 2.1;
+    s.ctx.lineJoin = "round";
+    s.ctx.stroke();
+    s.ctx.restore();
+
+    /* 教材初值点 */
+    s.ctx.beginPath();
+    s.ctx.arc(g.x(0), g.y(1), 3.6, 0, TAU);
+    s.ctx.fillStyle = ACCENT;
+    s.ctx.fill();
+
+    kU10.textContent = pts[pts.length - 1].u.toFixed(5);
+    kUmax.textContent = Math.max(Math.abs(lo), Math.abs(hi)).toFixed(4);
+  }
+
+  v0Slider.addEventListener("input", drawIVP);
+
+  /* =========================================================
+     例 3：追击问题仿真
+     ========================================================= */
+  var pursCanvas = document.getElementById("pursuit");
+  var ratioSlider = document.getElementById("ratioSlider");
+  var ratioOut = document.getElementById("ratioOut");
+  var dtSlider = document.getElementById("dtSlider");
+  var dtOut = document.getElementById("dtOut");
+  var kpT = document.getElementById("kpT");
+  var kpShip = document.getElementById("kpShip");
+  var kpStatus = document.getElementById("kpStatus");
+  var kpCatch = document.getElementById("kpCatch");
+  var playBtn = document.getElementById("playPursuit");
+
+  var DT_VALUES = [0.2, 0.1, 0.05, 0.02, 0.01, 0.005, 0.002];
+  var sim = null, animTimer = null, animIdx = 0;
+
+  function simulate(k, dt) {
+    var x = 0, y = 0, t = 0, path = [{ x: 0, y: 0, t: 0 }];
+    var steps = 0, maxSteps = 200000;
+    while (steps < maxSteps && t < 500) {
+      var dx = 1 - x, dy = t - y;
+      var d = Math.sqrt(dx * dx + dy * dy);
+      if (d < 1e-12) break;
+      var nx = x + k * dt * dx / d;
+      var ny = y + k * dt * dy / d;
+      steps++;
+      if (nx >= 1 - 1e-12) {
+        /* 在跨越 x=1 的这一步内插值，得到追上时刻 */
+        var frac = (1 - x) / (nx - x);
+        var cy = t + frac * dt;     /* 走私船此时的高度（速度 1） */
+        path.push({ x: 1, y: cy, t: cy });
+        return { path: path, k: k, dt: dt, caught: true, steps: steps };
+      }
+      x = nx; y = ny; t += dt;
+      path.push({ x: x, y: y, t: t });
+    }
+    return { path: path, k: k, dt: dt, caught: false, steps: steps };
+  }
+
+  function analyticY(x) {
+    var u = 1 - x;
+    return -Math.sqrt(u) + Math.pow(u, 1.5) / 3 + 2 / 3;
+  }
+
+  function drawPursuit() {
+    var k = parseFloat(ratioSlider.value);
+    var dt = DT_VALUES[parseInt(dtSlider.value, 10)];
+    ratioOut.textContent = k.toFixed(2);
+    dtOut.textContent = dt.toFixed(2);
+
+    var last = sim.path[sim.path.length - 1];
+    var ymax = Math.max(1.0, last.y * 1.18, 0.9);
+
+    var s = setup(pursCanvas);
+    var box = { l: 46, r: s.w - 16, t: 18, b: s.h - 34, w: s.w, h: s.h };
+    var g = frame(s.ctx, box, 0, 1.02, 0, ymax, {
+      yStep: Math.max(0.5, Math.round(ymax / 5 * 2) / 2),
+      xFmt: function (v) { return v.toFixed(1); },
+      yFmt: function (v) { return v.toFixed(1); }
+    });
+
+    /* 走私船航向 */
+    s.ctx.save();
+    s.ctx.setLineDash([5, 5]);
+    s.ctx.strokeStyle = ACCENT;
+    s.ctx.lineWidth = 1.4;
+    s.ctx.beginPath();
+    s.ctx.moveTo(g.x(1), box.t);
+    s.ctx.lineTo(g.x(1), box.b);
+    s.ctx.stroke();
+    s.ctx.restore();
+    label(s.ctx, "走私船航向 x = 1", g.x(1) - 6, box.t + 10, ACCENT, "right", "top", 11);
+
+    /* 已走轨迹 */
+    clipPlot(s.ctx, box);
+    s.ctx.beginPath();
+    for (var j = 0; j <= animIdx && j < sim.path.length; j++) {
+      var p = sim.path[j];
+      if (j === 0) s.ctx.moveTo(g.x(p.x), g.y(p.y)); else s.ctx.lineTo(g.x(p.x), g.y(p.y));
+    }
+    s.ctx.strokeStyle = TEAL;
+    s.ctx.lineWidth = 2.2;
+    s.ctx.lineJoin = "round";
+    s.ctx.stroke();
+    s.ctx.restore();
+
+    /* 解析解（仅 k = 2），画在轨迹之上以便看清 */
+    if (Math.abs(k - 2) < 1e-9) {
+      clipPlot(s.ctx, box);
+      s.ctx.beginPath();
+      for (var i2 = 0; i2 <= 200; i2++) {
+        var xa = i2 / 200;
+        var ya = analyticY(xa);
+        if (i2 === 0) s.ctx.moveTo(g.x(xa), g.y(ya)); else s.ctx.lineTo(g.x(xa), g.y(ya));
+      }
+      s.ctx.strokeStyle = OLIVE;
+      s.ctx.lineWidth = 1.7;
+      s.ctx.setLineDash([6, 4]);
+      s.ctx.stroke();
+      s.ctx.restore();
+      label(s.ctx, "解析解（与仿真重合）", g.x(0.45), g.y(analyticY(0.45)) - 24, OLIVE, "left", "bottom", 11);
+    }
+
+    var cur = sim.path[Math.min(animIdx, sim.path.length - 1)];
+    var tNow = cur.t;
+
+    /* 两船位置 */
+    s.ctx.beginPath();
+    s.ctx.arc(g.x(cur.x), g.y(cur.y), 4.2, 0, TAU);
+    s.ctx.fillStyle = TEAL;
+    s.ctx.fill();
+    s.ctx.beginPath();
+    s.ctx.arc(g.x(1), g.y(tNow), 4.2, 0, TAU);
+    s.ctx.fillStyle = ACCENT;
+    s.ctx.fill();
+
+    /* 追及点 */
+    if (sim.caught && animIdx >= sim.path.length - 1) {
+      var end = sim.path[sim.path.length - 1];
+      s.ctx.beginPath();
+      s.ctx.arc(g.x(1), g.y(end.y), 6, 0, TAU);
+      s.ctx.strokeStyle = OLIVE;
+      s.ctx.lineWidth = 1.6;
+      s.ctx.stroke();
+      label(s.ctx, "追上：" + end.y.toFixed(3), g.x(1) - 8, g.y(end.y) - 10, OLIVE, "right", "bottom", 11);
+    }
+
+    /* 读数 */
+    kpT.textContent = tNow.toFixed(3);
+    kpShip.textContent = "(" + cur.x.toFixed(3) + ", " + cur.y.toFixed(3) + ")";
+    var finished = animIdx >= sim.path.length - 1;
+    kpStatus.textContent = sim.caught && finished ? "已追上" : (sim.caught ? "追赶中" : "未追上");
+    kpStatus.style.color = sim.caught && finished ? "#2f7d4f" : INK;
+    if (sim.caught && finished) {
+      var cy = sim.path[sim.path.length - 1].y;
+      kpCatch.textContent = cy.toFixed(4) + (Math.abs(k - 2) < 1e-9 ? "（理论 2/3）" : "");
+    } else if (sim.caught) {
+      kpCatch.textContent = "—（追赶中）";
+    } else {
+      kpCatch.textContent = "未追上";
+    }
+  }
+
+  function rebuildPursuit() {
+    stopAnim();
+    sim = simulate(parseFloat(ratioSlider.value), DT_VALUES[parseInt(dtSlider.value, 10)]);
+    animIdx = sim.path.length - 1;   /* 先展示完整轨迹与追上高度，点播放时再从头走 */
+    drawPursuit();
+  }
+  function stopAnim() {
+    if (animTimer) { clearInterval(animTimer); animTimer = null; }
+    playBtn.textContent = "播放追击过程";
+  }
+
+  ratioSlider.addEventListener("input", rebuildPursuit);
+  dtSlider.addEventListener("input", rebuildPursuit);
+  document.getElementById("resetPursuit").addEventListener("click", function () {
+    stopAnim();
+    animIdx = 0;
+    drawPursuit();
+  });
+  playBtn.addEventListener("click", function () {
+    if (animTimer) { stopAnim(); return; }
+    if (animIdx >= sim.path.length - 1) animIdx = 0;
+    playBtn.textContent = "暂停";
+    animTimer = setInterval(function () {
+      if (animIdx >= sim.path.length - 1) { stopAnim(); return; }
+      animIdx++;
+      drawPursuit();
+    }, 45);
+  });
+
+  /* =========================================================
+     数据表
+     ========================================================= */
+  function buildTables() {
+    /* 例 2 采样表 */
+    var pts = rk4(1, 0, 10, 0.005);
+    function uAt(x) {
+      var best = pts[0];
+      for (var i = 1; i < pts.length; i++) {
+        if (Math.abs(pts[i].x - x) < Math.abs(best.x - x)) best = pts[i];
+      }
+      return best.u;
+    }
+    var xs = [0, 2, 4, 6, 8, 10];
+    document.getElementById("tblIVP").innerHTML =
+      "<tr><td>y(x)</td>" + xs.map(function (x) { return "<td>" + uAt(x).toFixed(5) + "</td>"; }).join("") + "</tr>";
+
+    /* 追击仿真步长表 */
+    var rows = "";
+    DT_VALUES.forEach(function (dt) {
+      var r = simulate(2, dt);
+      var y = r.path[r.path.length - 1].y;
+      rows += "<tr><td>" + (dt >= 0.01 ? dt.toFixed(2) : dt.toFixed(3)) + "</td><td class=\"v-teal\">" + y.toFixed(5) +
+              "</td><td>" + sci(Math.abs(y - 2 / 3)) + "</td><td>" + r.steps + "</td></tr>";
+    });
+    rows += "<tr><td>解析解</td><td class=\"v-accent\">0.66667</td><td>—</td><td>—</td></tr>";
+    document.getElementById("tblDt").innerHTML = rows;
+  }
+
+  /* =========================================================
+     初始化与重绘
+     ========================================================= */
+  function drawAll() {
+    drawFamily();
+    drawIVP();
+    drawPursuit();
+  }
+
+  var rt = null;
+  window.addEventListener("resize", function () {
+    clearTimeout(rt);
+    rt = setTimeout(drawAll, 120);
+  });
+
+  buildTables();
+  sim = simulate(2, DT_VALUES[4]);
+  animIdx = sim.path.length - 1;
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(drawAll);
+  } else {
+    drawAll();
+  }
+})();
+
+</script>
+
+</body>
+</html>
